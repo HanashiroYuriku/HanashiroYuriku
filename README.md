@@ -13,6 +13,7 @@ I am deeply passionate about building scalable, maintainable, and high-performan
 with a strong focus on **Clean Architecture** and **Modular Structures**.
 
 <img src="./assets/divider.svg" width="70%" alt=""/>
+<br/><br/>
 
 <img src="./assets/ch-2.svg" width="85%" alt="Chapter II — Coreflames Wielded"/>
 
@@ -43,6 +44,7 @@ with a strong focus on **Clean Architecture** and **Modular Structures**.
 <img src="https://img.shields.io/badge/Clean%20Architecture-f3eee2?style=for-the-badge" alt="Clean Architecture"/>
 
 <img src="./assets/divider.svg" width="70%" alt=""/>
+<br/><br/>
 
 <img src="./assets/ch-3.svg" width="85%" alt="Chapter III — Oracle Cards of the Heirs"/>
 
@@ -61,6 +63,7 @@ with a strong focus on **Clean Architecture** and **Modular Structures**.
 <a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/row-ayaka.svg" width="85%" alt="ayaka: A backend service designed with strict adherence to Clean Architecture patterns. Go, GORM, PostgreSQL"/></a>
 
 <img src="./assets/divider.svg" width="70%" alt=""/>
+<br/><br/>
 
 <img src="./assets/ch-4.svg" width="85%" alt="Chapter IV — Records of the Cycle"/>
 
@@ -73,6 +76,7 @@ with a strong focus on **Clean Architecture** and **Modular Structures**.
 <img src="./assets/records-laurels.svg" width="85%" alt="Laurels: commits, pull requests, reviews, issues, stars, repositories, followers and experience"/>
 
 <img src="./assets/divider.svg" width="70%" alt=""/>
+<br/><br/>
 
 <img src="./assets/ch-5.svg" width="85%" alt="Chapter V — Exomyth: Letters to the Trailblazer"/>
 
