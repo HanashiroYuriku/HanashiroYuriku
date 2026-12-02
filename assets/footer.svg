@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="To be continued in the next cycle">
+  <style>.flow{stroke-dasharray:12 8;animation:f 5s linear infinite}@keyframes f{to{stroke-dashoffset:-200}}</style>
+  <rect x="1" y="1" width="1198" height="148" rx="12" fill="#f3eee2" stroke="#cdbfa4"/>
+  <rect x="12" y="12" width="1176" height="126" rx="8" fill="none" stroke="#b9aa8c"/>
+  
+  <g fill="none" stroke="#b9aa8c" stroke-width="1.4">
+    <path d="M46 30h48M50 36h40"/>
+    <path d="M52 36q-6 6 0 12M88 36q6 6 0 12"/>
+    <rect x="56" y="48" width="28" height="70"/>
+    <path d="M61.6 54v58"/><path d="M67.2 54v58"/><path d="M72.8 54v58"/><path d="M78.4 54v58"/>
+    <path d="M50 118h40M44 126h52"/>
+  </g>
+  <g fill="none" stroke="#b9aa8c" stroke-width="1.4">
+    <path d="M1106 30h48M1110 36h40"/>
+    <path d="M1112 36q-6 6 0 12M1148 36q6 6 0 12"/>
+    <rect x="1116" y="48" width="28" height="70"/>
+    <path d="M1121.6 54v58"/><path d="M1127.2 54v58"/><path d="M1132.8 54v58"/><path d="M1138.4 54v58"/>
+    <path d="M1110 118h40M1104 126h52"/>
+  </g>
+  <path d="M565 46C565 35 591.25 35 600 46C608.75 57 635 57 635 46C635 35 608.75 35 600 46C591.25 57 565 57 565 46Z" fill="none" stroke="#cdbfa4" stroke-width="2.4"/>
+  <path d="M565 46C565 35 591.25 35 600 46C608.75 57 635 57 635 46C635 35 608.75 35 600 46C591.25 57 565 57 565 46Z" fill="none" stroke="#c0693a" stroke-width="2.4" class="flow"/>
+  <text x="600" y="92" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#3a3530">The tale is never finished — only carried into the next cycle.</text>
+  <text x="600" y="118" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" letter-spacing="4" fill="#8a8274">— AS I'VE WRITTEN · TO BE CONTINUED —</text>
+</svg>

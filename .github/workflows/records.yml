@@ -1,0 +1,45 @@
+name: Records of the Cycle
+
+# Redraws assets/records-activity.svg and assets/records-laurels.svg from the GitHub API.
+on:
+  schedule:
+    - cron: "0 0 * * *" # every day at 00:00 UTC (07:00 WIB)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/records.js, .github/workflows/records.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: records
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Draw the records
+        # RECORDS_TOKEN (optional): a personal token, so private contributions are counted too
+        env:
+          GITHUB_TOKEN: ${{ secrets.RECORDS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: node scripts/records.js ${{ github.repository_owner }}
+
+      - name: Commit if changed
+        run: |
+          git add assets/records-activity.svg assets/records-laurels.svg
+          if git diff --cached --quiet; then
+            echo "Records unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: redraw records of the cycle"
+          git push
