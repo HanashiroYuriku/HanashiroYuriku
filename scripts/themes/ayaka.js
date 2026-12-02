@@ -365,6 +365,78 @@ function letter(kind, seed) {
 </svg>`;
 }
 
+// ---------------------------------------------------------------- LinkedIn banner
+// A still (unanimated) 1584×396 cover image. LinkedIn puts the profile photo over the
+// bottom-left, so the text starts right of it.
+function linkedinBanner(content, site) {
+  const rnd = rng(19);
+  const W = 1584, H = 396;
+  const nameLines = content.name.length > 18
+    ? [content.name.split(' ').slice(0, -1).join(' '), content.name.split(' ').slice(-1)[0]]
+    : [content.name];
+  const wx = 1330, wy = 186, R = 140;
+  const lattice = [];
+  for (let x = wx - R + 20; x < wx + R; x += 48) lattice.push(`M${x} ${wy - R}V${wy + R}`);
+  for (let y = wy - R + 38; y < wy + R; y += 70) lattice.push(`M${wx - R} ${y}H${wx + R}`);
+  const birds = [[1300, 104, 1], [1328, 90, .8], [1354, 112, .7]].map(([x, y, s]) =>
+    `<path d="M${x - 10 * s} ${y}q${5 * s} ${-6 * s} ${10 * s} 0q${5 * s} ${-6 * s} ${10 * s} 0" fill="none" stroke="${C.night}" stroke-width="2"/>`).join('');
+  // still fireworks and petals, frozen mid-bloom / mid-fall
+  const still = (x, y, r, col, op) => burst(x, y, r, col, 0).replace(/class="fw" style="[^"]*"/, `opacity="${op}"`);
+  // keep petals off the text block and the window, so nothing covers a letter
+  const clear = (x, y) => !(x > 400 && x < 1010 && y > 56 && y < 345) && Math.hypot(x - wx, y - wy) > R + 14;
+  const spots = [];
+  while (spots.length < 24) { const x = rnd() * W, y = rnd() * 345; if (clear(x, y)) spots.push([x, y]); }
+  const petalsStill = spots.map(([px, py]) => {
+    const x = px.toFixed(0), y = py.toFixed(0), r = (rnd() * 360).toFixed(0), s = (.55 + rnd() * .6).toFixed(2);
+    const col = [C.sakura, C.pink, '#ffe1ea'][Math.floor(rnd() * 3)];
+    return `<path d="${PETAL}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${col}" opacity=".9"/>`;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0e2a"/><stop offset=".6" stop-color="#18205a"/><stop offset="1" stop-color="#27357a"/></linearGradient>
+    <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25348a"/><stop offset="1" stop-color="#5d7cc9"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="${C.ice2}" stop-opacity=".55"/><stop offset="1" stop-color="${C.ice2}" stop-opacity="0"/></radialGradient>
+    <clipPath id="win"><circle cx="${wx}" cy="${wy}" r="${R}"/></clipPath>
+    ${seigaiha('sg', '#6f93d6', '#141c4c', 18)}
+  </defs>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>
+  ${Array.from({ length: 80 }, () => `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 340).toFixed(0)}" r="${(rnd() * 1.2 + .3).toFixed(1)}" fill="${C.ice2}" opacity="${(.3 + rnd() * .7).toFixed(2)}"/>`).join('')}
+  ${crest(210, 176, 96, C.ice, 1.4).replace('<g transform', '<g opacity=".18" transform')}
+  ${still(1012, 262, 40, C.pink, .9)}${still(930, 50, 34, C.ice, .8)}${still(1520, 64, 44, C.gold2, .85)}${still(120, 60, 34, C.gold2, .6)}
+
+  <g clip-path="url(#win)">
+    <rect x="${wx - R}" y="${wy - R}" width="${2 * R}" height="${2 * R}" fill="url(#winSky)"/>
+    <circle cx="1378" cy="138" r="92" fill="url(#glow)"/>
+    <circle cx="1378" cy="138" r="54" fill="${C.frost}"/>
+    <circle cx="1362" cy="126" r="8" fill="#dfe9fb"/><circle cx="1392" cy="154" r="5" fill="#dfe9fb"/>
+    ${birds}
+    <path d="M${wx - R} 300Q1260 274 1324 294T${wx + R} 284V${wy + R}H${wx - R}Z" fill="#dfeaff" opacity=".9"/>
+    <path d="${lattice.join('')}" stroke="${C.night}" stroke-width="5"/>
+  </g>
+  <circle cx="${wx}" cy="${wy}" r="${R}" fill="none" stroke="${C.gold}" stroke-width="4"/>
+  <circle cx="${wx}" cy="${wy}" r="${R + 9}" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
+  ${crest(wx, wy - R - 2, 12, C.gold2)}
+  ${fan(1186, 362, 116, -165, -25)}
+  ${tassel(1100, 0, 56, C.crimson, false)}
+
+  ${['白', '鷺', 'の', '舞'].map((ch, i) => `<text x="428" y="${92 + i * 34}" text-anchor="middle" font-family="${JP}" font-size="23" fill="${C.ice}" fill-opacity=".6">${ch}</text>`).join('')}
+  <path d="M452 70V222" stroke="${C.gold}" stroke-opacity=".6"/>
+  ${crest(492, 84, 13, C.gold)}
+  <text x="516" y="90" font-family="${SERIF}" font-size="16" font-style="italic" letter-spacing="2" fill="${C.ice}">「 Frostflake Heron of the Backend 」</text>
+  ${nameLines.map((l, i) => `<text x="478" y="${(nameLines.length > 1 ? 152 : 172) + i * 54}" font-family="${SERIF}" font-size="50" font-weight="700" fill="${C.frost}">${esc(l)}</text>`).join('\n  ')}
+  <text x="480" y="246" font-family="${SERIF}" font-size="20" font-style="italic" fill="${C.ice}">${esc(content.user)}</text>
+  <path d="M480 264H660" stroke="${C.gold}" stroke-opacity=".7"/><path d="M668 264l6 -6 6 6 -6 6z" fill="${C.crimson}"/>
+  <text x="480" y="294" font-family="${SANS}" font-size="15" font-weight="600" letter-spacing="4" fill="${C.gold2}">${esc(content.role.toUpperCase())}</text>
+  <g transform="translate(490 327)"><circle r="9" fill="none" stroke="${C.ice}" stroke-width="1.6"/><ellipse rx="4" ry="9" fill="none" stroke="${C.ice}" stroke-width="1.3"/><path d="M-9 0h18M-8 -4.5h16M-8 4.5h16" stroke="${C.ice}" stroke-width="1.1"/></g>
+  <text x="508" y="333" font-family="${SANS}" font-size="18" font-weight="600" letter-spacing=".5" fill="${C.frost}">${esc(site)}</text>
+
+  <rect y="356" width="${W}" height="${H - 356}" fill="url(#sg)"/>
+  <path d="M0 356H${W}" stroke="${C.gold}" stroke-width="2"/>
+  ${petalsStill}
+</svg>
+`;
+}
+
 // ---------------------------------------------------------------- assets + README
 function assets(content) {
   const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer() };
@@ -469,4 +541,4 @@ const records = {
   labels: { last31: 'The last 31 days', year: 'A year of festivals' },
 };
 
-module.exports = { id: 'ayaka', name: 'Frostflake Heron — Kamisato Ayaka', assets, readme, records };
+module.exports = { id: 'ayaka', name: 'Frostflake Heron — Kamisato Ayaka', assets, readme, records, linkedinBanner };

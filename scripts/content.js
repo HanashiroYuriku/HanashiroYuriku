@@ -78,6 +78,6 @@ module.exports = {
   contacts: {
     linkedin: 'https://www.linkedin.com/in/dionisius-geovanni-caesario-1a5419225/',
     email: 'dionisiuscaesario@gmail.com',
-    portfolio: 'https://dionisiuscaesario.vercel.app',
+    portfolio: 'https://dionisius.seleniasync.com',
   },
 };

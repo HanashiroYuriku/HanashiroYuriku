@@ -89,7 +89,7 @@ with a strong focus on <b>Clean Architecture</b> and <b>Modular Structures</b>.
 
 <a href="https://www.linkedin.com/in/dionisius-geovanni-caesario-1a5419225/"><img src="./assets/ayaka/contact-linkedin.svg" width="200" alt="LinkedIn"/></a>
 <a href="mailto:dionisiuscaesario@gmail.com"><img src="./assets/ayaka/contact-email.svg" width="200" alt="Email: dionisiuscaesario@gmail.com"/></a>
-<a href="https://dionisiuscaesario.vercel.app"><img src="./assets/ayaka/contact-portfolio.svg" width="200" alt="Portfolio: dionisiuscaesario.vercel.app"/></a>
+<a href="https://dionisius.seleniasync.com"><img src="./assets/ayaka/contact-portfolio.svg" width="200" alt="Portfolio: dionisius.seleniasync.com"/></a>
 
 <br/><br/>
 
