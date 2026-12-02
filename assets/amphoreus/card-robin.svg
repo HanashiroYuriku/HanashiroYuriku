@@ -14,8 +14,8 @@
     <circle cx="120" cy="205" r="70" fill="none" stroke="#e0b12a" stroke-opacity=".35" stroke-width="1.4"/>
     <circle cx="120" cy="205" r="58" fill="#f3eee2" stroke="#e0b12a" stroke-opacity=".6"/>
     <g transform="translate(120 205) scale(1.7)"><g fill="#e0b12a"><ellipse cx="-12" cy="16" rx="8" ry="6" transform="rotate(-20 -12 16)"/>
-           <ellipse cx="14" cy="10" rx="8" ry="6" transform="rotate(-20 14 10)"/></g>
-           <path d="M-5 14V-20L21 -26V8M-5 -12L21 -18" fill="none" stroke="#e0b12a" stroke-width="3"/></g>
+         <ellipse cx="14" cy="10" rx="8" ry="6" transform="rotate(-20 14 10)"/></g>
+         <path d="M-5 14V-20L21 -26V8M-5 -12L21 -18" fill="none" stroke="#e0b12a" stroke-width="3"/></g>
     <path d="M34 300Q80 284 120 296Q160 308 206 292V318H34Z" fill="#e0b12a" opacity=".85"/>
   </g>
   <path d="M120 44l5 5-5 5-5-5z" fill="#e0b12a"/>

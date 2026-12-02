@@ -1,0 +1,472 @@
+// Theme: "Frostflake Heron" — a Kamisato Ayaka–inspired night festival.
+// Lacquer-navy plates with gold trim, ice blue and crimson cords; a round shoji window
+// with the moon, a folding fan, fireworks, falling sakura and seigaiha waves.
+// Projects are hanafuda-style flower cards; contacts are sealed letters under the sakura.
+// All artwork here is original: no game art, logos or crests are reproduced.
+const { esc, wrap, rng, badge, md } = require('../lib');
+
+const SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif";
+const SERIF = "Georgia,'Times New Roman',serif";
+const JP = "'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif";
+const C = {
+  night: '#0d1230', navy: '#161d47', navy2: '#222c66', lacquer: '#141a3e',
+  ice: '#a9d4ff', ice2: '#d8ecff', frost: '#f2f8ff',
+  gold: '#d6b25e', gold2: '#f0d999',
+  crimson: '#c8364f', pink: '#f29bbb', sakura: '#f9c9d9',
+  ink: '#eef3ff', muted: '#9aa6cf', washi: '#fbf6ec',
+};
+
+// per-project hanafuda card: col = plaque/bar colour, light = text colour on navy
+const FLAVOR = {
+  columbina: { epithet: 'Moon over Susuki', col: '#5a4aa8', light: '#c3b8ff', scene: 'moon' },
+  furina: { epithet: 'Waves of Seigaiha', col: '#2f5fb0', light: '#8cc8ff', scene: 'waves' },
+  robin: { epithet: 'Warbler in Bloom', col: '#c2456f', light: '#f6a6c1', scene: 'warbler' },
+  ayaka: { epithet: 'Camellia in Snow', col: C.crimson, light: '#ff9aab', scene: 'camellia' },
+};
+const FALLBACK = Object.values(FLAVOR);
+const flavorOf = (p, i) => FLAVOR[p.key] || FALLBACK[i % FALLBACK.length];
+const KANJI = ['壱', '弐', '参', '肆', '伍', '陸', '漆', '捌', '玖', '拾'];
+const CHAPTER = ['第一章', '第二章', '第三章', '第四章', '第五章'];
+const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
+
+// ---------------------------------------------------------------- motifs
+const PETAL = 'M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z';
+
+// sakura petals drifting down; negative delays so they are already mid-air on load
+function petals(rnd, n, w, h, cols = [C.sakura, C.pink, '#ffe1ea']) {
+  const css = `.fall{animation:fall linear infinite}@keyframes fall{from{transform:translate(0,-24px) rotate(0)}to{transform:translate(-140px,${h + 24}px) rotate(560deg)}}`;
+  const els = Array.from({ length: n }, () => {
+    const x = (rnd() * (w + 140)).toFixed(0), dur = (9 + rnd() * 9).toFixed(1), del = (-rnd() * 18).toFixed(1);
+    const s = (.55 + rnd() * .6).toFixed(2), col = cols[Math.floor(rnd() * cols.length)];
+    return `<g transform="translate(${x} 0)"><g class="fall" style="animation-duration:${dur}s;animation-delay:${del}s"><path d="${PETAL}" transform="scale(${s})" fill="${col}" opacity=".9"/></g></g>`;
+  }).join('');
+  return { css, els };
+}
+
+// original emblem: a six-armed snowflake around a small five-petal blossom
+function crest(cx, cy, r, col, w = 1.6) {
+  const arms = [0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a})"><path d="M0 ${-r * .42}V${-r * .92}M${-r * .17} ${-r * .74}L0 ${-r * .6}L${r * .17} ${-r * .74}"/></g>`).join('');
+  const petal = [0, 72, 144, 216, 288].map(a => `<ellipse cy="${-r * .2}" rx="${r * .12}" ry="${r * .2}" transform="rotate(${a})"/>`).join('');
+  return `<g transform="translate(${cx} ${cy})"><g fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round">${arms}<circle r="${r}" stroke-opacity=".55"/></g><g fill="${col}">${petal}</g><circle r="${r * .07}" fill="${C.night}"/></g>`;
+}
+
+// open folding fan between angles a0..a1 (degrees, -90 = up)
+function fan(cx, cy, r, a0, a1, ribs = 12) {
+  const P = (a, rr) => [cx + rr * Math.cos(a * Math.PI / 180), cy + rr * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
+  const step = (a1 - a0) / ribs, inner = r * .42;
+  let panels = '', sticks = '';
+  for (let k = 0; k < ribs; k++) {
+    const a = a0 + k * step, b = a + step;
+    panels += `<path d="M${P(a, inner)}L${P(a, r)}L${P(b, r)}L${P(b, inner)}Z" fill="${k % 2 ? C.gold : C.gold2}"/>`;
+  }
+  for (let k = 0; k <= ribs; k++) sticks += `<path d="M${cx} ${cy}L${P(a0 + k * step, inner)}"/>`;
+  const arc = (rr) => `M${P(a0, rr)}A${rr} ${rr} 0 0 1 ${P(a1, rr)}`;
+  return `<g>${panels}
+    <path d="${arc(r * .72)}" fill="none" stroke="${C.navy}" stroke-width="2.5" stroke-opacity=".55"/>
+    <path d="${arc(r * .8)}" fill="none" stroke="${C.navy}" stroke-width="1" stroke-opacity=".4"/>
+    <path d="${arc(r)}" fill="none" stroke="#7a5a1e" stroke-width="2"/>
+    <g stroke="#1a1626" stroke-width="3" stroke-linecap="round">${sticks}</g>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="${C.gold2}" stroke="#1a1626" stroke-width="2"/></g>`;
+}
+
+// seigaiha (blue-sea-wave) pattern: overlapping rows of concentric arcs
+function seigaiha(id, stroke, bg, r = 16, sw = 1.3) {
+  const wave = (x, y) => [1, .74, .48, .22].map(f => `<circle cx="${x}" cy="${y}" r="${(r * f).toFixed(1)}" fill="${bg}" stroke="${stroke}" stroke-width="${sw}"/>`).join('');
+  return `<pattern id="${id}" width="${2 * r}" height="${r}" patternUnits="userSpaceOnUse">
+    ${wave(r, -r / 2)}${wave(0, 0)}${wave(2 * r, 0)}${wave(r, r / 2)}${wave(0, r)}${wave(2 * r, r)}</pattern>`;
+}
+
+// a firework burst that blooms and fades on a loop
+function burst(x, y, r, col, delay) {
+  const rays = Array.from({ length: 18 }, (_, i) => {
+    const a = i / 18 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+    return `<path d="M${(x + c * r * .3).toFixed(1)} ${(y + s * r * .3).toFixed(1)}L${(x + c * r).toFixed(1)} ${(y + s * r).toFixed(1)}"/><circle cx="${(x + c * r * 1.08).toFixed(1)}" cy="${(y + s * r * 1.08).toFixed(1)}" r="1.6"/>`;
+  }).join('');
+  return `<g class="fw" style="transform-origin:${x}px ${y}px;animation-delay:${delay}s" stroke="${col}" fill="${col}" stroke-width="1.6" stroke-linecap="round">${rays}</g>`;
+}
+const FW_CSS = '.fw{opacity:0;animation:fw 3.6s ease-out infinite}@keyframes fw{0%{transform:scale(.15);opacity:0}8%{opacity:1}65%{opacity:.75}100%{transform:scale(1);opacity:0}}';
+
+// crimson cord with a double-loop knot and a tassel, swaying from (x, y)
+function tassel(x, y, len, col = C.crimson, sway = true) {
+  const k = y + len;
+  return `<g ${sway ? `class="sway" style="transform-origin:${x}px ${y}px"` : ''}>
+    <path d="M${x} ${y}V${k}" stroke="${col}" stroke-width="2"/>
+    <ellipse cx="${x - 9}" cy="${k + 2}" rx="9" ry="6" fill="none" stroke="${col}" stroke-width="2.4"/>
+    <ellipse cx="${x + 9}" cy="${k + 2}" rx="9" ry="6" fill="none" stroke="${col}" stroke-width="2.4"/>
+    <path d="M${x} ${k + 2}V${k + 20}" stroke="${col}" stroke-width="2"/>
+    <circle cx="${x}" cy="${k + 22}" r="4.5" fill="${C.gold}"/>
+    <path d="M${x - 6} ${k + 26}L${x - 9} ${k + 62}H${x + 9}L${x + 6} ${k + 26}Z" fill="${col}"/>
+    <g stroke="#8e1f35" stroke-width="1">${[-5, -2, 1, 4].map(o => `<path d="M${x + o} ${k + 30}V${k + 60}"/>`).join('')}</g>
+  </g>`;
+}
+const SWAY_CSS = '.sway{animation:sway 4.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}';
+
+// ---------------------------------------------------------------- header
+function header(content) {
+  const rnd = rng(7);
+  const W = 1200, H = 440;
+  const pt = petals(rnd, 18, W, H);
+  const nameLines = content.name.length > 18
+    ? [content.name.split(' ').slice(0, -1).join(' '), content.name.split(' ').slice(-1)[0]]
+    : [content.name];
+  const wx = 940, wy = 205, R = 150;
+  const lattice = [];
+  for (let x = wx - R + 25; x < wx + R; x += 50) lattice.push(`M${x} ${wy - R}V${wy + R}`);
+  for (let y = wy - R + 40; y < wy + R; y += 74) lattice.push(`M${wx - R} ${y}H${wx + R}`);
+  const birds = [[905, 120, 1], [935, 104, .8], [962, 128, .7]].map(([x, y, s]) =>
+    `<path d="M${x - 10 * s} ${y}q${5 * s} ${-6 * s} ${10 * s} 0q${5 * s} ${-6 * s} ${10 * s} 0" fill="none" stroke="${C.night}" stroke-width="2"/>`).join('');
+  return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Frostflake Heron — ${esc(content.name)}, ${esc(content.user)}, ${esc(content.role)}">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0e2a"/><stop offset=".6" stop-color="#18205a"/><stop offset="1" stop-color="#27357a"/></linearGradient>
+    <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25348a"/><stop offset="1" stop-color="#5d7cc9"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="${C.ice2}" stop-opacity=".55"/><stop offset="1" stop-color="${C.ice2}" stop-opacity="0"/></radialGradient>
+    <clipPath id="frame"><rect width="${W}" height="${H}" rx="16"/></clipPath>
+    <clipPath id="win"><circle cx="${wx}" cy="${wy}" r="${R}"/></clipPath>
+    ${seigaiha('sg', '#6f93d6', '#141c4c', 18)}
+  </defs>
+  <style>${FW_CSS}${SWAY_CSS}${pt.css}.tw{animation:tw 4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}</style>
+  <g clip-path="url(#frame)">
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>
+  ${Array.from({ length: 55 }, () => `<circle class="tw" cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 360).toFixed(0)}" r="${(rnd() * 1.2 + .3).toFixed(1)}" fill="${C.ice2}" style="animation-delay:${(rnd() * 4).toFixed(1)}s"/>`).join('')}
+  ${burst(190, 92, 68, C.pink, 0)}${burst(500, 58, 46, C.ice, 1.2)}${burst(1110, 70, 52, C.gold2, 2.1)}${burst(700, 150, 34, C.sakura, .7)}
+
+  <!-- round shoji window with the moon -->
+  <g clip-path="url(#win)">
+    <rect x="${wx - R}" y="${wy - R}" width="${2 * R}" height="${2 * R}" fill="url(#winSky)"/>
+    <circle cx="990" cy="150" r="100" fill="url(#glow)"/>
+    <circle cx="990" cy="150" r="58" fill="${C.frost}"/>
+    <circle cx="972" cy="138" r="9" fill="#dfe9fb"/><circle cx="1004" cy="168" r="6" fill="#dfe9fb"/>
+    ${birds}
+    <path d="M${wx - R} 330Q860 300 930 322T${wx + R} 312V${wy + R}H${wx - R}Z" fill="#dfeaff" opacity=".9"/>
+    <path d="${lattice.join('')}" stroke="${C.night}" stroke-width="5"/>
+  </g>
+  <circle cx="${wx}" cy="${wy}" r="${R}" fill="none" stroke="${C.gold}" stroke-width="4"/>
+  <circle cx="${wx}" cy="${wy}" r="${R + 9}" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
+  ${crest(wx, wy - R - 2, 13, C.gold2)}
+
+  ${fan(792, 404, 128, -165, -25)}
+  ${tassel(706, 0, 64)}
+
+  <!-- title -->
+  ${['白', '鷺', 'の', '舞'].map((ch, i) => `<text x="62" y="${116 + i * 36}" text-anchor="middle" font-family="${JP}" font-size="24" fill="${C.ice}" fill-opacity=".6">${ch}</text>`).join('')}
+  <path d="M86 92V250" stroke="${C.gold}" stroke-opacity=".6"/>
+  ${crest(126, 106, 14, C.gold)}
+  <text x="150" y="112" font-family="${SERIF}" font-size="16" font-style="italic" letter-spacing="2" fill="${C.ice}">「 Frostflake Heron of the Backend 」</text>
+  ${nameLines.map((l, i) => `<text x="112" y="${(nameLines.length > 1 ? 180 : 200) + i * 56}" font-family="${SERIF}" font-size="50" font-weight="700" fill="${C.frost}">${esc(l)}</text>`).join('\n  ')}
+  <text x="114" y="282" font-family="${SERIF}" font-size="22" font-style="italic" fill="${C.ice}">${esc(content.user)}</text>
+  <path d="M114 302H300" stroke="${C.gold}" stroke-opacity=".7"/><path d="M308 302l6 -6 6 6 -6 6z" fill="${C.crimson}"/>
+  <text x="114" y="334" font-family="${SANS}" font-size="15" font-weight="600" letter-spacing="4" fill="${C.gold2}">${esc(content.role.toUpperCase())}</text>
+  <text x="114" y="370" font-family="${SERIF}" font-size="15" font-style="italic" fill="${C.muted}">“Grace in every line, discipline in every layer.”</text>
+
+  <rect y="398" width="${W}" height="${H - 398}" fill="url(#sg)"/>
+  <path d="M0 398H${W}" stroke="${C.gold}" stroke-width="2"/>
+  ${pt.els}
+  </g>
+</svg>`;
+}
+
+// ---------------------------------------------------------------- headings, divider, footer
+const HEADINGS = [
+  'Prologue: A Heron Takes the Stage',
+  'Kamisato Arts: Techniques Mastered',
+  'Hanafuda of the Commission',
+  'The Festival Ledger',
+  'Letters Beneath the Sakura',
+];
+const heading = (i) => `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 96" width="800" height="96" role="img" aria-label="Chapter ${ROMAN[i]}: ${esc(HEADINGS[i])}">
+  <defs>
+    <linearGradient id="lq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.navy}"/><stop offset="1" stop-color="${C.night}"/></linearGradient>
+    ${seigaiha('sg', '#3d559c', C.night, 12, 1)}
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+    <mask id="m"><rect x="480" y="10" width="310" height="76" fill="url(#fade)"/></mask>
+  </defs>
+  <style>${SWAY_CSS}</style>
+  <rect x="1" y="1" width="798" height="94" rx="10" fill="url(#lq)" stroke="${C.gold}" stroke-width="1.5"/>
+  <rect x="480" y="10" width="310" height="76" fill="url(#sg)" mask="url(#m)"/>
+  <rect x="9" y="9" width="782" height="78" rx="6" fill="none" stroke="${C.gold}" stroke-opacity=".4"/>
+  ${tassel(54, 9, 8)}
+  ${crest(752, 48, 20, C.ice, 1.4)}
+  <text x="400" y="38" text-anchor="middle" font-size="12" letter-spacing="3" fill="${C.gold2}"><tspan font-family="${JP}">${CHAPTER[i]}</tspan><tspan font-family="${SANS}"> · CHAPTER ${ROMAN[i]}</tspan></text>
+  <text x="400" y="72" text-anchor="middle" font-family="${SERIF}" font-size="27" font-weight="700" fill="${C.frost}">${esc(HEADINGS[i])}</text>
+</svg>`;
+
+const divider = () => `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 34" width="800" height="34" role="img" aria-label="divider">
+  <path d="M90 17H360M440 17H710" stroke="${C.gold}" stroke-width="1.2"/>
+  <path d="M120 21H350M450 21H680" stroke="${C.gold}" stroke-opacity=".35"/>
+  ${crest(400, 17, 13, C.gold, 1.4)}
+  <path d="${PETAL}" transform="translate(372 15) rotate(-30) scale(.7)" fill="${C.pink}"/>
+  <path d="${PETAL}" transform="translate(428 19) rotate(40) scale(.6)" fill="${C.sakura}"/>
+  <circle cx="90" cy="17" r="3" fill="${C.crimson}"/><circle cx="710" cy="17" r="3" fill="${C.crimson}"/>
+</svg>`;
+
+function footer() {
+  const rnd = rng(23);
+  const pt = petals(rnd, 10, 1200, 150);
+  return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="Until the next festival">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0e2a"/><stop offset="1" stop-color="#1d2766"/></linearGradient>
+    <clipPath id="frame"><rect width="1200" height="150" rx="14"/></clipPath>
+    ${seigaiha('sg', '#6f93d6', '#141c4c', 14)}
+  </defs>
+  <style>${FW_CSS}${pt.css}</style>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="150" fill="url(#sky)"/>
+    ${burst(150, 56, 40, C.pink, 0)}${burst(1050, 50, 44, C.ice, 1.6)}${burst(880, 40, 26, C.gold2, .8)}
+    ${crest(600, 30, 14, C.gold)}
+    <text x="600" y="78" text-anchor="middle" font-family="${SERIF}" font-size="21" font-style="italic" fill="${C.frost}">Until the next festival — may the snow fall gently on your code.</text>
+    <text x="600" y="104" text-anchor="middle" font-size="12" letter-spacing="4" fill="${C.ice}" fill-opacity=".8"><tspan font-family="${JP}">また会いましょう</tspan><tspan font-family="${SANS}"> · TO BE CONTINUED</tspan></text>
+    <rect y="122" width="1200" height="28" fill="url(#sg)"/>
+    <path d="M0 122H1200" stroke="${C.gold}" stroke-width="1.5"/>
+    ${pt.els}
+  </g>
+</svg>`;
+}
+
+// ---------------------------------------------------------------- hanafuda cards
+const SCENES = {
+  moon: () => {
+    const grass = Array.from({ length: 16 }, (_, i) => {
+      const x = 24 + i * 12.5, h = 70 + (i * 37 % 50), lean = (i % 2 ? 1 : -1) * (10 + i % 3 * 6);
+      return `<path d="M${x} 314Q${x + lean * .4} ${314 - h * .6} ${x + lean} ${314 - h}" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="${x + lean}" cy="${314 - h}" rx="3" ry="9" transform="rotate(${lean} ${x + lean} ${314 - h})" fill="#d9cfa0" opacity=".8"/>`;
+    }).join('');
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21184f"/><stop offset="1" stop-color="#6a58b0"/></linearGradient>
+      <radialGradient id="mg"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <circle cx="120" cy="140" r="96" fill="url(#mg)"/><circle cx="120" cy="140" r="56" fill="#f6f0ff"/>
+      <circle cx="104" cy="128" r="8" fill="#e6defa"/><circle cx="134" cy="156" r="5" fill="#e6defa"/>
+      <path d="M22 262Q80 236 130 252T218 244V314H22Z" fill="#1a1440"/>${grass}`;
+  },
+  waves: () => `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f1ff"/><stop offset="1" stop-color="#8ec0f2"/></linearGradient>
+      ${seigaiha('wv', '#e8f3ff', '#2f5fb0', 14, 1.4)}</defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <circle cx="120" cy="120" r="70" fill="#fff" opacity=".35"/>
+      <path d="M120 66C140 96 152 112 152 132A32 32 0 1 1 88 132C88 112 100 96 120 66Z" fill="#2f6fc7"/>
+      <path d="M104 136A16 16 0 0 0 118 152" fill="none" stroke="#cfe6ff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 214Q50 196 76 212T130 210T184 208T218 206V314H22Z" fill="url(#wv)"/>
+      <path d="M22 214Q50 196 76 212T130 210T184 208T218 206" fill="none" stroke="#fff" stroke-width="3"/>`,
+  warbler: () => {
+    const flowers = [[60, 236], [92, 214], [150, 176], [188, 150], [176, 112], [112, 250], [204, 182], [70, 196]].map(([x, y], i) =>
+      `<g transform="translate(${x} ${y}) rotate(${i * 23})">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-6" rx="5" ry="7" transform="rotate(${a})" fill="#e8638f"/>`).join('')}<circle r="3" fill="#fff4c2"/></g>`).join('');
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1f5"/><stop offset="1" stop-color="#f6bfd2"/></linearGradient></defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <path d="M22 262C70 250 110 220 150 186S206 128 220 112" stroke="#4a2f2a" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M150 186C170 190 190 186 214 174M92 230C80 214 72 200 66 186" stroke="#4a2f2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      ${flowers}
+      <g transform="translate(118 178)">
+        <path d="M-14 4L-34 14L-30 4Z" fill="#5f7a38"/>
+        <ellipse cx="0" cy="0" rx="18" ry="11" fill="#86a34f"/>
+        <path d="M-10 -4Q0 -12 12 -2Q2 4 -10 -4Z" fill="#5f7a38"/>
+        <circle cx="16" cy="-8" r="9" fill="#86a34f"/><circle cx="19" cy="-10" r="2" fill="#1d1d1d"/>
+        <path d="M24 -8L32 -6L24 -4Z" fill="#d18a2b"/>
+        <path d="M-4 10L-6 16M4 10L4 16" stroke="#4a2f2a" stroke-width="2"/>
+      </g>
+      <g fill="${C.gold}"><path d="M160 92V70l12 -3V86" stroke="${C.gold}" stroke-width="2.4" fill="none"/><ellipse cx="156" cy="93" rx="5" ry="3.5"/><ellipse cx="168" cy="87" rx="5" ry="3.5"/>
+      <path d="M66 120V102" stroke="${C.gold}" stroke-width="2.4"/><ellipse cx="62" cy="121" rx="5" ry="3.5"/><path d="M66 102q6 2 8 8" stroke="${C.gold}" stroke-width="2.4" fill="none"/></g>`;
+  },
+  camellia: () => {
+    const flakes = [[48, 70, 7], [190, 84, 9], [70, 280, 6], [196, 250, 8], [40, 170, 5], [166, 60, 5]].map(([x, y, r]) => crest(x, y, r, '#ffffff', 1.2)).join('');
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f7ff"/><stop offset="1" stop-color="#c9def8"/></linearGradient></defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>${flakes}
+      <g fill="#2f5d50"><ellipse cx="78" cy="226" rx="34" ry="14" transform="rotate(-30 78 226)"/><ellipse cx="166" cy="228" rx="34" ry="14" transform="rotate(32 166 228)"/>
+      <ellipse cx="120" cy="252" rx="30" ry="12" transform="rotate(88 120 252)"/></g>
+      <path d="M60 236L100 212M180 238L142 214" stroke="#1f4036" stroke-width="2"/>
+      <g transform="translate(120 172)">
+        ${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-30" rx="26" ry="32" transform="rotate(${a})" fill="${C.crimson}"/>`).join('')}
+        ${[36, 108, 180, 252, 324].map(a => `<ellipse cy="-17" rx="16" ry="20" transform="rotate(${a})" fill="#e0566e"/>`).join('')}
+        <circle r="13" fill="#e9c46a"/>${Array.from({ length: 10 }, (_, k) => `<circle cx="${(Math.cos(k * .63) * 8).toFixed(1)}" cy="${(Math.sin(k * .63) * 8).toFixed(1)}" r="2" fill="#a8741a"/>`).join('')}
+        <path d="M-40 -34Q-20 -50 4 -46" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
+      </g>`;
+  },
+};
+
+function card(p, f, i) {
+  const rnd = rng(100 + i * 7);
+  const pt = petals(rnd, 4, 196, 272);
+  return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="${esc(p.name)} — ${esc(f.epithet)}">
+  <defs><clipPath id="sc"><rect x="22" y="42" width="196" height="272" rx="6"/></clipPath></defs>
+  <style>${pt.css}${SWAY_CSS}</style>
+  <rect x="1" y="1" width="238" height="398" rx="10" fill="${C.lacquer}" stroke="${C.gold}" stroke-width="2"/>
+  <rect x="9" y="9" width="222" height="382" rx="6" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
+  <text x="120" y="31" text-anchor="middle" font-family="${SANS}" font-size="9" letter-spacing="2.5" fill="${C.gold2}">${esc(f.epithet.toUpperCase())}</text>
+  <g clip-path="url(#sc)">${SCENES[f.scene]()}<g transform="translate(22 42)">${pt.els}</g></g>
+  <rect x="22" y="42" width="196" height="272" rx="6" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
+  <rect x="38" y="324" width="164" height="34" rx="3" fill="${f.col}"/>
+  <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="${C.gold2}" stroke-opacity=".7"/>
+  <text x="120" y="346" text-anchor="middle" font-family="${SERIF}" font-size="15" font-weight="700" letter-spacing="3" fill="#fff">${esc(p.name.toUpperCase())}</text>
+  <text x="26" y="346" text-anchor="middle" font-family="${JP}" font-size="13" fill="${C.gold}">${KANJI[i] || ''}</text>
+  <g class="sway" style="transform-origin:120px 358px">
+    <path d="M120 358V366" stroke="${C.gold}" stroke-width="2"/><circle cx="120" cy="369" r="3.5" fill="${C.gold2}"/>
+    <path d="M116 372L113 392H127L124 372Z" fill="${C.gold}"/>
+  </g>
+</svg>`;
+}
+
+function row(p, f, i) {
+  const stack = p.stack.join(' · ');
+  const d = wrap(p.desc, 88);
+  const h = 72 + d.length * 18;
+  return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="800" height="${h}" role="img" aria-label="${esc(p.name)}: ${esc(p.desc)} (${esc(stack)})">
+  <rect x="1" y="1" width="798" height="${h - 2}" rx="8" fill="${C.lacquer}" stroke="${C.gold}" stroke-opacity=".55"/>
+  <rect x="1" y="1" width="7" height="${h - 2}" rx="3.5" fill="${f.light}"/>
+  <circle cx="44" cy="${h / 2}" r="18" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
+  <text x="44" y="${h / 2 + 6}" text-anchor="middle" font-family="${JP}" font-size="16" fill="${C.gold2}">${KANJI[i] || i + 1}</text>
+  <text x="80" y="31" font-family="${SERIF}" font-size="18" font-weight="700" fill="${C.frost}">${esc(p.name)} <tspan font-family="${SANS}" font-weight="400" font-size="13" fill="${C.muted}">· ${esc(f.epithet)}</tspan></text>
+  ${d.map((l, k) => `<text x="80" y="${53 + k * 18}" font-family="${SANS}" font-size="13" fill="${C.ice2}" fill-opacity=".9">${esc(l)}</text>`).join('')}
+  <text x="80" y="${53 + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="600" fill="${f.light}">${esc(stack)}</text>
+  <rect x="724" y="${h / 2 - 20}" width="58" height="40" rx="4" fill="${C.crimson}"/>
+  <rect x="727" y="${h / 2 - 17}" width="52" height="34" rx="3" fill="none" stroke="${C.gold2}" stroke-opacity=".6"/>
+  <path d="M747 ${h / 2 - 8}l10 8-10 8" fill="none" stroke="${C.gold2}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+}
+
+// ---------------------------------------------------------------- letters (contacts)
+const SEAL_ICON = {
+  linkedin: `<text x="0" y="6" text-anchor="middle" font-family="${SANS}" font-size="17" font-weight="800" fill="#fff">in</text>`,
+  email: `<rect x="-9" y="-6" width="18" height="12" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-8 -5L0 1 8 -5" fill="none" stroke="#fff" stroke-width="1.8"/>`,
+  portfolio: `<circle r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><ellipse rx="3.8" ry="8.5" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M-8.5 0h17" stroke="#fff" stroke-width="1.4"/>`,
+};
+const LETTER_LABEL = { linkedin: 'LinkedIn', email: 'Write a Letter', portfolio: 'Portfolio' };
+function letter(kind, seed) {
+  const rnd = rng(seed);
+  const pt = petals(rnd, 6, 240, 190);
+  const blossoms = [[214, 22], [196, 38], [226, 50], [180, 16]].map(([x, y]) =>
+    `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-5" rx="4.5" ry="6" transform="rotate(${a})" fill="#f4a0bd"/>`).join('')}<circle r="2.4" fill="#fff4c2"/></g>`).join('');
+  return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="240" height="190" role="img" aria-label="${esc(LETTER_LABEL[kind])}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fcdf7"/><stop offset="1" stop-color="#e6f2ff"/></linearGradient>
+    <clipPath id="frame"><rect width="240" height="190" rx="10"/></clipPath>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1d2a5c" flood-opacity=".25"/></filter>
+  </defs>
+  <style>${pt.css}</style>
+  <g clip-path="url(#frame)">
+    <rect width="240" height="190" fill="url(#bg)"/>
+    <path d="M240 6C214 14 196 30 172 34M214 18C206 30 204 44 208 56" stroke="#5a3b33" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${blossoms}
+    <g filter="url(#sh)">
+      <rect x="55" y="56" width="130" height="86" rx="3" fill="${C.washi}" stroke="#d8cfbd"/>
+    </g>
+    <path d="M55 56L120 104L185 56" fill="none" stroke="#cfc3ad" stroke-width="1.4"/>
+    <path d="M55 142L104 102M185 142L136 102" stroke="#e1d8c6" stroke-width="1.2"/>
+    <circle cx="120" cy="102" r="19" fill="#a8263c"/>
+    <circle cx="120" cy="102" r="15" fill="${C.crimson}" stroke="#8e1f35"/>
+    <g transform="translate(120 102)">${SEAL_ICON[kind]}</g>
+    <text x="120" y="172" text-anchor="middle" font-family="${SERIF}" font-size="16" font-weight="700" fill="#1d2a5c">${esc(LETTER_LABEL[kind])}</text>
+    ${pt.els}
+  </g>
+  <rect x="1" y="1" width="238" height="188" rx="10" fill="none" stroke="${C.gold}" stroke-width="2"/>
+</svg>`;
+}
+
+// ---------------------------------------------------------------- assets + README
+function assets(content) {
+  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer() };
+  HEADINGS.forEach((_, i) => { out[`ch-${i + 1}.svg`] = heading(i); });
+  content.projects.forEach((p, i) => {
+    out[`card-${p.key}.svg`] = card(p, flavorOf(p, i), i);
+    out[`row-${p.key}.svg`] = row(p, flavorOf(p, i), i);
+  });
+  ['linkedin', 'email', 'portfolio'].forEach((k, i) => { out[`contact-${k}.svg`] = letter(k, 61 + i); });
+  return out;
+}
+
+function readme(content, a) {
+  const BADGE_BG = '161d47';
+  const LOGO = ['a9d4ff', 'f29bbb', 'd6b25e'];
+  const ch = i => `<img src="${a(`ch-${i + 1}.svg`)}" width="85%" alt="Chapter ${ROMAN[i]} — ${HEADINGS[i]}"/>`;
+  const div = `<img src="${a('divider.svg')}" width="70%" alt=""/>\n<br/><br/>`;
+  const c = content.contacts;
+  return `<div align="center">
+
+<img src="${a('header.svg')}" width="100%" alt="Frostflake Heron — ${esc(content.name)} | ${esc(content.user)}, ${esc(content.role)}"/>
+
+<br/><br/>
+
+${ch(0)}
+
+<br/><br/>
+
+${content.bio.map(md).join('<br/>\n')}
+
+${div}
+
+${ch(1)}
+
+<br/><br/>
+
+${content.stack.map((g, i) => `<b>${KANJI[i]} · ${esc(g.title)}</b><br/>
+${g.items.map(it => badge(it, BADGE_BG, LOGO[i % LOGO.length])).join('\n')}`).join('\n\n')}
+
+${div}
+
+${ch(2)}
+
+<br/><br/>
+
+${content.projects.map((p, i) => `<a href="${p.url}"><img src="${a(`card-${p.key}.svg`)}" width="190" alt="${esc(p.name)} — ${esc(flavorOf(p, i).epithet)}"/></a>`).join('\n')}
+
+<br/><br/>
+
+${content.projects.map(p => `<a href="${p.url}"><img src="${a(`row-${p.key}.svg`)}" width="85%" alt="${esc(p.name)}: ${esc(p.desc)} ${esc(p.stack.join(', '))}"/></a>`).join('\n')}
+
+${div}
+
+${ch(3)}
+
+<br/><br/>
+
+<img src="${a('records-activity.svg')}" width="85%" alt="Contribution ledger: last 31 days and the past year"/>
+
+<br/><br/>
+
+<img src="${a('records-laurels.svg')}" width="85%" alt="Ranks: commits, pull requests, reviews, issues, stars, repositories, followers and experience"/>
+
+${div}
+
+${ch(4)}
+
+<br/><br/>
+
+<i>${esc(content.closing)}</i>
+
+<br/><br/>
+
+<a href="${c.linkedin}"><img src="${a('contact-linkedin.svg')}" width="200" alt="LinkedIn"/></a>
+<a href="mailto:${c.email}"><img src="${a('contact-email.svg')}" width="200" alt="Email: ${esc(c.email)}"/></a>
+<a href="${c.portfolio}"><img src="${a('contact-portfolio.svg')}" width="200" alt="Portfolio: ${esc(c.portfolio.replace(/^https?:\/\//, ''))}"/></a>
+
+<br/><br/>
+
+<img src="${a('footer.svg')}" width="100%" alt="Until the next festival — may the snow fall gently on your code."/>
+
+</div>
+`;
+}
+
+const records = {
+  font: SANS,
+  markFont: JP,
+  panel: C.lacquer, panel2: '#1f2858', line: '#36427e', line2: C.gold,
+  ink: C.ink, muted: C.muted,
+  stroke: '#8cc8ff', area: '#8cc8ff', peak: C.pink,
+  heat: ['#222b5c', '#2d4a8a', '#3f73b8', '#6fa8e6', '#bfe0ff'],
+  ranks: [
+    { name: 'Shirasagi', mark: '伍', col: C.gold },
+    { name: 'Commissioner', mark: '肆', col: '#e0566e' },
+    { name: 'Hatamoto', mark: '参', col: C.pink },
+    { name: 'Retainer', mark: '弐', col: '#8cc8ff' },
+    { name: 'Apprentice', mark: '壱', col: '#9aa6cf' },
+  ],
+  unwritten: { name: 'Unpainted', mark: '?', col: '#3a4478' },
+  onRank: C.lacquer,
+  labels: { last31: 'The last 31 days', year: 'A year of festivals' },
+};
+
+module.exports = { id: 'ayaka', name: 'Frostflake Heron — Kamisato Ayaka', assets, readme, records };

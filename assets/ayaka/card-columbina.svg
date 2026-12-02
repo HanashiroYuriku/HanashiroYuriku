@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="Columbina — Moon over Susuki">
+  <defs><clipPath id="sc"><rect x="22" y="42" width="196" height="272" rx="6"/></clipPath></defs>
+  <style>.fall{animation:fall linear infinite}@keyframes fall{from{transform:translate(0,-24px) rotate(0)}to{transform:translate(-140px,296px) rotate(560deg)}}.sway{animation:sway 4.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}</style>
+  <rect x="1" y="1" width="238" height="398" rx="10" fill="#141a3e" stroke="#d6b25e" stroke-width="2"/>
+  <rect x="9" y="9" width="222" height="382" rx="6" fill="none" stroke="#d6b25e" stroke-opacity=".45"/>
+  <text x="120" y="31" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" letter-spacing="2.5" fill="#f0d999">MOON OVER SUSUKI</text>
+  <g clip-path="url(#sc)"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21184f"/><stop offset="1" stop-color="#6a58b0"/></linearGradient>
+      <radialGradient id="mg"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <circle cx="120" cy="140" r="96" fill="url(#mg)"/><circle cx="120" cy="140" r="56" fill="#f6f0ff"/>
+      <circle cx="104" cy="128" r="8" fill="#e6defa"/><circle cx="134" cy="156" r="5" fill="#e6defa"/>
+      <path d="M22 262Q80 236 130 252T218 244V314H22Z" fill="#1a1440"/><path d="M24 314Q20 272 14 244" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="14" cy="244" rx="3" ry="9" transform="rotate(-10 14 244)" fill="#d9cfa0" opacity=".8"/><path d="M36.5 314Q42.9 249.8 52.5 207" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="52.5" cy="207" rx="3" ry="9" transform="rotate(16 52.5 207)" fill="#d9cfa0" opacity=".8"/><path d="M49 314Q40.2 257.6 27 220" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="27" cy="220" rx="3" ry="9" transform="rotate(-22 27 220)" fill="#d9cfa0" opacity=".8"/><path d="M61.5 314Q65.5 265.4 71.5 233" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="71.5" cy="233" rx="3" ry="9" transform="rotate(10 71.5 233)" fill="#d9cfa0" opacity=".8"/><path d="M74 314Q67.6 243.2 58 196" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="58" cy="196" rx="3" ry="9" transform="rotate(-16 58 196)" fill="#d9cfa0" opacity=".8"/><path d="M86.5 314Q95.3 251 108.5 209" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="108.5" cy="209" rx="3" ry="9" transform="rotate(22 108.5 209)" fill="#d9cfa0" opacity=".8"/><path d="M99 314Q95 258.8 89 222" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="89" cy="222" rx="3" ry="9" transform="rotate(-10 89 222)" fill="#d9cfa0" opacity=".8"/><path d="M111.5 314Q117.9 266.6 127.5 235" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="127.5" cy="235" rx="3" ry="9" transform="rotate(16 127.5 235)" fill="#d9cfa0" opacity=".8"/><path d="M124 314Q115.2 244.4 102 198" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="102" cy="198" rx="3" ry="9" transform="rotate(-22 102 198)" fill="#d9cfa0" opacity=".8"/><path d="M136.5 314Q140.5 252.2 146.5 211" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="146.5" cy="211" rx="3" ry="9" transform="rotate(10 146.5 211)" fill="#d9cfa0" opacity=".8"/><path d="M149 314Q142.6 260 133 224" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="133" cy="224" rx="3" ry="9" transform="rotate(-16 133 224)" fill="#d9cfa0" opacity=".8"/><path d="M161.5 314Q170.3 267.8 183.5 237" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="183.5" cy="237" rx="3" ry="9" transform="rotate(22 183.5 237)" fill="#d9cfa0" opacity=".8"/><path d="M174 314Q170 245.60000000000002 164 200" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="164" cy="200" rx="3" ry="9" transform="rotate(-10 164 200)" fill="#d9cfa0" opacity=".8"/><path d="M186.5 314Q192.9 253.4 202.5 213" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="202.5" cy="213" rx="3" ry="9" transform="rotate(16 202.5 213)" fill="#d9cfa0" opacity=".8"/><path d="M199 314Q190.2 261.2 177 226" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="177" cy="226" rx="3" ry="9" transform="rotate(-22 177 226)" fill="#d9cfa0" opacity=".8"/><path d="M211.5 314Q215.5 269 221.5 239" stroke="#1a1440" stroke-width="3" fill="none"/>
+      <ellipse cx="221.5" cy="239" rx="3" ry="9" transform="rotate(10 221.5 239)" fill="#d9cfa0" opacity=".8"/><g transform="translate(22 42)"><g transform="translate(67 0)"><g class="fall" style="animation-duration:11.7s;animation-delay:-1.8s"><path d="M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z" transform="scale(0.69)" fill="#f29bbb" opacity=".9"/></g></g><g transform="translate(131 0)"><g class="fall" style="animation-duration:11.5s;animation-delay:-1.0s"><path d="M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z" transform="scale(0.72)" fill="#ffe1ea" opacity=".9"/></g></g><g transform="translate(188 0)"><g class="fall" style="animation-duration:11.0s;animation-delay:-0.4s"><path d="M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z" transform="scale(0.77)" fill="#f29bbb" opacity=".9"/></g></g><g transform="translate(187 0)"><g class="fall" style="animation-duration:17.0s;animation-delay:-14.6s"><path d="M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z" transform="scale(1.00)" fill="#f29bbb" opacity=".9"/></g></g></g></g>
+  <rect x="22" y="42" width="196" height="272" rx="6" fill="none" stroke="#d6b25e" stroke-width="1.4"/>
+  <rect x="38" y="324" width="164" height="34" rx="3" fill="#5a4aa8"/>
+  <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="#f0d999" stroke-opacity=".7"/>
+  <text x="120" y="346" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15" font-weight="700" letter-spacing="3" fill="#fff">COLUMBINA</text>
+  <text x="26" y="346" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="13" fill="#d6b25e">壱</text>
+  <g class="sway" style="transform-origin:120px 358px">
+    <path d="M120 358V366" stroke="#d6b25e" stroke-width="2"/><circle cx="120" cy="369" r="3.5" fill="#f0d999"/>
+    <path d="M116 372L113 392H127L124 372Z" fill="#d6b25e"/>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+// The profile itself. Every theme renders this same content: edit here, not in README.md.
+// After editing, run `node scripts/build.js` (or just push; the GitHub Action rebuilds).
+
+module.exports = {
+  user: 'HanashiroYuriku',
+  name: 'Dionisius Geovanni Caesario',
+  role: 'Backend & Golang Enthusiast',
+
+  // one entry per line; **bold** works
+  bio: [
+    'An Informatics graduate from **Universitas Atma Jaya Yogyakarta** specializing in backend development.',
+    'I am deeply passionate about building scalable, maintainable, and high-performance applications,',
+    'with a strong focus on **Clean Architecture** and **Modular Structures**.',
+  ],
+
+  // logo = a Simple Icons slug (https://simpleicons.org), or leave it out
+  stack: [
+    {
+      title: 'Languages',
+      items: [
+        { label: 'Go', logo: 'go' },
+        { label: 'C#', logo: 'csharp' },
+        { label: 'TypeScript', logo: 'typescript' },
+        { label: 'JavaScript', logo: 'javascript' },
+        { label: 'PHP', logo: 'php' },
+      ],
+    },
+    {
+      title: 'Frameworks & Libraries',
+      items: [
+        { label: 'Fiber', logo: 'go' },
+        { label: 'GORM' },
+        { label: '.NET', logo: 'dotnet' },
+        { label: 'EF Core', logo: 'dotnet' },
+        { label: 'MediatR (CQRS)' },
+        { label: 'Serilog' },
+        { label: 'Next.js', logo: 'nextdotjs' },
+        { label: 'Laravel', logo: 'laravel' },
+      ],
+    },
+    {
+      title: 'Databases, Caching & Paradigms',
+      items: [
+        { label: 'PostgreSQL', logo: 'postgresql' },
+        { label: 'MySQL', logo: 'mysql' },
+        { label: 'MariaDB', logo: 'mariadb' },
+        { label: 'Redis', logo: 'redis' },
+        { label: 'Clean Architecture' },
+      ],
+    },
+  ],
+
+  // key: a short id; themes look it up for each project's colour and emblem
+  projects: [
+    {
+      key: 'columbina', name: 'Columbina', url: 'https://github.com/HanashiroYuriku/Columbina',
+      desc: 'A backend service designed with Clean Architecture, Vertical Slice Architecture, and the CQRS pattern.',
+      stack: ['.NET', 'MySQL', 'Cortex.Mediator', 'RFC 7807', 'EF Core', 'Fluent API Configuration'],
+    },
+    {
+      key: 'furina', name: 'Furina', url: 'https://github.com/HanashiroYuriku/furina',
+      desc: 'A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules.',
+      stack: ['Go', 'Fiber', 'GORM', 'PostgreSQL'],
+    },
+    {
+      key: 'robin', name: 'Robin', url: 'https://github.com/HanashiroYuriku/robin',
+      desc: 'A sleek Terminal User Interface (TUI) lyrics player built for the command line.',
+      stack: ['Go', 'Bubble Tea'],
+    },
+    {
+      key: 'ayaka', name: 'Ayaka', url: 'https://github.com/HanashiroYuriku/ayaka',
+      desc: 'A backend service designed with strict adherence to Clean Architecture patterns.',
+      stack: ['Go', 'GORM', 'PostgreSQL'],
+    },
+  ],
+
+  closing: "Let's discuss backend architecture, Go development, or potential opportunities!",
+  contacts: {
+    linkedin: 'https://www.linkedin.com/in/dionisius-geovanni-caesario-1a5419225/',
+    email: 'dionisiuscaesario@gmail.com',
+    portfolio: 'https://dionisiuscaesario.vercel.app',
+  },
+};
