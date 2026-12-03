@@ -58,9 +58,9 @@ module.exports = {
       stack: ['.NET', 'MySQL', 'Cortex.Mediator', 'RFC 7807', 'EF Core', 'Fluent API Configuration'],
     },
     {
-      key: 'furina', name: 'Furina', url: 'https://github.com/HanashiroYuriku/furina',
-      desc: 'A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules.',
-      stack: ['Go', 'Fiber', 'GORM', 'PostgreSQL'],
+      key: 'sandrone', name: 'Sandrone', url: 'https://github.com/HanashiroYuriku/sandrone',
+      desc: 'A strictly typed, modular Next.js frontend template for multi-tenant SaaS, ERP, kiosk/POS with offline sales, and admin dashboards.',
+      stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query'],
     },
     {
       key: 'robin', name: 'Robin', url: 'https://github.com/HanashiroYuriku/robin',
@@ -71,6 +71,22 @@ module.exports = {
       key: 'ayaka', name: 'Ayaka', url: 'https://github.com/HanashiroYuriku/ayaka',
       desc: 'A backend service designed with strict adherence to Clean Architecture patterns.',
       stack: ['Go', 'GORM', 'PostgreSQL'],
+    },
+    // status: 'wip' marks a project that is still being built
+    {
+      key: 'furina', name: 'Furina', url: 'https://github.com/HanashiroYuriku/furina', status: 'wip',
+      desc: 'A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules.',
+      stack: ['Go', 'Fiber', 'GORM', 'PostgreSQL'],
+    },
+    {
+      key: 'pulonia', name: 'Pulonia', url: 'https://github.com/HanashiroYuriku/Pulonia', status: 'wip',
+      desc: 'A network pinger built on the Columbina template, with Clean Architecture, CQRS, JWT auth and health checks.',
+      stack: ['.NET', 'MySQL', 'EF Core', 'Cortex.Mediator', 'FluentValidation', 'Serilog'],
+    },
+    {
+      key: 'aino', name: 'Aino', url: 'https://github.com/HanashiroYuriku/Aino', status: 'wip',
+      desc: 'An ASP.NET Core MVC web application layered into Core, Infrastructure and Web with Clean Architecture.',
+      stack: ['.NET', 'ASP.NET Core MVC', 'EF Core'],
     },
   ],
 

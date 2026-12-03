@@ -22,7 +22,11 @@ const FLAVOR = {
   furina: { epithet: 'Waves of Seigaiha', col: '#2f5fb0', light: '#8cc8ff', scene: 'waves' },
   robin: { epithet: 'Warbler in Bloom', col: '#c2456f', light: '#f6a6c1', scene: 'warbler' },
   ayaka: { epithet: 'Camellia in Snow', col: C.crimson, light: '#ff9aab', scene: 'camellia' },
+  sandrone: { epithet: 'Maples over the Stream', col: '#c0532a', light: '#ffb08a', scene: 'maple' },
+  pulonia: { epithet: 'Paulownia in Bloom', col: '#2f7f6f', light: '#8fe0cc', scene: 'paulownia' },
+  aino: { epithet: 'Iris by the Bridge', col: '#4f7f3a', light: '#b5e08f', scene: 'iris' },
 };
+const WIP = p => p.status === 'wip';
 const FALLBACK = Object.values(FLAVOR);
 const flavorOf = (p, i) => FLAVOR[p.key] || FALLBACK[i % FALLBACK.length];
 const KANJI = ['壱', '弐', '参', '肆', '伍', '陸', '漆', '捌', '玖', '拾'];
@@ -300,19 +304,74 @@ const SCENES = {
         <path d="M-40 -34Q-20 -50 4 -46" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
       </g>`;
   },
+  maple: () => {
+    // a five-lobed leaf with shorter lower lobes
+    const leaf = (x, y, s, r, col) => {
+      const lobe = [1, .82, .6, .6, .82];
+      const pts = Array.from({ length: 10 }, (_, k) => {
+        const a = (-90 + k * 36) * Math.PI / 180, rr = k % 2 ? .38 : lobe[k / 2];
+        return `${(Math.cos(a) * rr * 14).toFixed(1)} ${(Math.sin(a) * rr * 14).toFixed(1)}`;
+      }).join('L');
+      return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M${pts}Z" fill="${col}"/><path d="M0 0V14" stroke="${col}" stroke-width="1.4"/></g>`;
+    };
+    const cols = ['#d2452b', '#e8742f', '#f2a33a', '#b8322a'];
+    const leaves = [[150, 78, 1.5, 10], [182, 104, 1.1, -20], [124, 112, 1.2, 30], [196, 70, .9, 5], [94, 150, 1, -35], [160, 150, .8, 50],
+      [60, 196, .9, 15], [130, 196, 1.1, -10], [184, 214, .8, 40], [80, 238, .7, -25]]
+      .map(([x, y, s, r], k) => leaf(x, y, s, r, cols[k % cols.length])).join('');
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1dc"/><stop offset="1" stop-color="#f3c18f"/></linearGradient></defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <circle cx="70" cy="96" r="30" fill="#fff" opacity=".45"/>
+      <path d="M218 52C190 62 168 76 140 86M176 70C170 88 172 100 180 112M150 82C140 96 132 104 120 110" stroke="#5a3424" stroke-width="5" fill="none" stroke-linecap="round"/>
+      ${leaves}
+      <path d="M22 262Q60 248 100 262T180 260T218 254V314H22Z" fill="#5e98d6"/>
+      <path d="M30 276Q70 264 110 276T200 272M40 294Q80 284 120 294T214 290" fill="none" stroke="#e6f2ff" stroke-width="2.4" stroke-linecap="round"/>
+      ${leaf(150, 284, .7, 25, '#e8742f')}${leaf(70, 302, .6, -40, '#d2452b')}`;
+  },
+  paulownia: () => {
+    // three upright flower spikes (5-7-5) above three broad leaves
+    const spike = (x, rows) => Array.from({ length: rows }, (_, r) => {
+      const n = Math.max(1, Math.ceil((rows - r) / 2)), y = 196 - r * 15;
+      return Array.from({ length: n }, (_, k) => `<circle cx="${(x + (k - (n - 1) / 2) * 11).toFixed(1)}" cy="${y}" r="5.4" fill="${(r + k) % 2 ? '#7b5fb5' : '#a98bd6'}"/>`).join('');
+    }).join('');
+    const heart = (x, y, s, r) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 22C-26 6 -30 -14 -14 -20C-6 -23 0 -16 0 -10C0 -16 6 -23 14 -20C30 -14 26 6 0 22Z" fill="#2f6f5f"/>
+      <path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 18V-8M0 4L-12 -6M0 4L12 -6" stroke="#9fd8c4" stroke-width="1.4" fill="none"/>`;
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0faf6"/><stop offset="1" stop-color="#b6e0d2"/></linearGradient></defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <circle cx="176" cy="84" r="26" fill="${C.gold2}" opacity=".55"/>
+      <path d="M78 214V180M120 214V140M162 214V180" stroke="#3f7f60" stroke-width="2.4"/>
+      ${spike(78, 5)}${spike(120, 7)}${spike(162, 5)}
+      ${heart(78, 252, 1.3, -24)}${heart(162, 252, 1.3, 24)}${heart(120, 266, 1.6, 0)}`;
+  },
+  iris: () => {
+    const flower = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+        ${[-40, 40, 180].map(r => `<ellipse cy="14" rx="9" ry="16" transform="rotate(${r})" fill="#5b3fa8"/><path d="M0 4V20" stroke="#f2c84b" stroke-width="2.4" transform="rotate(${r})"/>`).join('')}
+        ${[-20, 20, 0].map(r => `<ellipse cy="-14" rx="6" ry="14" transform="rotate(${r * 1.6})" fill="#8a6fd6"/>`).join('')}</g>`;
+    const blades = [[44, 170, -6], [64, 120, 4], [90, 150, -3], [112, 98, 5], [142, 128, -4], [164, 150, 6], [190, 112, -5], [206, 170, 3]]
+      .map(([x, top, lean]) => `<path d="M${x} 300Q${x + lean} ${(300 + top) / 2} ${x + lean * 2} ${top}" stroke="#4f8f3a" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('');
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9ee"/><stop offset="1" stop-color="#cfe3b4"/></linearGradient></defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <rect x="22" y="268" width="196" height="46" fill="#9cc7e8"/>
+      <path d="M30 282Q70 274 110 282T210 280" fill="none" stroke="#e8f4ff" stroke-width="2"/>
+      ${blades}
+      ${flower(70, 140, 1)}${flower(124, 110, 1.15)}${flower(178, 150, .95)}
+      <path d="M22 262L118 238L126 252L22 280Z" fill="#7a4e2d"/><path d="M112 254L218 276V296L104 268Z" fill="#8c5c36"/>
+      <path d="M22 262L118 238M112 254L218 276" stroke="#5a3820" stroke-width="2"/>`;
+  },
 };
 
 function card(p, f, i) {
   const rnd = rng(100 + i * 7);
   const pt = petals(rnd, 4, 196, 272);
   return `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="${esc(p.name)} — ${esc(f.epithet)}">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="${esc(p.name)} — ${esc(f.epithet)}${WIP(p) ? ' (in progress)' : ''}">
   <defs><clipPath id="sc"><rect x="22" y="42" width="196" height="272" rx="6"/></clipPath></defs>
   <style>${pt.css}${SWAY_CSS}</style>
   <rect x="1" y="1" width="238" height="398" rx="10" fill="${C.lacquer}" stroke="${C.gold}" stroke-width="2"/>
   <rect x="9" y="9" width="222" height="382" rx="6" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
   <text x="120" y="31" text-anchor="middle" font-family="${SANS}" font-size="9" letter-spacing="2.5" fill="${C.gold2}">${esc(f.epithet.toUpperCase())}</text>
-  <g clip-path="url(#sc)">${SCENES[f.scene]()}<g transform="translate(22 42)">${pt.els}</g></g>
+  <g clip-path="url(#sc)">${SCENES[f.scene]()}<g transform="translate(22 42)">${pt.els}</g>
+    ${WIP(p) ? `<g transform="translate(218 42) rotate(45)"><rect x="-90" y="44" width="180" height="18" fill="#3b4a8f"/><path d="M-90 46H90M-90 60H90" stroke="${C.gold2}" stroke-opacity=".7"/>
+      <text y="57" text-anchor="middle" font-family="${SANS}" font-size="8.5" font-weight="700" letter-spacing="1.5" fill="#fff"><tspan font-family="${JP}">未完</tspan> · IN PROGRESS</text></g>` : ''}</g>
   <rect x="22" y="42" width="196" height="272" rx="6" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
   <rect x="38" y="324" width="164" height="34" rx="3" fill="${f.col}"/>
   <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="${C.gold2}" stroke-opacity=".7"/>
@@ -343,7 +402,7 @@ function row(p, f, i) {
   const blossoms = Array.from({ length: 9 }, () => plum(x0 + rnd() * head, yf + rnd() * (yb - yf), .7 + rnd() * .7, (.45 + rnd() * .4).toFixed(2))).join('');
   const twigs = `<path d="M${x0} ${yb - 10}C${x0 + 40} ${yb - 30} ${x0 + 80} ${yf + 30} ${hx - 10} ${yf + 6}M${x0 + 60} ${yb - 24}C${x0 + 80} ${yb - 14} ${x0 + 100} ${yb - 12} ${x0 + 120} ${yb - 2}" fill="none" stroke="#f6e2bd" stroke-opacity=".45" stroke-width="1.6"/>`;
   return `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="800" height="${h}" role="img" aria-label="${esc(p.name)}: ${esc(p.desc)} (${esc(stack)})">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="800" height="${h}" role="img" aria-label="${esc(p.name)}${p.status === 'wip' ? ' (in progress)' : ''}: ${esc(p.desc)} (${esc(stack)})">
   <defs>
     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c690"/><stop offset=".6" stop-color="#d4af72"/><stop offset="1" stop-color="#bf9558"/></linearGradient>
     <linearGradient id="lacq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65a4e"/><stop offset="1" stop-color="#8a3a32"/></linearGradient>
@@ -367,15 +426,15 @@ function row(p, f, i) {
   <text x="${x0 + head / 2}" y="${my + 8}" text-anchor="middle" font-family="${JP}" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第${KANJI[i] || i + 1}番</text>
 
   <!-- writing on the wood -->
-  <text x="${tx}" y="${yf + 26}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#43260f">${esc(p.name)} <tspan font-family="${SANS}" font-weight="400" font-size="13" fill="#7a5530">· ${esc(f.epithet)}</tspan></text>
+  <text x="${tx}" y="${yf + 26}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#43260f">${esc(p.name)} <tspan font-family="${SANS}" font-weight="400" font-size="13" fill="#7a5530">· ${esc(f.epithet)}</tspan>${WIP(p) ? `<tspan font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="1.2" fill="#3b4a8f">  · IN PROGRESS</tspan>` : ''}</text>
   ${d.map((l, k) => `<text x="${tx}" y="${yf + 48 + k * 18}" font-family="${SANS}" font-size="13" fill="#3f2a17">${esc(l)}</text>`).join('')}
   <text x="${tx}" y="${yf + 48 + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="700" fill="${f.col}">${esc(stack)}</text>
 
-  <!-- 大吉 seal -->
+  <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
   <g transform="translate(724 ${my}) rotate(-6)">
-    <rect x="-23" y="-27" width="46" height="54" rx="5" fill="${C.crimson}" fill-opacity=".92"/>
+    <rect x="-23" y="-27" width="46" height="54" rx="5" fill="${WIP(p) ? '#3b4a8f' : C.crimson}" fill-opacity=".92"/>
     <rect x="-19" y="-23" width="38" height="46" rx="3" fill="none" stroke="#fbe3df" stroke-opacity=".8" stroke-width="1.4"/>
-    <text y="-3" text-anchor="middle" font-family="${JP}" font-size="18" font-weight="700" fill="#fff3ef">大</text>
+    <text y="-3" text-anchor="middle" font-family="${JP}" font-size="18" font-weight="700" fill="#fff3ef">${WIP(p) ? '末' : '大'}</text>
     <text y="18" text-anchor="middle" font-family="${JP}" font-size="18" font-weight="700" fill="#fff3ef">吉</text>
   </g>
 </svg>`;

@@ -30,16 +30,22 @@ with a strong focus on <b>Clean Architecture</b> and <b>Modular Structures</b>.
 <br/><br/>
 
 <a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/card-columbina.svg" width="190" alt="Columbina — Moon over Susuki"/></a>
-<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="190" alt="Furina — Waves of Seigaiha"/></a>
+<a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/card-sandrone.svg" width="190" alt="Sandrone — Maples over the Stream"/></a>
 <a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="190" alt="Robin — Warbler in Bloom"/></a>
 <a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="190" alt="Ayaka — Camellia in Snow"/></a>
+<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="190" alt="Furina — Waves of Seigaiha"/></a>
+<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="190" alt="Pulonia — Paulownia in Bloom"/></a>
+<a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="190" alt="Aino — Iris by the Bridge"/></a>
 
 <br/><br/>
 
 <a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/row-columbina.svg" width="85%" alt="Columbina: A backend service designed with Clean Architecture, Vertical Slice Architecture, and the CQRS pattern. .NET, MySQL, Cortex.Mediator, RFC 7807, EF Core, Fluent API Configuration"/></a>
-<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/row-furina.svg" width="85%" alt="Furina: A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules. Go, Fiber, GORM, PostgreSQL"/></a>
+<a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/row-sandrone.svg" width="85%" alt="Sandrone: A strictly typed, modular Next.js frontend template for multi-tenant SaaS, ERP, kiosk/POS with offline sales, and admin dashboards. Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query"/></a>
 <a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/row-robin.svg" width="85%" alt="Robin: A sleek Terminal User Interface (TUI) lyrics player built for the command line. Go, Bubble Tea"/></a>
 <a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/row-ayaka.svg" width="85%" alt="Ayaka: A backend service designed with strict adherence to Clean Architecture patterns. Go, GORM, PostgreSQL"/></a>
+<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/row-furina.svg" width="85%" alt="Furina: A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules. Go, Fiber, GORM, PostgreSQL"/></a>
+<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/row-pulonia.svg" width="85%" alt="Pulonia: A network pinger built on the Columbina template, with Clean Architecture, CQRS, JWT auth and health checks. .NET, MySQL, EF Core, Cortex.Mediator, FluentValidation, Serilog"/></a>
+<a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/row-aino.svg" width="85%" alt="Aino: An ASP.NET Core MVC web application layered into Core, Infrastructure and Web with Clean Architecture. .NET, ASP.NET Core MVC, EF Core"/></a>
 
 <img src="./assets/ayaka/divider.svg" width="70%" alt=""/>
 <br/><br/>

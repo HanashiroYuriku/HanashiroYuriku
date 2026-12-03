@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 128" width="800" height="128" role="img" aria-label="Aino (in progress): An ASP.NET Core MVC web application layered into Core, Infrastructure and Web with Clean Architecture. (.NET · ASP.NET Core MVC · EF Core)">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c690"/><stop offset=".6" stop-color="#d4af72"/><stop offset="1" stop-color="#bf9558"/></linearGradient>
+    <linearGradient id="lacq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65a4e"/><stop offset="1" stop-color="#8a3a32"/></linearGradient>
+    <clipPath id="headClip"><rect x="20" y="16" width="150" height="100"/></clipPath>
+    <filter id="sh" x="-2%" y="-10%" width="104%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#sh)">
+    <path d="M20 16L28 8H786L778 16V116L786 108V8" fill="#b88d50"/>
+    <rect x="20" y="16" width="758" height="100" fill="url(#wood)"/>
+  </g>
+  <path d="M20 16L28 8H786L778 16Z" fill="#f0dcb0"/>
+  <path d="M778 16L786 8V108L778 116Z" fill="#a98048"/>
+  <g stroke="#9b733a" stroke-opacity=".28" stroke-width="1" fill="none"><path d="M191 46.8C371 47.9 551 45.8 778 47.4"/><path d="M249 23.6C429 23.6 609 23.6 778 23.6"/><path d="M217 53.9C397 55.3 577 52.5 778 54.6"/><path d="M211 86.5C391 88.3 571 84.7 778 87.4"/><path d="M181 70.0C361 67.6 541 72.3 778 68.8"/><path d="M243 41.0C423 38.5 603 43.5 778 39.8"/></g>
+
+  <!-- lacquered head -->
+  <rect x="20" y="16" width="150" height="100" fill="url(#lacq)"/>
+  <path d="M20 16L28 8H178L170 16Z" fill="#cf7466"/>
+  <g clip-path="url(#headClip)"><path d="M20 106C60 86 100 46 160 22M80 92C100 102 120 104 140 114" fill="none" stroke="#f6e2bd" stroke-opacity=".45" stroke-width="1.6"/><g transform="translate(44.4 30.2) rotate(50) scale(0.87)" opacity="0.77">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(100.0 70.9) rotate(59) scale(0.82)" opacity="0.54">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(164.8 85.9) rotate(29) scale(0.73)" opacity="0.66">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(111.5 38.5) rotate(37) scale(1.22)" opacity="0.83">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(40.6 66.1) rotate(47) scale(1.27)" opacity="0.45">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(97.0 91.2) rotate(58) scale(1.28)" opacity="0.47">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(86.6 99.3) rotate(20) scale(1.11)" opacity="0.82">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(93.4 83.3) rotate(8) scale(1.27)" opacity="0.83">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(145.5 54.6) rotate(15) scale(1.17)" opacity="0.76">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g></g>
+  <path d="M170 16V116" stroke="#6e2c25" stroke-width="2"/>
+  <path d="M20 16V116" stroke="#6e2c25" stroke-opacity=".6"/>
+  <text x="95" y="74" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第漆番</text>
+
+  <!-- writing on the wood -->
+  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Aino <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#7a5530">· Iris by the Bridge</tspan><tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#3b4a8f">  · IN PROGRESS</tspan></text>
+  <text x="194" y="64" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">An ASP.NET Core MVC web application layered into Core, Infrastructure and Web</text><text x="194" y="82" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">with Clean Architecture.</text>
+  <text x="194" y="104" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#4f7f3a">.NET · ASP.NET Core MVC · EF Core</text>
+
+  <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
+  <g transform="translate(724 66) rotate(-6)">
+    <rect x="-23" y="-27" width="46" height="54" rx="5" fill="#3b4a8f" fill-opacity=".92"/>
+    <rect x="-19" y="-23" width="38" height="46" rx="3" fill="none" stroke="#fbe3df" stroke-opacity=".8" stroke-width="1.4"/>
+    <text y="-3" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">末</text>
+    <text y="18" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">吉</text>
+  </g>
+</svg>

@@ -9,6 +9,7 @@ const C = {
   cream: '#f3eee2', cream2: '#e9e1cf', line: '#cdbfa4', line2: '#b9aa8c',
   ink: '#3a3530', muted: '#8a8274', arrow: '#c0693a',
   purple: '#7e5fae', blue: '#2f57a8', gold: '#e0b12a', red: '#c4392c',
+  teal: '#2f8a7e', orange: '#d0702a', green: '#5f8f3a',
   navy: '#121c44', navy2: '#24357a',
 };
 
@@ -18,7 +19,11 @@ const FLAVOR = {
   furina: { epithet: 'Heir of Tides', col: C.blue, glyph: 'drop' },
   robin: { epithet: 'Heir of Song', col: C.gold, glyph: 'note' },
   ayaka: { epithet: 'Heir of Blossom', col: C.red, glyph: 'flower' },
+  sandrone: { epithet: 'Heir of Craft', col: C.orange, glyph: 'gear' },
+  pulonia: { epithet: 'Heir of Echoes', col: C.teal, glyph: 'signal' },
+  aino: { epithet: 'Heir of Dawn', col: C.green, glyph: 'sun' },
 };
+const WIP = p => p.status === 'wip';
 const FALLBACK = [
   { epithet: 'Heir of Code', col: C.purple, glyph: 'moon' },
   { epithet: 'Heir of Code', col: C.blue, glyph: 'drop' },
@@ -61,6 +66,15 @@ const glyph = (kind, col, id = 'm') => ({
          <path d="M-5 14V-20L21 -26V8M-5 -12L21 -18" fill="none" stroke="${col}" stroke-width="3"/>`,
   flower: `<g fill="${col}">${[0, 72, 144, 216, 288].map(r => `<ellipse cy="-13" rx="10" ry="14" transform="rotate(${r})"/>`).join('')}</g>
          <circle r="7" fill="${C.cream}"/><circle r="3.5" fill="${col}"/>`,
+  gear: `<path d="${Array.from({ length: 8 }, (_, k) => {
+    const a = k * 45 * Math.PI / 180, t = 11 * Math.PI / 180;
+    const P = (ang, r) => `${(Math.cos(ang) * r).toFixed(1)} ${(Math.sin(ang) * r).toFixed(1)}`;
+    return `${k ? 'L' : 'M'}${P(a - t * 1.6, 18)}L${P(a - t, 25)}L${P(a + t, 25)}L${P(a + t * 1.6, 18)}`;
+  }).join('')}Z" fill="${col}"/><circle r="8" fill="${C.cream}"/>`,
+  signal: `<circle cy="12" r="5" fill="${col}"/>
+         ${[12, 21, 30].map(r => `<path d="M${-r * .78} ${12 - r * .62}A${r} ${r} 0 0 1 ${r * .78} ${12 - r * .62}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`).join('')}`,
+  sun: `<circle r="11" fill="${col}"/>
+         <g stroke="${col}" stroke-width="3.4" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map(r => `<path d="M0 -17V-25" transform="rotate(${r})"/>`).join('')}</g>`,
 }[kind]);
 
 // ---------------------------------------------------------------- assets
@@ -171,8 +185,8 @@ function card(p, f) {
   const win = 'M34 112Q34 52 120 52Q206 52 206 112V318H34Z';
   const swirl = (x, y, sx, sy) => `<path transform="translate(${x} ${y}) scale(${sx} ${sy})" d="M0 34Q0 0 34 0M6 22q2-14 16-16M12 12a4 4 0 1 0 0.1 0" fill="none" stroke="${C.line2}" stroke-width="1.3"/>`;
   return `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="${esc(p.name)} — ${esc(f.epithet)}">
-  <defs><clipPath id="w"><path d="${win}"/></clipPath></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="${esc(p.name)} — ${esc(f.epithet)}${WIP(p) ? ' (in progress)' : ''}">
+  <defs><clipPath id="w"><path d="${win}"/></clipPath><clipPath id="card"><rect x="1" y="1" width="238" height="398" rx="8"/></clipPath></defs>
   <style>.halo{transform-origin:${cx}px ${cy}px;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
   <rect x="1" y="1" width="238" height="398" rx="8" fill="${C.cream}" stroke="${C.line}"/>
   <rect x="10" y="10" width="220" height="380" rx="4" fill="none" stroke="${C.line2}" stroke-width="1.2"/>
@@ -189,6 +203,8 @@ function card(p, f) {
     <g transform="translate(${cx} ${cy}) scale(1.7)">${glyph(f.glyph, col)}</g>
     <path d="M34 300Q80 284 120 296Q160 308 206 292V318H34Z" fill="${col}" opacity=".85"/>
   </g>
+  ${WIP(p) ? `<g clip-path="url(#card)"><g transform="translate(239 1) rotate(45)"><rect x="-80" y="34" width="160" height="17" fill="${C.ink}"/><path d="M-80 36H80M-80 49H80" stroke="${C.cream}" stroke-opacity=".5"/>
+    <text y="46.5" text-anchor="middle" font-family="${SANS}" font-size="8" font-weight="700" letter-spacing="1.8" fill="${C.cream}">UNFINISHED</text></g></g>` : ''}
   <path d="M120 44l5 5-5 5-5-5z" fill="${col}"/>
   ${wing(64, 352, -1)}${wing(176, 352, 1)}
   <path d="M30 336h14v28H30l6-14z" fill="${col}" opacity=".7"/><path d="M210 336h-14v28h14l-6-14z" fill="${col}" opacity=".7"/>
@@ -203,12 +219,12 @@ function row(p, f, i) {
   const d = wrap(p.desc, 88);
   const h = 70 + d.length * 18;
   return `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="800" height="${h}" role="img" aria-label="${esc(p.name)}: ${esc(p.desc)} (${esc(stack)})">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="800" height="${h}" role="img" aria-label="${esc(p.name)}${p.status === 'wip' ? ' (in progress)' : ''}: ${esc(p.desc)} (${esc(stack)})">
   <rect x="1" y="1" width="798" height="${h - 2}" rx="8" fill="${C.cream}" stroke="${C.line}"/>
   <rect x="1" y="1" width="8" height="${h - 2}" rx="4" fill="${f.col}"/>
   <circle cx="44" cy="${h / 2}" r="17" fill="none" stroke="${C.line2}" stroke-width="1.4"/>
   <text x="44" y="${h / 2 + 5}" text-anchor="middle" font-family="${SERIF}" font-size="14" fill="${C.muted}">${ROMAN[i]}</text>
-  <text x="78" y="30" font-family="${SANS}" font-size="17" font-weight="700" fill="${C.ink}">${esc(p.name)} <tspan font-weight="400" font-size="13" fill="${C.muted}">· ${esc(f.epithet)}</tspan></text>
+  <text x="78" y="30" font-family="${SANS}" font-size="17" font-weight="700" fill="${C.ink}">${esc(p.name)} <tspan font-weight="400" font-size="13" fill="${C.muted}">· ${esc(f.epithet)}</tspan>${WIP(p) ? `<tspan font-weight="700" font-size="10.5" letter-spacing="1.4" fill="${C.arrow}">  · UNFINISHED CHAPTER</tspan>` : ''}</text>
   ${d.map((l, k) => `<text x="78" y="${52 + k * 18}" font-family="${SANS}" font-size="13" fill="${C.ink}" fill-opacity=".85">${esc(l)}</text>`).join('')}
   <text x="78" y="${52 + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="600" fill="${f.col}">${esc(stack)}</text>
   <rect x="726" y="${h / 2 - 20}" width="56" height="40" rx="4" fill="${C.arrow}"/>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="Columbina — Heir of Order">
-  <defs><clipPath id="w"><path d="M34 112Q34 52 120 52Q206 52 206 112V318H34Z"/></clipPath></defs>
+  <defs><clipPath id="w"><path d="M34 112Q34 52 120 52Q206 52 206 112V318H34Z"/></clipPath><clipPath id="card"><rect x="1" y="1" width="238" height="398" rx="8"/></clipPath></defs>
   <style>.halo{transform-origin:120px 205px;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
   <rect x="1" y="1" width="238" height="398" rx="8" fill="#f3eee2" stroke="#cdbfa4"/>
   <rect x="10" y="10" width="220" height="380" rx="4" fill="none" stroke="#b9aa8c" stroke-width="1.2"/>
@@ -18,6 +18,7 @@
          <path d="M14 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#7e5fae"/></g>
     <path d="M34 300Q80 284 120 296Q160 308 206 292V318H34Z" fill="#7e5fae" opacity=".85"/>
   </g>
+  
   <path d="M120 44l5 5-5 5-5-5z" fill="#7e5fae"/>
   
   <g fill="#f3eee2" stroke="#b9aa8c" stroke-width="1.2" transform="translate(64 352) scale(-1 1)">
