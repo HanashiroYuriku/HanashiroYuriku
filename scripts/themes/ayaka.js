@@ -9,6 +9,7 @@ const { letterPanel } = require('../letter');
 
 const SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif";
 const SERIF = "Georgia,'Times New Roman',serif";
+const HAND = "'Segoe Script','Snell Roundhand','Brush Script MT','Lucida Handwriting',cursive";
 const JP = "'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif";
 const C = {
   night: '#0d1230', navy: '#161d47', navy2: '#222c66', lacquer: '#141a3e',
@@ -648,33 +649,48 @@ const SEAL_ICON = {
   portfolio: `<circle r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><ellipse rx="3.8" ry="8.5" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M-8.5 0h17" stroke="#fff" stroke-width="1.4"/>`,
 };
 const LETTER_LABEL = { linkedin: 'LinkedIn', email: 'Write a Letter', portfolio: 'Portfolio' };
+// a folded omikuji slip tied onto a red cord, as fortunes are left at a shrine; the three
+// tiles sit side by side, so the cord runs edge to edge at the same height in each
 function letter(kind, seed) {
   const rnd = rng(seed);
-  const pt = petals(rnd, 6, 240, 190);
-  const blossoms = [[214, 22], [196, 38], [226, 50], [180, 16]].map(([x, y]) =>
-    `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-5" rx="4.5" ry="6" transform="rotate(${a})" fill="#f4a0bd"/>`).join('')}<circle r="2.4" fill="#fff4c2"/></g>`).join('');
+  const pt = petals(rnd, 5, 240, 190);
+  const tilt = [-5, 3, -2][seed % 3];
+  const cordY = 46;
+  const twist = Array.from({ length: 16 }, (_, k) => `<path d="M${k * 16 - 4} ${cordY - 3}l8 6" stroke="#f0d999" stroke-opacity=".7" stroke-width="1.4"/>`).join('');
   return `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="240" height="190" role="img" aria-label="${esc(LETTER_LABEL[kind])}">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fcdf7"/><stop offset="1" stop-color="#e6f2ff"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1340"/><stop offset="1" stop-color="#1f2c6a"/></linearGradient>
+    <linearGradient id="slip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3ecdc"/><stop offset=".5" stop-color="#fffdf7"/><stop offset="1" stop-color="#efe6d2"/></linearGradient>
     <clipPath id="frame"><rect width="240" height="190" rx="10"/></clipPath>
-    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1d2a5c" flood-opacity=".25"/></filter>
+    <filter id="sh" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter>
+    ${seigaiha('sg', '#3d559c', '#141c4c', 12, 1)}
   </defs>
-  <style>${pt.css}</style>
+  <style>${pt.css}${SWAY_CSS}</style>
   <g clip-path="url(#frame)">
     <rect width="240" height="190" fill="url(#bg)"/>
-    <path d="M240 6C214 14 196 30 172 34M214 18C206 30 204 44 208 56" stroke="#5a3b33" stroke-width="3" fill="none" stroke-linecap="round"/>
-    ${blossoms}
-    <g filter="url(#sh)">
-      <rect x="55" y="56" width="130" height="86" rx="3" fill="${C.washi}" stroke="#d8cfbd"/>
+    ${Array.from({ length: 14 }, () => `<circle cx="${(rnd() * 240).toFixed(0)}" cy="${(rnd() * 150).toFixed(0)}" r="${(rnd() + .3).toFixed(1)}" fill="${C.ice2}" opacity="${(.3 + rnd() * .6).toFixed(2)}"/>`).join('')}
+    <rect y="164" width="240" height="26" fill="url(#sg)" opacity=".8"/>
+    <path d="M0 164H240" stroke="${C.gold}" stroke-opacity=".6"/>
+    <path d="M-4 ${cordY}H244" stroke="${C.crimson}" stroke-width="6" stroke-linecap="round"/>
+    ${twist}
+    <g class="sway" style="transform-origin:120px ${cordY}px">
+      <g transform="rotate(${tilt} 120 ${cordY})" filter="url(#sh)">
+        <path d="M104 ${cordY - 12}Q120 ${cordY - 20} 136 ${cordY - 12}L132 ${cordY + 10}Q120 ${cordY + 4} 108 ${cordY + 10}Z" fill="url(#slip)"/>
+        <path d="M108 ${cordY + 8}H132L134 140L128 146L120 141L112 146L106 140Z" fill="url(#slip)"/>
+      </g>
+      <g transform="rotate(${tilt} 120 ${cordY})">
+        <path d="M110 ${cordY + 14}H130V136H110Z" fill="none" stroke="${INK}" stroke-opacity=".7"/>
+        <circle cx="120" cy="${cordY + 34}" r="13" fill="${INK}"/>
+        <circle cx="120" cy="${cordY + 34}" r="10.5" fill="none" stroke="#dbe6ff" stroke-opacity=".6"/>
+        <g transform="translate(120 ${cordY + 34}) scale(.8)">${SEAL_ICON[kind]}</g>
+        <text x="120" y="${cordY + 66}" text-anchor="middle" font-family="${JP}" font-size="12" font-weight="700" fill="${INK}">大</text>
+        <text x="120" y="${cordY + 80}" text-anchor="middle" font-family="${JP}" font-size="12" font-weight="700" fill="${INK}">吉</text>
+        <path d="M110 ${cordY - 2}H130" stroke="#d8ccb2"/>
+      </g>
     </g>
-    <path d="M55 56L120 104L185 56" fill="none" stroke="#cfc3ad" stroke-width="1.4"/>
-    <path d="M55 142L104 102M185 142L136 102" stroke="#e1d8c6" stroke-width="1.2"/>
-    <circle cx="120" cy="102" r="19" fill="#a8263c"/>
-    <circle cx="120" cy="102" r="15" fill="${C.crimson}" stroke="#8e1f35"/>
-    <g transform="translate(120 102)">${SEAL_ICON[kind]}</g>
-    <text x="120" y="172" text-anchor="middle" font-family="${SERIF}" font-size="16" font-weight="700" fill="#1d2a5c">${esc(LETTER_LABEL[kind])}</text>
     ${pt.els}
+    <text x="120" y="182" text-anchor="middle" font-family="${HAND}" font-size="17" fill="${C.frost}">${esc(LETTER_LABEL[kind])}</text>
   </g>
   <rect x="1" y="1" width="238" height="188" rx="10" fill="none" stroke="${C.gold}" stroke-width="2"/>
 </svg>`;
@@ -785,45 +801,59 @@ function stackPanel(content, icons) {
 </svg>`;
 }
 
-// ---------------------------------------------------------------- prologue (a makimono hand scroll)
-function scrollBack(W, H) {
-  const strip = y => `<rect x="96" y="${y}" width="608" height="16" fill="#1d2a5c"/>
-    <path d="M96 ${y + 3}H704M96 ${y + 13}H704" stroke="${C.gold}" stroke-opacity=".7"/>
-    ${Array.from({ length: 30 }, (_, k) => `<path d="M${110 + k * 20} ${y + 8}l3 -3 3 3 -3 3z" fill="${C.gold}" opacity=".8"/>`).join('')}`;
-  const roller = x => `<rect x="${x}" y="6" width="22" height="${H - 12}" rx="7" fill="url(#roll)"/>
-    <rect x="${x - 4}" y="0" width="30" height="11" rx="3" fill="${C.gold}"/><rect x="${x - 4}" y="${H - 11}" width="30" height="11" rx="3" fill="${C.gold}"/>
-    <path d="M${x + 6} 14V${H - 14}" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>`;
+// ---------------------------------------------------------------- prologue (an unfolded omikuji fortune slip)
+// thin shrine paper opened out of its folds: soft uneven edges, fold creases, a red printed
+// border and header, the bio in ink, and the facts with emblems printed in red
+// indigo (ai-zome) for everything printed on the slip; the 花城 seal alone stays red
+const INK = '#2b4f9e';
+const SEAL_RED = '#b8283e';
+
+function omikujiBack(W, H) {
+  const rnd = rng(91);
+  const x0 = 84, x1 = 716, y0 = 16, y1 = H - 14;
+  // an edge that wavers a little, so the sheet reads as paper rather than a box
+  const edge = (ax, ay, bx, by, n, amp) => Array.from({ length: n }, (_, k) => {
+    const t = (k + 1) / n, j = (rnd() - .5) * amp;
+    const x = ax + (bx - ax) * t + (ay === by ? 0 : j), y = ay + (by - ay) * t + (ay === by ? j : 0);
+    return `L${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join('');
+  const sheet = `M${x0} ${y0}${edge(x0, y0, x1, y0, 40, 3)}${edge(x1, y0, x1, y1, 30, 2.4)}${edge(x1, y1, x0, y1, 60, 5)}${edge(x0, y1, x0, y0, 30, 2.4)}Z`;
+  const crease = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${w > h ? 'creaseH' : 'creaseV'})"/>`;
+  const hx = W / 2, hy = 50;
   return `<defs>
-    <linearGradient id="roll" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a140c"/><stop offset=".45" stop-color="#7a4528"/><stop offset=".6" stop-color="#8f5532"/><stop offset="1" stop-color="#3a1f14"/></linearGradient>
-    <linearGradient id="washi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcf7ec"/><stop offset="1" stop-color="#f1e5cc"/></linearGradient>
-    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset=".6" stop-color="#f9f4e8"/><stop offset="1" stop-color="#efe6d2"/></linearGradient>
+    <linearGradient id="creaseV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".48" stop-color="#7a6a4a" stop-opacity=".16"/><stop offset=".52" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="creaseH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".48" stop-color="#7a6a4a" stop-opacity=".14"/><stop offset=".52" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="2" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".4"/></filter>
   </defs>
-  <g filter="url(#sh)"><rect x="96" y="14" width="608" height="${H - 28}" fill="url(#washi)"/></g>
-  <g stroke="#d9c8a6" stroke-opacity=".55" fill="none">
-    <path d="M130 90C260 84 380 100 520 88S640 96 680 92"/>
-    <path d="M120 ${(H * .55).toFixed(0)}C250 ${(H * .55 - 8).toFixed(0)} 420 ${(H * .55 + 6).toFixed(0)} 560 ${(H * .55 - 4).toFixed(0)}"/>
-    <path d="M150 ${H - 70}C300 ${H - 76} 470 ${H - 64} 670 ${H - 72}"/></g>
-  ${strip(14)}${strip(H - 30)}
-  <rect x="112" y="38" width="576" height="${H - 76}" fill="none" stroke="#d8c49c"/>
-  ${roller(78)}${roller(700)}`;
+  <path d="${sheet}" fill="url(#paper)" filter="url(#sh)"/>
+  ${crease(286, y0 + 4, 16, y1 - y0 - 8)}${crease(498, y0 + 4, 16, y1 - y0 - 8)}${crease(x0 + 4, (H * .56).toFixed(0), x1 - x0 - 8, 14)}
+  <g stroke="#e2d6bd" stroke-opacity=".5" fill="none">
+    <path d="M120 ${H * .3}C240 ${H * .3 - 6} 400 ${H * .3 + 5} 560 ${H * .3 - 3}"/><path d="M160 ${H * .8}C320 ${H * .8 + 5} 480 ${H * .8 - 6} 680 ${H * .8 + 2}"/></g>
+  <rect x="104" y="34" width="${x1 - x0 - 40}" height="${H - 66}" fill="none" stroke="${INK}" stroke-opacity=".75" stroke-width="1.6"/>
+  <rect x="109" y="39" width="${x1 - x0 - 50}" height="${H - 76}" fill="none" stroke="${INK}" stroke-opacity=".4"/>
+  ${[[104, 34], [x1 - 20, 34], [104, H - 32], [x1 - 20, H - 32]].map(([x, y]) => `<path d="M${x} ${y}l6 -6 6 6 -6 6z" transform="translate(-6 0)" fill="${INK}" opacity=".75"/>`).join('')}
+  <text x="150" y="${hy + 10}" font-family="${JP}" font-size="13" fill="${INK}" letter-spacing="2">第壱番</text>
+  <text x="${hx}" y="${hy + 14}" text-anchor="middle" font-family="${JP}" font-size="26" font-weight="700" letter-spacing="10" fill="${INK}">御神籤</text>
+  <path d="M130 ${hy + 30}H${x1 - 46}M130 ${hy + 34}H${x1 - 46}" stroke="${INK}" stroke-opacity=".6"/>`;
 }
 
-// a kamon between two rules, with a red 花城 (Hanashiro) seal at the right end
-function scrollDivider(x, y) {
-  return `<path d="M${x - 200} ${y}H${x - 26}M${x + 26} ${y}H${x + 200}" stroke="#b8936a" stroke-width="1.2"/>
-  ${kamon(x, y, 14, '#a3263c')}
-  <g transform="translate(${x + 226} ${y}) rotate(-5)">
-    <rect x="-14" y="-21" width="28" height="42" rx="3" fill="#b8283e"/>
-    <rect x="-11" y="-18" width="22" height="36" rx="2" fill="none" stroke="#fde3e6" stroke-opacity=".75"/>
-    <text y="-3" text-anchor="middle" font-family="${JP}" font-size="13" font-weight="700" fill="#fff3f0">花</text>
-    <text y="13" text-anchor="middle" font-family="${JP}" font-size="13" font-weight="700" fill="#fff3f0">城</text>
-  </g>`;
-}
+// a red rule with a kamon at its centre
+const omikujiDivider = (x, y) => `<path d="M${x - 210} ${y}H${x - 24}M${x + 24} ${y}H${x + 210}" stroke="${INK}" stroke-opacity=".55" stroke-width="1.2"/>
+  ${kamon(x, y, 13, INK)}`;
+
+// the 花城 seal stamped in the top corner, level with the 御神籤 title
+const omikujiSeal = W => `<g transform="translate(${W - 150} 60) rotate(-6)" opacity=".92">
+    <rect x="-18" y="-24" width="36" height="48" rx="3" fill="${SEAL_RED}"/>
+    <rect x="-14" y="-20" width="28" height="40" rx="2" fill="none" stroke="#fde3e6" stroke-opacity=".75"/>
+    <text y="-3" text-anchor="middle" font-family="${JP}" font-size="15" font-weight="700" fill="#fff3f0">花</text>
+    <text y="15" text-anchor="middle" font-family="${JP}" font-size="15" font-weight="700" fill="#fff3f0">城</text></g>`;
 
 const prologue = content => prologuePanel(content, {
-  serif: SERIF, sans: SANS, ink: '#2b2418', muted: '#8a6a3a', accent: '#a3263c',
-  emblem: { fg: C.gold2, bg: C.lacquer, ring: C.gold },
-  back: scrollBack, divider: scrollDivider, seal: () => '',
+  serif: SERIF, sans: SANS, ink: '#2b2418', muted: '#5f6f9e', accent: INK,
+  emblem: { fg: INK, bg: '#fbf6ec', ring: INK },
+  top: 120, bottom: 56, tilt: -.8,
+  back: omikujiBack, divider: omikujiDivider, seal: omikujiSeal,
 });
 
 // ---------------------------------------------------------------- closing letter (washi note under the sakura)
@@ -932,6 +962,10 @@ function assets(content, ctx = {}) {
   return out;
 }
 
+// project cards four to a row, with room between them (GitHub strips CSS, so spaces do it)
+const cardRows = cards => Array.from({ length: Math.ceil(cards.length / 4) }, (_, r) =>
+  cards.slice(r * 4, r * 4 + 4).join('\n&nbsp;&nbsp;&nbsp;\n')).join('\n\n<br/><br/>\n\n');
+
 function readme(content, a) {
   const ch = i => `<img src="${a(`ch-${i + 1}.svg`)}" width="85%" alt="Chapter ${ROMAN[i]} — ${HEADINGS[i]}"/>`;
   const div = `<img src="${a('divider.svg')}" width="70%" alt=""/>\n<br/><br/>`;
@@ -962,7 +996,7 @@ ${ch(2)}
 
 <br/><br/>
 
-${content.projects.map((p, i) => `<a href="${p.url}"><img src="${a(`card-${p.key}.svg`)}" width="190" alt="${esc(p.name)} — ${esc(flavorOf(p, i).epithet)}"/></a>`).join('\n')}
+${cardRows(content.projects.map((p, i) => `<a href="${p.url}"><img src="${a(`card-${p.key}.svg`)}" width="180" alt="${esc(p.name)} — ${esc(flavorOf(p, i).epithet)}"/></a>`))}
 
 <br/><br/>
 

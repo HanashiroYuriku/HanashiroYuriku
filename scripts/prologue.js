@@ -94,7 +94,7 @@ const plain = content => [
 function prologuePanel(content, s) {
   const W = 800, x0 = 136, x1 = 676;
   const bio = richLines(content.bio.join(' '), 72);
-  let y = 66;
+  let y = s.top || 66;
   const bioSvg = bio.map((l, k) => `<text x="${W / 2}" y="${y + k * 26}" text-anchor="middle" font-family="${s.serif}" font-size="15.5" fill="${s.ink}">${renderRich(l, s.accent)}</text>`).join('\n  ');
   y += (bio.length - 1) * 26 + 34;
   const divY = y;
@@ -114,13 +114,17 @@ function prologuePanel(content, s) {
   <text x="${cx + 84}" y="${cy + 43}" font-family="${s.serif}" font-size="17" font-weight="700" fill="${s.ink}">${esc(f.title)}</text>
   ${sub.map((l, k) => `<text x="${cx + 84}" y="${cy + 62 + k * 16}" font-family="${s.sans}" font-size="12" fill="${s.ink}" fill-opacity=".78">${esc(l)}</text>`).join('')}`;
   }).join('');
-  const H = y + 2 * rowH + 40;
+  const H = y + 2 * rowH + (s.bottom || 40);
+  // a small tilt makes a sheet of paper look laid down rather than printed
+  const tilt = s.tilt ? ` transform="rotate(${s.tilt} ${W / 2} ${H / 2})"` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(plain(content))}">
+  <g${tilt}>
   ${s.back(W, H)}
   ${bioSvg}
   ${s.divider(W / 2, divY)}
   ${facts}
   ${s.seal(W, H)}
+  </g>
 </svg>
 `;
 }

@@ -1,60 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 482" width="800" height="482" role="img" aria-label="An Informatics graduate from Universitas Atma Jaya Yogyakarta specializing in backend development, currently working as an IT Specialist at Indomaret Group. I am deeply passionate about building scalable, maintainable, and high-performance applications, with a strong focus on Clean Architecture and Modular Structures. Currently: IT Specialist, Indomaret Group. Education: B.S. in Informatics, Universitas Atma Jaya Yogyakarta. Based in: Bekasi, West Java, Indonesia. Craft: Backend Engineering, Go &amp; .NET · Clean, Hexagonal &amp; Vertical Slice Architecture · CQRS.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" width="800" height="552" role="img" aria-label="An Informatics graduate from Universitas Atma Jaya Yogyakarta specializing in backend development, currently working as an IT Specialist at Indomaret Group. I am deeply passionate about building scalable, maintainable, and high-performance applications, with a strong focus on Clean Architecture and Modular Structures. Currently: IT Specialist, Indomaret Group. Education: B.S. in Informatics, Universitas Atma Jaya Yogyakarta. Based in: Bekasi, West Java, Indonesia. Craft: Backend Engineering, Go &amp; .NET · Clean, Hexagonal &amp; Vertical Slice Architecture · CQRS.">
+  <g transform="rotate(-0.8 400 276)">
   <defs>
-    <linearGradient id="roll" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a140c"/><stop offset=".45" stop-color="#7a4528"/><stop offset=".6" stop-color="#8f5532"/><stop offset="1" stop-color="#3a1f14"/></linearGradient>
-    <linearGradient id="washi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcf7ec"/><stop offset="1" stop-color="#f1e5cc"/></linearGradient>
-    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset=".6" stop-color="#f9f4e8"/><stop offset="1" stop-color="#efe6d2"/></linearGradient>
+    <linearGradient id="creaseV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".48" stop-color="#7a6a4a" stop-opacity=".16"/><stop offset=".52" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="creaseH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".48" stop-color="#7a6a4a" stop-opacity=".14"/><stop offset=".52" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="2" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".4"/></filter>
   </defs>
-  <g filter="url(#sh)"><rect x="96" y="14" width="608" height="454" fill="url(#washi)"/></g>
-  <g stroke="#d9c8a6" stroke-opacity=".55" fill="none">
-    <path d="M130 90C260 84 380 100 520 88S640 96 680 92"/>
-    <path d="M120 265C250 257 420 271 560 261"/>
-    <path d="M150 412C300 406 470 418 670 410"/></g>
-  <rect x="96" y="14" width="608" height="16" fill="#1d2a5c"/>
-    <path d="M96 17H704M96 27H704" stroke="#d6b25e" stroke-opacity=".7"/>
-    <path d="M110 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M130 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M150 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M170 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M190 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M210 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M230 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M250 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M270 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M290 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M310 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M330 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M350 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M370 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M390 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M410 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M430 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M450 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M470 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M490 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M510 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M530 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M550 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M570 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M590 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M610 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M630 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M650 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M670 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M690 22l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><rect x="96" y="452" width="608" height="16" fill="#1d2a5c"/>
-    <path d="M96 455H704M96 465H704" stroke="#d6b25e" stroke-opacity=".7"/>
-    <path d="M110 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M130 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M150 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M170 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M190 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M210 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M230 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M250 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M270 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M290 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M310 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M330 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M350 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M370 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M390 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M410 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M430 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M450 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M470 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M490 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M510 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M530 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M550 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M570 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M590 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M610 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M630 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M650 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M670 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/><path d="M690 460l3 -3 3 3 -3 3z" fill="#d6b25e" opacity=".8"/>
-  <rect x="112" y="38" width="576" height="406" fill="none" stroke="#d8c49c"/>
-  <rect x="78" y="6" width="22" height="470" rx="7" fill="url(#roll)"/>
-    <rect x="74" y="0" width="30" height="11" rx="3" fill="#d6b25e"/><rect x="74" y="471" width="30" height="11" rx="3" fill="#d6b25e"/>
-    <path d="M84 14V468" stroke="#fff" stroke-opacity=".12" stroke-width="3"/><rect x="700" y="6" width="22" height="470" rx="7" fill="url(#roll)"/>
-    <rect x="696" y="0" width="30" height="11" rx="3" fill="#d6b25e"/><rect x="696" y="471" width="30" height="11" rx="3" fill="#d6b25e"/>
-    <path d="M706 14V468" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
-  <text x="400" y="66" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan>An</tspan><tspan> Informatics</tspan><tspan> graduate</tspan><tspan> from</tspan><tspan font-weight="700" fill="#a3263c"> Universitas</tspan><tspan font-weight="700" fill="#a3263c"> Atma</tspan><tspan font-weight="700" fill="#a3263c"> Jaya</tspan><tspan font-weight="700" fill="#a3263c"> Yogyakarta</tspan></text>
-  <text x="400" y="92" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan>specializing</tspan><tspan> in</tspan><tspan> backend</tspan><tspan> development,</tspan><tspan> currently</tspan><tspan> working</tspan><tspan> as</tspan><tspan> an</tspan><tspan font-weight="700" fill="#a3263c"> IT</tspan></text>
-  <text x="400" y="118" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan font-weight="700" fill="#a3263c">Specialist</tspan><tspan font-weight="700" fill="#a3263c"> at</tspan><tspan font-weight="700" fill="#a3263c"> Indomaret</tspan><tspan font-weight="700" fill="#a3263c"> Group</tspan><tspan>.</tspan><tspan> I</tspan><tspan> am</tspan><tspan> deeply</tspan><tspan> passionate</tspan><tspan> about</tspan><tspan> building</tspan></text>
-  <text x="400" y="144" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan>scalable,</tspan><tspan> maintainable,</tspan><tspan> and</tspan><tspan> high-performance</tspan><tspan> applications,</tspan><tspan> with</tspan><tspan> a</tspan><tspan> strong</tspan></text>
-  <text x="400" y="170" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan>focus</tspan><tspan> on</tspan><tspan font-weight="700" fill="#a3263c"> Clean</tspan><tspan font-weight="700" fill="#a3263c"> Architecture</tspan><tspan> and</tspan><tspan font-weight="700" fill="#a3263c"> Modular</tspan><tspan font-weight="700" fill="#a3263c"> Structures</tspan><tspan>.</tspan></text>
-  <path d="M200 204H374M426 204H600" stroke="#b8936a" stroke-width="1.2"/>
-  <g transform="translate(400 204)" opacity="1">
-    <path d="M0.0 -14.0L12.1 -7.0L12.1 7.0L0.0 14.0L-12.1 7.0L-12.1 -7.0Z" fill="none" stroke="#a3263c" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M0.0 -10.4L9.0 -5.2L9.0 5.2L0.0 10.4L-9.0 5.2L-9.0 -5.2Z" fill="#a3263c" fill-opacity=".12" stroke="#a3263c" stroke-width="1.0"/>
-    <g fill="#a3263c"><circle cy="-4.2" r="2.8" transform="rotate(0)"/><circle cy="-4.2" r="2.8" transform="rotate(72)"/><circle cy="-4.2" r="2.8" transform="rotate(144)"/><circle cy="-4.2" r="2.8" transform="rotate(216)"/><circle cy="-4.2" r="2.8" transform="rotate(288)"/></g>
-    <g stroke="#0d1230" stroke-opacity=".55" stroke-width="0.8"><path d="M0 0V-7.0" transform="rotate(36)"/><path d="M0 0V-7.0" transform="rotate(108)"/><path d="M0 0V-7.0" transform="rotate(180)"/><path d="M0 0V-7.0" transform="rotate(252)"/><path d="M0 0V-7.0" transform="rotate(324)"/></g>
-    <circle r="2.4" fill="#0d1230" stroke="#a3263c" stroke-width="1.0"/>
-    <circle r="1.0" fill="#a3263c"/>
-  </g>
-  <g transform="translate(626 204) rotate(-5)">
-    <rect x="-14" y="-21" width="28" height="42" rx="3" fill="#b8283e"/>
-    <rect x="-11" y="-18" width="22" height="36" rx="2" fill="none" stroke="#fde3e6" stroke-opacity=".75"/>
-    <text y="-3" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="13" font-weight="700" fill="#fff3f0">花</text>
-    <text y="13" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="13" font-weight="700" fill="#fff3f0">城</text>
+  <path d="M84 16L99.8 17.0L115.6 16.8L131.4 17.3L147.2 15.4L163.0 17.3L178.8 17.0L194.6 16.1L210.4 15.4L226.2 14.7L242.0 17.2L257.8 15.4L273.6 14.7L289.4 17.1L305.2 15.6L321.0 15.4L336.8 16.9L352.6 17.2L368.4 14.8L384.2 15.1L400.0 15.4L415.8 17.3L431.6 15.7L447.4 14.6L463.2 15.2L479.0 17.0L494.8 15.9L510.6 15.6L526.4 17.4L542.2 14.7L558.0 16.9L573.8 15.0L589.6 15.0L605.4 17.2L621.2 17.0L637.0 15.3L652.8 14.9L668.6 15.9L684.4 16.8L700.2 17.1L716.0 15.7L714.9 33.4L716.1 50.8L715.0 68.2L716.2 85.6L716.2 103.0L717.0 120.4L716.5 137.8L715.8 155.2L715.7 172.6L717.0 190.0L715.8 207.4L716.7 224.8L716.2 242.2L714.9 259.6L716.3 277.0L715.1 294.4L716.5 311.8L715.5 329.2L717.2 346.6L716.7 364.0L715.4 381.4L716.2 398.8L716.6 416.2L716.8 433.6L715.5 451.0L717.1 468.4L716.0 485.8L716.2 503.2L716.9 520.6L716.4 538.0L705.5 539.5L694.9 540.0L684.4 539.2L673.9 537.6L663.3 537.8L652.8 536.2L642.3 539.8L631.7 540.3L621.2 537.0L610.7 538.0L600.1 539.5L589.6 538.6L579.1 539.5L568.5 537.7L558.0 538.1L547.5 536.1L536.9 536.8L526.4 537.6L515.9 540.2L505.3 538.9L494.8 539.2L484.3 538.7L473.7 536.2L463.2 540.0L452.7 538.6L442.1 535.6L431.6 536.9L421.1 537.2L410.5 539.4L400.0 537.2L389.5 536.5L378.9 539.6L368.4 537.9L357.9 538.6L347.3 538.2L336.8 536.1L326.3 540.4L315.7 537.3L305.2 538.9L294.7 539.3L284.1 539.1L273.6 538.3L263.1 537.1L252.5 535.6L242.0 536.5L231.5 536.0L220.9 538.9L210.4 540.4L199.9 538.2L189.3 536.0L178.8 537.3L168.3 535.5L157.7 539.2L147.2 539.2L136.7 540.3L126.1 540.3L115.6 538.1L105.1 539.5L94.5 536.6L84.0 536.2L85.0 520.6L85.0 503.2L82.8 485.8L84.7 468.4L84.0 451.0L84.1 433.6L84.7 416.2L83.6 398.8L83.2 381.4L83.6 364.0L84.8 346.6L83.4 329.2L84.8 311.8L84.0 294.4L83.5 277.0L84.6 259.6L84.4 242.2L84.3 224.8L83.9 207.4L84.6 190.0L84.6 172.6L83.7 155.2L83.3 137.8L82.8 120.4L85.1 103.0L83.9 85.6L84.9 68.2L84.1 50.8L84.9 33.4L84.5 16.0Z" fill="url(#paper)" filter="url(#sh)"/>
+  <rect x="286" y="20" width="16" height="514" fill="url(#creaseV)"/><rect x="498" y="20" width="16" height="514" fill="url(#creaseV)"/><rect x="88" y="309" width="624" height="14" fill="url(#creaseH)"/>
+  <g stroke="#e2d6bd" stroke-opacity=".5" fill="none">
+    <path d="M120 165.6C240 159.6 400 170.6 560 162.6"/><path d="M160 441.6C320 446.6 480 435.6 680 443.6"/></g>
+  <rect x="104" y="34" width="592" height="486" fill="none" stroke="#2b4f9e" stroke-opacity=".75" stroke-width="1.6"/>
+  <rect x="109" y="39" width="582" height="476" fill="none" stroke="#2b4f9e" stroke-opacity=".4"/>
+  <path d="M104 34l6 -6 6 6 -6 6z" transform="translate(-6 0)" fill="#2b4f9e" opacity=".75"/><path d="M696 34l6 -6 6 6 -6 6z" transform="translate(-6 0)" fill="#2b4f9e" opacity=".75"/><path d="M104 520l6 -6 6 6 -6 6z" transform="translate(-6 0)" fill="#2b4f9e" opacity=".75"/><path d="M696 520l6 -6 6 6 -6 6z" transform="translate(-6 0)" fill="#2b4f9e" opacity=".75"/>
+  <text x="150" y="60" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="13" fill="#2b4f9e" letter-spacing="2">第壱番</text>
+  <text x="400" y="64" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="26" font-weight="700" letter-spacing="10" fill="#2b4f9e">御神籤</text>
+  <path d="M130 80H670M130 84H670" stroke="#2b4f9e" stroke-opacity=".6"/>
+  <text x="400" y="120" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan>An</tspan><tspan> Informatics</tspan><tspan> graduate</tspan><tspan> from</tspan><tspan font-weight="700" fill="#2b4f9e"> Universitas</tspan><tspan font-weight="700" fill="#2b4f9e"> Atma</tspan><tspan font-weight="700" fill="#2b4f9e"> Jaya</tspan><tspan font-weight="700" fill="#2b4f9e"> Yogyakarta</tspan></text>
+  <text x="400" y="146" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan>specializing</tspan><tspan> in</tspan><tspan> backend</tspan><tspan> development,</tspan><tspan> currently</tspan><tspan> working</tspan><tspan> as</tspan><tspan> an</tspan><tspan font-weight="700" fill="#2b4f9e"> IT</tspan></text>
+  <text x="400" y="172" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan font-weight="700" fill="#2b4f9e">Specialist</tspan><tspan font-weight="700" fill="#2b4f9e"> at</tspan><tspan font-weight="700" fill="#2b4f9e"> Indomaret</tspan><tspan font-weight="700" fill="#2b4f9e"> Group</tspan><tspan>.</tspan><tspan> I</tspan><tspan> am</tspan><tspan> deeply</tspan><tspan> passionate</tspan><tspan> about</tspan><tspan> building</tspan></text>
+  <text x="400" y="198" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan>scalable,</tspan><tspan> maintainable,</tspan><tspan> and</tspan><tspan> high-performance</tspan><tspan> applications,</tspan><tspan> with</tspan><tspan> a</tspan><tspan> strong</tspan></text>
+  <text x="400" y="224" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#2b2418"><tspan>focus</tspan><tspan> on</tspan><tspan font-weight="700" fill="#2b4f9e"> Clean</tspan><tspan font-weight="700" fill="#2b4f9e"> Architecture</tspan><tspan> and</tspan><tspan font-weight="700" fill="#2b4f9e"> Modular</tspan><tspan font-weight="700" fill="#2b4f9e"> Structures</tspan><tspan>.</tspan></text>
+  <path d="M190 258H376M424 258H610" stroke="#2b4f9e" stroke-opacity=".55" stroke-width="1.2"/>
+  <g transform="translate(400 258)" opacity="1">
+    <path d="M0.0 -13.0L11.3 -6.5L11.3 6.5L0.0 13.0L-11.3 6.5L-11.3 -6.5Z" fill="none" stroke="#2b4f9e" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M0.0 -9.6L8.3 -4.8L8.3 4.8L0.0 9.6L-8.3 4.8L-8.3 -4.8Z" fill="#2b4f9e" fill-opacity=".12" stroke="#2b4f9e" stroke-width="1.0"/>
+    <g fill="#2b4f9e"><circle cy="-3.9" r="2.6" transform="rotate(0)"/><circle cy="-3.9" r="2.6" transform="rotate(72)"/><circle cy="-3.9" r="2.6" transform="rotate(144)"/><circle cy="-3.9" r="2.6" transform="rotate(216)"/><circle cy="-3.9" r="2.6" transform="rotate(288)"/></g>
+    <g stroke="#0d1230" stroke-opacity=".55" stroke-width="0.8"><path d="M0 0V-6.5" transform="rotate(36)"/><path d="M0 0V-6.5" transform="rotate(108)"/><path d="M0 0V-6.5" transform="rotate(180)"/><path d="M0 0V-6.5" transform="rotate(252)"/><path d="M0 0V-6.5" transform="rotate(324)"/></g>
+    <circle r="2.2" fill="#0d1230" stroke="#2b4f9e" stroke-width="1.0"/>
+    <circle r="0.9" fill="#2b4f9e"/>
   </g>
   
-  <g transform="translate(172 272)">
-    <circle r="36" fill="#141a3e"/>
-    <circle r="36" fill="none" stroke="#d6b25e" stroke-width="1.6"/>
-    <circle r="32" fill="none" stroke="#d6b25e" stroke-opacity=".45"/>
+  <g transform="translate(172 326)">
+    <circle r="36" fill="#fbf6ec"/>
+    <circle r="36" fill="none" stroke="#2b4f9e" stroke-width="1.6"/>
+    <circle r="32" fill="none" stroke="#2b4f9e" stroke-opacity=".45"/>
     <g transform="scale(.86)">
-    <path d="M0 -30L30 0L0 30L-30 0Z" fill="none" stroke="#f0d999" stroke-width="1.4"/>
-    <path d="M-34 -2H-24M-32 3H-22M24 -2H34M22 3H32" stroke="#f0d999" stroke-width="1.8" stroke-linecap="round"/>
-    <g fill="#f0d999"><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(0)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(72)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(144)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(216)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(288)"/></g>
-    <circle cy="-27" r="1.2" fill="#141a3e"/>
+    <path d="M0 -30L30 0L0 30L-30 0Z" fill="none" stroke="#2b4f9e" stroke-width="1.4"/>
+    <path d="M-34 -2H-24M-32 3H-22M24 -2H34M22 3H32" stroke="#2b4f9e" stroke-width="1.8" stroke-linecap="round"/>
+    <g fill="#2b4f9e"><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(0)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(72)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(144)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(216)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(288)"/></g>
+    <circle cy="-27" r="1.2" fill="#fbf6ec"/>
     <g transform="translate(0 8)">
-      <circle r="9.5" fill="none" stroke="#f0d999" stroke-width="1.4"/>
-      <g transform="rotate(0)"><circle cy="-4" r="2.6" fill="#f0d999"/><path d="M2.6 -4A5.5 5.5 0 0 1 -3.6 3.4" fill="none" stroke="#f0d999" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(120)"><circle cy="-4" r="2.6" fill="#f0d999"/><path d="M2.6 -4A5.5 5.5 0 0 1 -3.6 3.4" fill="none" stroke="#f0d999" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(240)"><circle cy="-4" r="2.6" fill="#f0d999"/><path d="M2.6 -4A5.5 5.5 0 0 1 -3.6 3.4" fill="none" stroke="#f0d999" stroke-width="1.8" stroke-linecap="round"/></g>
+      <circle r="9.5" fill="none" stroke="#2b4f9e" stroke-width="1.4"/>
+      <g transform="rotate(0)"><circle cy="-4" r="2.6" fill="#2b4f9e"/><path d="M2.6 -4A5.5 5.5 0 0 1 -3.6 3.4" fill="none" stroke="#2b4f9e" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(120)"><circle cy="-4" r="2.6" fill="#2b4f9e"/><path d="M2.6 -4A5.5 5.5 0 0 1 -3.6 3.4" fill="none" stroke="#2b4f9e" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(240)"><circle cy="-4" r="2.6" fill="#2b4f9e"/><path d="M2.6 -4A5.5 5.5 0 0 1 -3.6 3.4" fill="none" stroke="#2b4f9e" stroke-width="1.8" stroke-linecap="round"/></g>
     </g>
-    <g fill="#f0d999">
+    <g fill="#2b4f9e">
       <path d="M-25 -17Q0 -22 25 -17L23 -12.5Q0 -16 -23 -12.5Z"/>
       <rect x="-21" y="-7" width="42" height="3.4" rx="1"/>
       <rect x="-17" y="-13" width="4.4" height="35" rx="1"/><rect x="12.6" y="-13" width="4.4" height="35" rx="1"/>
@@ -62,59 +52,64 @@
       <rect x="-19" y="21" width="8.4" height="3" rx="1"/><rect x="10.6" y="21" width="8.4" height="3" rx="1"/>
     </g></g>
   </g>
-  <text x="220" y="256" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#8a6a3a">CURRENTLY</text>
-  <text x="220" y="277" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#2b2418">IT Specialist</text>
-  <text x="220" y="296" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Indomaret Group</text>
-  <g transform="translate(442 272)">
-    <circle r="36" fill="#141a3e"/>
-    <circle r="36" fill="none" stroke="#d6b25e" stroke-width="1.6"/>
-    <circle r="32" fill="none" stroke="#d6b25e" stroke-opacity=".45"/>
+  <text x="220" y="310" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#5f6f9e">CURRENTLY</text>
+  <text x="220" y="331" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#2b2418">IT Specialist</text>
+  <text x="220" y="350" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Indomaret Group</text>
+  <g transform="translate(442 326)">
+    <circle r="36" fill="#fbf6ec"/>
+    <circle r="36" fill="none" stroke="#2b4f9e" stroke-width="1.6"/>
+    <circle r="32" fill="none" stroke="#2b4f9e" stroke-opacity=".45"/>
     <g transform="scale(.86)">
-    <path d="M25.5 0.0L28.8 3.2L28.3 6.5L24.1 8.4L23.0 11.1L24.6 15.4L22.7 18.1L18.0 18.0L15.9 19.9L15.4 24.6L12.6 26.1L8.4 24.1L5.7 24.9L3.2 28.8L0.0 29.0L-2.9 25.3L-5.7 24.9L-9.6 27.4L-12.6 26.1L-13.6 21.6L-15.9 19.9L-20.5 20.5L-22.7 18.1L-21.6 13.6L-23.0 11.1L-27.4 9.6L-28.3 6.5L-25.3 2.9L-25.5 0.0L-28.8 -3.2L-28.3 -6.5L-24.1 -8.4L-23.0 -11.1L-24.6 -15.4L-22.7 -18.1L-18.0 -18.0L-15.9 -19.9L-15.4 -24.6L-12.6 -26.1L-8.4 -24.1L-5.7 -24.9L-3.2 -28.8L-0.0 -29.0L2.9 -25.3L5.7 -24.9L9.6 -27.4L12.6 -26.1L13.6 -21.6L15.9 -19.9L20.5 -20.5L22.7 -18.1L21.6 -13.6L23.0 -11.1L27.4 -9.6L28.3 -6.5L25.3 -2.9Z" fill="none" stroke="#f0d999" stroke-width="1.6"/>
-    <circle r="22" fill="none" stroke="#f0d999" stroke-opacity=".5"/>
-    <g fill="#f0d999">
+    <path d="M25.5 0.0L28.8 3.2L28.3 6.5L24.1 8.4L23.0 11.1L24.6 15.4L22.7 18.1L18.0 18.0L15.9 19.9L15.4 24.6L12.6 26.1L8.4 24.1L5.7 24.9L3.2 28.8L0.0 29.0L-2.9 25.3L-5.7 24.9L-9.6 27.4L-12.6 26.1L-13.6 21.6L-15.9 19.9L-20.5 20.5L-22.7 18.1L-21.6 13.6L-23.0 11.1L-27.4 9.6L-28.3 6.5L-25.3 2.9L-25.5 0.0L-28.8 -3.2L-28.3 -6.5L-24.1 -8.4L-23.0 -11.1L-24.6 -15.4L-22.7 -18.1L-18.0 -18.0L-15.9 -19.9L-15.4 -24.6L-12.6 -26.1L-8.4 -24.1L-5.7 -24.9L-3.2 -28.8L-0.0 -29.0L2.9 -25.3L5.7 -24.9L9.6 -27.4L12.6 -26.1L13.6 -21.6L15.9 -19.9L20.5 -20.5L22.7 -18.1L21.6 -13.6L23.0 -11.1L27.4 -9.6L28.3 -6.5L25.3 -2.9Z" fill="none" stroke="#2b4f9e" stroke-width="1.6"/>
+    <circle r="22" fill="none" stroke="#2b4f9e" stroke-opacity=".5"/>
+    <g fill="#2b4f9e">
       <rect x="2" y="-17" width="18" height="2.6" rx="1"/>
       <circle cx="4" cy="-12" r="3"/><circle cx="18" cy="-12" r="3"/>
       <rect x="6" y="-13" width="10" height="3"/>
       <rect x="7" y="-9" width="8" height="25"/>
       <rect x="4.5" y="16" width="13" height="3" rx="1"/>
     </g>
-    <path d="M9.5 -7V14M11 -7V14M12.5 -7V14" stroke="#141a3e" stroke-width=".8"/>
-    <path d="M1 -16L-6 -19L-7 -12L-15 -15L-13 -8L-21 -7L-16 -2L-22 3L-15 5L-18 11L-10 10L-9 17L-3 12L1 16Z" fill="#f0d999"/>
-    <path d="M-5 -8L-15 -2L-13 3L-6 3L-4 8L1 6L1 -10Z" fill="#141a3e"/>
-    <path d="M-15 -2L-18 0L-14 2" fill="#f0d999"/>
-    <circle cx="-8" cy="-4" r="1.3" fill="#f0d999"/></g>
+    <path d="M9.5 -7V14M11 -7V14M12.5 -7V14" stroke="#fbf6ec" stroke-width=".8"/>
+    <path d="M1 -16L-6 -19L-7 -12L-15 -15L-13 -8L-21 -7L-16 -2L-22 3L-15 5L-18 11L-10 10L-9 17L-3 12L1 16Z" fill="#2b4f9e"/>
+    <path d="M-5 -8L-15 -2L-13 3L-6 3L-4 8L1 6L1 -10Z" fill="#fbf6ec"/>
+    <path d="M-15 -2L-18 0L-14 2" fill="#2b4f9e"/>
+    <circle cx="-8" cy="-4" r="1.3" fill="#2b4f9e"/></g>
   </g>
-  <text x="490" y="256" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#8a6a3a">EDUCATION</text>
-  <text x="490" y="277" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#2b2418">B.S. in Informatics</text>
-  <text x="490" y="296" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Universitas Atma Jaya</text><text x="490" y="312" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Yogyakarta</text>
-  <g transform="translate(172 376)">
-    <circle r="36" fill="#141a3e"/>
-    <circle r="36" fill="none" stroke="#d6b25e" stroke-width="1.6"/>
-    <circle r="32" fill="none" stroke="#d6b25e" stroke-opacity=".45"/>
+  <text x="490" y="310" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#5f6f9e">EDUCATION</text>
+  <text x="490" y="331" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#2b2418">B.S. in Informatics</text>
+  <text x="490" y="350" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Universitas Atma Jaya</text><text x="490" y="366" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Yogyakarta</text>
+  <g transform="translate(172 430)">
+    <circle r="36" fill="#fbf6ec"/>
+    <circle r="36" fill="none" stroke="#2b4f9e" stroke-width="1.6"/>
+    <circle r="32" fill="none" stroke="#2b4f9e" stroke-opacity=".45"/>
     <g transform="scale(.86)">
-    <path d="M0 30C-9 16 -19 4 -19 -9C-19 -22 -10 -29 0 -31C10 -29 19 -22 19 -9C19 4 9 16 0 30Z" fill="none" stroke="#f0d999" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M-12 -5A12 12 0 0 1 12 -5Z" fill="#f0d999" fill-opacity=".55"/>
+    <path d="M0 30C-9 16 -19 4 -19 -9C-19 -22 -10 -29 0 -31C10 -29 19 -22 19 -9C19 4 9 16 0 30Z" fill="none" stroke="#2b4f9e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-12 -5A12 12 0 0 1 12 -5Z" fill="#2b4f9e" fill-opacity=".55"/>
     <path d="M0 -16L8 -6L0 5L-8 -6Z" fill="#3ec8f0" stroke="#9ff3ff" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M0 -16L0 5" stroke="#bff6ff" stroke-opacity=".7"/>
-    <circle cy="13" r="2" fill="#f0d999"/></g>
+    <circle cy="13" r="2" fill="#2b4f9e"/></g>
   </g>
-  <text x="220" y="360" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#8a6a3a">BASED IN</text>
-  <text x="220" y="381" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#2b2418">Bekasi</text>
-  <text x="220" y="400" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">West Java, Indonesia</text>
-  <g transform="translate(442 376)">
-    <circle r="36" fill="#141a3e"/>
-    <circle r="36" fill="none" stroke="#d6b25e" stroke-width="1.6"/>
-    <circle r="32" fill="none" stroke="#d6b25e" stroke-opacity=".45"/>
+  <text x="220" y="414" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#5f6f9e">BASED IN</text>
+  <text x="220" y="435" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#2b2418">Bekasi</text>
+  <text x="220" y="454" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">West Java, Indonesia</text>
+  <g transform="translate(442 430)">
+    <circle r="36" fill="#fbf6ec"/>
+    <circle r="36" fill="none" stroke="#2b4f9e" stroke-width="1.6"/>
+    <circle r="32" fill="none" stroke="#2b4f9e" stroke-opacity=".45"/>
     <g transform="scale(.86)">
-    <path d="M0 -31L31 0L0 31L-31 0Z" fill="none" stroke="#f0d999" stroke-width="1.4"/>
-    <path d="M0 -26L26 0L0 26L-26 0Z" fill="none" stroke="#f0d999" stroke-opacity=".4"/>
-    <circle r="13" fill="none" stroke="#f0d999" stroke-width="2.6"/>
-    <path transform="rotate(0)" d="M0 7C-15 -1 -12 -21 0 -25C12 -21 15 -1 0 7Z" fill="none" stroke="#f0d999" stroke-width="2.6" stroke-linejoin="round"/><path transform="rotate(120)" d="M0 7C-15 -1 -12 -21 0 -25C12 -21 15 -1 0 7Z" fill="none" stroke="#f0d999" stroke-width="2.6" stroke-linejoin="round"/><path transform="rotate(240)" d="M0 7C-15 -1 -12 -21 0 -25C12 -21 15 -1 0 7Z" fill="none" stroke="#f0d999" stroke-width="2.6" stroke-linejoin="round"/>
-    <circle transform="rotate(60)" cy="-20" r="1.8" fill="#f0d999"/><circle transform="rotate(180)" cy="-20" r="1.8" fill="#f0d999"/><circle transform="rotate(300)" cy="-20" r="1.8" fill="#f0d999"/></g>
+    <path d="M0 -31L31 0L0 31L-31 0Z" fill="none" stroke="#2b4f9e" stroke-width="1.4"/>
+    <path d="M0 -26L26 0L0 26L-26 0Z" fill="none" stroke="#2b4f9e" stroke-opacity=".4"/>
+    <circle r="13" fill="none" stroke="#2b4f9e" stroke-width="2.6"/>
+    <path transform="rotate(0)" d="M0 7C-15 -1 -12 -21 0 -25C12 -21 15 -1 0 7Z" fill="none" stroke="#2b4f9e" stroke-width="2.6" stroke-linejoin="round"/><path transform="rotate(120)" d="M0 7C-15 -1 -12 -21 0 -25C12 -21 15 -1 0 7Z" fill="none" stroke="#2b4f9e" stroke-width="2.6" stroke-linejoin="round"/><path transform="rotate(240)" d="M0 7C-15 -1 -12 -21 0 -25C12 -21 15 -1 0 7Z" fill="none" stroke="#2b4f9e" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle transform="rotate(60)" cy="-20" r="1.8" fill="#2b4f9e"/><circle transform="rotate(180)" cy="-20" r="1.8" fill="#2b4f9e"/><circle transform="rotate(300)" cy="-20" r="1.8" fill="#2b4f9e"/></g>
   </g>
-  <text x="490" y="360" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#8a6a3a">CRAFT</text>
-  <text x="490" y="381" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#2b2418">Backend Engineering</text>
-  <text x="490" y="400" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Go &amp; .NET · Clean, Hexagonal &amp;</text><text x="490" y="416" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Vertical Slice Architecture ·</text><text x="490" y="432" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">CQRS</text>
-  
+  <text x="490" y="414" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#5f6f9e">CRAFT</text>
+  <text x="490" y="435" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#2b2418">Backend Engineering</text>
+  <text x="490" y="454" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Go &amp; .NET · Clean, Hexagonal &amp;</text><text x="490" y="470" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">Vertical Slice Architecture ·</text><text x="490" y="486" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2b2418" fill-opacity=".78">CQRS</text>
+  <g transform="translate(650 60) rotate(-6)" opacity=".92">
+    <rect x="-18" y="-24" width="36" height="48" rx="3" fill="#b8283e"/>
+    <rect x="-14" y="-20" width="28" height="40" rx="2" fill="none" stroke="#fde3e6" stroke-opacity=".75"/>
+    <text y="-3" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="15" font-weight="700" fill="#fff3f0">花</text>
+    <text y="15" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="15" font-weight="700" fill="#fff3f0">城</text></g>
+  </g>
 </svg>

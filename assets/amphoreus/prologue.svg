@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 482" width="800" height="482" role="img" aria-label="An Informatics graduate from Universitas Atma Jaya Yogyakarta specializing in backend development, currently working as an IT Specialist at Indomaret Group. I am deeply passionate about building scalable, maintainable, and high-performance applications, with a strong focus on Clean Architecture and Modular Structures. Currently: IT Specialist, Indomaret Group. Education: B.S. in Informatics, Universitas Atma Jaya Yogyakarta. Based in: Bekasi, West Java, Indonesia. Craft: Backend Engineering, Go &amp; .NET · Clean, Hexagonal &amp; Vertical Slice Architecture · CQRS.">
+  <g>
   <rect x="40" y="6" width="720" height="470" rx="10" fill="#f3eee2" stroke="#cdbfa4"/>
   <rect x="52" y="18" width="696" height="446" rx="6" fill="none" stroke="#b9aa8c"/>
   
@@ -111,4 +112,5 @@
   <text x="490" y="381" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#3a3530">Backend Engineering</text>
   <text x="490" y="400" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">Go &amp; .NET · Clean, Hexagonal &amp;</text><text x="490" y="416" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">Vertical Slice Architecture ·</text><text x="490" y="432" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">CQRS</text>
   
+  </g>
 </svg>

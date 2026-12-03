@@ -27,13 +27,21 @@
 
 <br/><br/>
 
-<a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/card-columbina.svg" width="190" alt="Columbina — The Damselette - Kuutar"/></a>
-<a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/card-sandrone.svg" width="190" alt="Sandrone — Marionette Guillotin"/></a>
-<a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="190" alt="Robin — The Halovian Singer of Penacony"/></a>
-<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="190" alt="Ayaka — Shirasagi Himegimi"/></a>
-<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="190" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
-<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="190" alt="Pulonia — Clockwork Marionette"/></a>
-<a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="190" alt="Aino — Clink-Clank Krumkake"/></a>
+<a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/card-columbina.svg" width="180" alt="Columbina — The Damselette - Kuutar"/></a>
+&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/card-sandrone.svg" width="180" alt="Sandrone — Marionette Guillotin"/></a>
+&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="180" alt="Robin — The Halovian Singer of Penacony"/></a>
+&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="180" alt="Ayaka — Shirasagi Himegimi"/></a>
+
+<br/><br/>
+
+<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="180" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
+&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="180" alt="Pulonia — Clockwork Marionette"/></a>
+&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="180" alt="Aino — Clink-Clank Krumkake"/></a>
 
 <br/><br/>
 
