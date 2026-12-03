@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="Columbina — The Damselette - Kuutar">
-  <defs><clipPath id="sc"><rect x="22" y="42" width="196" height="272" rx="6"/></clipPath>
+  <defs><clipPath id="sc"><rect x="22" y="48" width="196" height="266" rx="6"/></clipPath>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a86"/><stop offset="1" stop-color="#1e2b68"/></linearGradient>
     <clipPath id="cardClip"><rect x="1" y="1" width="238" height="398" rx="10"/></clipPath>
     <linearGradient id="spk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
   <style>.fall{animation:fall linear infinite}@keyframes fall{from{transform:translate(0,-24px) rotate(0)}to{transform:translate(-140px,296px) rotate(560deg)}}.sway{animation:sway 4.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}</style>
-  <rect x="1" y="1" width="238" height="398" rx="10" fill="#141a3e" stroke="#d6b25e" stroke-width="2"/>
+  <rect x="1" y="1" width="238" height="398" rx="10" fill="url(#cardBg)" stroke="#d6b25e" stroke-width="2"/>
   <rect x="9" y="9" width="222" height="382" rx="6" fill="none" stroke="#d6b25e" stroke-opacity=".45"/>
-  <text x="120" y="31" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" letter-spacing="2.5" fill="#f0d999">THE DAMSELETTE - KUUTAR</text>
+  <text x="120" y="35" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" letter-spacing="1.6" fill="#f0d999" textLength="208" lengthAdjust="spacingAndGlyphs">THE DAMSELETTE - KUUTAR</text>
   <g clip-path="url(#sc)"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1240"/><stop offset=".6" stop-color="#26408f"/><stop offset="1" stop-color="#6b8fd8"/></linearGradient>
       <radialGradient id="mglow"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient></defs>
       <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
@@ -45,7 +46,7 @@
     <circle cx="14" cy="-1" r="1.1" fill="#1a2560"/>
   </g><g transform="translate(22 42)"><g transform="translate(67 0)"><g class="fall" style="animation-duration:11.7s;animation-delay:-1.8s"><g transform="scale(0.69)"><path d="M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z" fill="#eef3ff" opacity=".9"/></g></g></g><g transform="translate(131 0)"><g class="fall" style="animation-duration:11.5s;animation-delay:-1.0s"><g transform="scale(0.72)"><path d="M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z" fill="#dfe8ff" opacity=".9"/></g></g></g><g transform="translate(188 0)"><g class="fall" style="animation-duration:11.0s;animation-delay:-0.4s"><g transform="scale(0.77)"><path d="M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z" fill="#eef3ff" opacity=".9"/></g></g></g><g transform="translate(187 0)"><g class="fall" style="animation-duration:17.0s;animation-delay:-14.6s"><g transform="scale(1.00)"><path d="M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z" fill="#eef3ff" opacity=".9"/></g></g></g><g transform="translate(105 0)"><g class="fall" style="animation-duration:9.3s;animation-delay:-13.7s"><g transform="scale(0.85)"><path d="M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z" fill="#dfe8ff" opacity=".9"/></g></g></g></g></g>
   
-  <rect x="22" y="42" width="196" height="272" rx="6" fill="none" stroke="#d6b25e" stroke-width="1.4"/>
+  <rect x="22" y="48" width="196" height="266" rx="6" fill="none" stroke="#d6b25e" stroke-width="1.4"/>
   <rect x="38" y="324" width="164" height="34" rx="3" fill="#33307a"/>
   <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="#f0d999" stroke-opacity=".7"/>
   <text x="120" y="346" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15" font-weight="700" letter-spacing="3" fill="#fff">COLUMBINA</text>

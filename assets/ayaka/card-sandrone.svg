@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="Sandrone — Marionette Guillotin">
-  <defs><clipPath id="sc"><rect x="22" y="42" width="196" height="272" rx="6"/></clipPath>
+  <defs><clipPath id="sc"><rect x="22" y="48" width="196" height="266" rx="6"/></clipPath>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a86"/><stop offset="1" stop-color="#1e2b68"/></linearGradient>
     <clipPath id="cardClip"><rect x="1" y="1" width="238" height="398" rx="10"/></clipPath>
     <linearGradient id="spk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
   <style>.fall{animation:fall linear infinite}@keyframes fall{from{transform:translate(0,-24px) rotate(0)}to{transform:translate(-50px,296px) rotate(560deg)}}.sway{animation:sway 4.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}</style>
-  <rect x="1" y="1" width="238" height="398" rx="10" fill="#141a3e" stroke="#d6b25e" stroke-width="2"/>
+  <rect x="1" y="1" width="238" height="398" rx="10" fill="url(#cardBg)" stroke="#d6b25e" stroke-width="2"/>
   <rect x="9" y="9" width="222" height="382" rx="6" fill="none" stroke="#d6b25e" stroke-opacity=".45"/>
-  <text x="120" y="31" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" letter-spacing="2.5" fill="#f0d999">MARIONETTE GUILLOTIN</text>
+  <text x="120" y="35" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" letter-spacing="1.6" fill="#f0d999">MARIONETTE GUILLOTIN</text>
   <g clip-path="url(#sc)"><defs><radialGradient id="bg" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#123a78"/><stop offset="1" stop-color="#060f2c"/></radialGradient>
       <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset="1" stop-color="#c9a24a"/></linearGradient>
       <radialGradient id="cyanGlow"><stop offset="0" stop-color="#5fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#5fd0ff" stop-opacity="0"/></radialGradient></defs>
@@ -84,7 +85,7 @@
     <circle r="0.9800000000000001" fill="#e6fbff"/>
   </g></g></g></g></g></g>
   
-  <rect x="22" y="42" width="196" height="272" rx="6" fill="none" stroke="#d6b25e" stroke-width="1.4"/>
+  <rect x="22" y="48" width="196" height="266" rx="6" fill="none" stroke="#d6b25e" stroke-width="1.4"/>
   <rect x="38" y="324" width="164" height="34" rx="3" fill="#a3262f"/>
   <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="#f0d999" stroke-opacity=".7"/>
   <text x="120" y="346" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15" font-weight="700" letter-spacing="3" fill="#fff">SANDRONE</text>

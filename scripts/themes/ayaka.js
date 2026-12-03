@@ -19,6 +19,9 @@ const C = {
   ink: '#eef3ff', muted: '#9aa6cf', washi: '#fbf6ec',
 };
 
+// the lighter indigo-navy of the chapter headings, shared by cards, records and footer
+const NAVY_HI = '#2a3a86', NAVY_LO = '#1e2b68';
+
 // per-project hanafuda card: col = plaque/bar colour, light = text colour on navy
 const FLAVOR = {
   columbina: { epithet: 'The Damselette - Kuutar', col: '#33307a', light: '#b8b2ff', scene: 'moons', fall: 'white' },
@@ -260,7 +263,7 @@ const HEADINGS = [
 const heading = (i) => `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 96" width="800" height="96" role="img" aria-label="Chapter ${ROMAN[i]}: ${esc(HEADINGS[i])}">
   <defs>
-    <linearGradient id="lq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a3a86"/><stop offset="1" stop-color="#1e2b68"/></linearGradient>
+    <linearGradient id="lq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${NAVY_HI}"/><stop offset="1" stop-color="${NAVY_LO}"/></linearGradient>
     ${seigaiha('sg', '#5470c0', '#1e2b68', 12, 1)}
     <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
     <mask id="m"><rect x="480" y="10" width="310" height="76" fill="url(#fade)"/></mask>
@@ -291,9 +294,9 @@ function footer() {
   return `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="Until the next festival">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0e2a"/><stop offset="1" stop-color="#1d2766"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NAVY_LO}"/><stop offset="1" stop-color="${NAVY_HI}"/></linearGradient>
     <clipPath id="frame"><rect width="1200" height="150" rx="14"/></clipPath>
-    ${seigaiha('sg', '#6f93d6', '#141c4c', 14)}
+    ${seigaiha('sg', '#7a96dc', NAVY_LO, 14)}
   </defs>
   <style>${FW_CSS}${pt.css}</style>
   <g clip-path="url(#frame)">
@@ -550,10 +553,17 @@ const SCENES = {
 // the epithet above a card's picture: one line when it fits, otherwise two smaller lines
 function epithetLabel(epithet) {
   const text = epithet.toUpperCase();
-  const line = (s, y, size, ls) => `<text x="120" y="${y}" text-anchor="middle" font-family="${SANS}" font-size="${size}" letter-spacing="${ls}" fill="${C.gold2}">${esc(s)}</text>`;
-  if (text.length <= 28) return line(text, 31, 9, 2.5);
+  const MAX = 208; // room between the card's inner borders
+  // rough width of bold-ish uppercase text; a line that would overflow is squeezed to fit
+  const width = (s, size, ls) => [...s].reduce((w, c) => w + (c === ' ' ? size * .3 : size * .68) + ls, 0);
+  const line = (s, y, size, ls) => {
+    const fit = width(s, size, ls) > MAX ? ` textLength="${MAX}" lengthAdjust="spacingAndGlyphs"` : '';
+    return `<text x="120" y="${y}" text-anchor="middle" font-family="${SANS}" font-size="${size}" font-weight="600" letter-spacing="${ls}" fill="${C.gold2}"${fit}>${esc(s)}</text>`;
+  };
+  // one line if it fits, or nearly does (then it is squeezed a little rather than broken)
+  if (width(text, 12, 1.6) <= MAX * 1.15) return line(text, 35, 12, 1.6);
   const lines = wrap(text, Math.ceil(text.length / 2) + 4);
-  return lines.slice(0, 2).map((s, k) => line(s, 24 + k * 11, 8, 1.2)).join('');
+  return lines.slice(0, 2).map((s, k) => line(s, 25 + k * 14, 10.5, 1)).join('');
 }
 
 function card(p, f, i) {
@@ -562,11 +572,12 @@ function card(p, f, i) {
   const pt = petals(rnd, fall.n, 196, 272, fall.cols, fall.opts);
   return `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="${esc(p.name)} — ${esc(f.epithet)}${WIP(p) ? ' (in progress)' : ''}">
-  <defs><clipPath id="sc"><rect x="22" y="42" width="196" height="272" rx="6"/></clipPath>
+  <defs><clipPath id="sc"><rect x="22" y="48" width="196" height="266" rx="6"/></clipPath>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NAVY_HI}"/><stop offset="1" stop-color="${NAVY_LO}"/></linearGradient>
     <clipPath id="cardClip"><rect x="1" y="1" width="238" height="398" rx="10"/></clipPath>
     <linearGradient id="spk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
   <style>${pt.css}${SWAY_CSS}</style>
-  <rect x="1" y="1" width="238" height="398" rx="10" fill="${C.lacquer}" stroke="${C.gold}" stroke-width="2"/>
+  <rect x="1" y="1" width="238" height="398" rx="10" fill="url(#cardBg)" stroke="${C.gold}" stroke-width="2"/>
   <rect x="9" y="9" width="222" height="382" rx="6" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
   ${epithetLabel(f.epithet)}
   <g clip-path="url(#sc)">${SCENES[f.scene]()}<g transform="translate(22 42)">${pt.els}</g></g>
@@ -574,7 +585,7 @@ function card(p, f, i) {
     <rect x="-90" y="-61" width="180" height="17" fill="#3b4a8f"/><path d="M-90 -59H90M-90 -46H90" stroke="${C.gold2}" stroke-opacity=".7"/>
     <text y="-49.5" text-anchor="middle" font-family="${SANS}" font-size="7.5" font-weight="700" letter-spacing="1" fill="#fff"><tspan font-family="${JP}">未完</tspan> · IN PROGRESS</text>
   </g></g>` : ''}
-  <rect x="22" y="42" width="196" height="272" rx="6" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
+  <rect x="22" y="48" width="196" height="266" rx="6" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
   <rect x="38" y="324" width="164" height="34" rx="3" fill="${f.col}"/>
   <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="${C.gold2}" stroke-opacity=".7"/>
   <text x="120" y="346" text-anchor="middle" font-family="${SERIF}" font-size="15" font-weight="700" letter-spacing="3" fill="${f.onCol || '#fff'}">${esc(p.name.toUpperCase())}</text>
@@ -777,7 +788,7 @@ function stackPanel(content, icons) {
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#0d1745"/><stop offset=".55" stop-color="#1f3d8c"/><stop offset="1" stop-color="#4f86d4"/></linearGradient>
     <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="${W - 22 - fr}" y1="0" x2="${W - 22}" y2="0">
-      <stop offset="0" stop-color="#f3dc8e"/><stop offset=".45" stop-color="#c9a24a"/><stop offset=".62" stop-color="#2b3f8f"/><stop offset="1" stop-color="#16205a"/>
+      <stop offset="0" stop-color="#f3dc8e"/><stop offset=".22" stop-color="#ebcd7c"/><stop offset=".38" stop-color="#d4b05a"/><stop offset=".5" stop-color="#a99a6a"/><stop offset=".6" stop-color="#6f7590"/><stop offset=".72" stop-color="#3d4f98"/><stop offset=".86" stop-color="#25357a"/><stop offset="1" stop-color="#16205a"/>
     </linearGradient>
     <radialGradient id="moonGlow"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></radialGradient>
     <mask id="cres"><circle cx="${W - 300}" cy="44" r="16" fill="#fff"/><circle cx="${W - 293}" cy="38" r="14" fill="#000"/></mask>
@@ -962,9 +973,10 @@ function assets(content, ctx = {}) {
   return out;
 }
 
-// project cards four to a row, with room between them (GitHub strips CSS, so spaces do it)
+// project cards four to a row. Widths are a share of the README column, so the row still
+// fits when the page is zoomed in; GitHub strips CSS, so a space keeps them apart.
 const cardRows = cards => Array.from({ length: Math.ceil(cards.length / 4) }, (_, r) =>
-  cards.slice(r * 4, r * 4 + 4).join('\n&nbsp;&nbsp;&nbsp;\n')).join('\n\n<br/><br/>\n\n');
+  cards.slice(r * 4, r * 4 + 4).join('\n&nbsp;\n')).join('\n\n<br/><br/>\n\n');
 
 function readme(content, a) {
   const ch = i => `<img src="${a(`ch-${i + 1}.svg`)}" width="85%" alt="Chapter ${ROMAN[i]} — ${HEADINGS[i]}"/>`;
@@ -996,7 +1008,7 @@ ${ch(2)}
 
 <br/><br/>
 
-${cardRows(content.projects.map((p, i) => `<a href="${p.url}"><img src="${a(`card-${p.key}.svg`)}" width="180" alt="${esc(p.name)} — ${esc(flavorOf(p, i).epithet)}"/></a>`))}
+${cardRows(content.projects.map((p, i) => `<a href="${p.url}"><img src="${a(`card-${p.key}.svg`)}" width="22%" alt="${esc(p.name)} — ${esc(flavorOf(p, i).epithet)}"/></a>`))}
 
 <br/><br/>
 
@@ -1024,9 +1036,9 @@ ${ch(4)}
 
 <br/><br/>
 
-<a href="${c.linkedin}"><img src="${a('contact-linkedin.svg')}" width="200" alt="LinkedIn"/></a>
-<a href="mailto:${c.email}"><img src="${a('contact-email.svg')}" width="200" alt="Email: ${esc(c.email)}"/></a>
-<a href="${c.portfolio}"><img src="${a('contact-portfolio.svg')}" width="200" alt="Portfolio: ${esc(c.portfolio.replace(/^https?:\/\//, ''))}"/></a>
+<a href="${c.linkedin}"><img src="${a('contact-linkedin.svg')}" width="30%" alt="LinkedIn"/></a>
+<a href="mailto:${c.email}"><img src="${a('contact-email.svg')}" width="30%" alt="Email: ${esc(c.email)}"/></a>
+<a href="${c.portfolio}"><img src="${a('contact-portfolio.svg')}" width="30%" alt="Portfolio: ${esc(c.portfolio.replace(/^https?:\/\//, ''))}"/></a>
 
 <br/><br/>
 
@@ -1039,10 +1051,10 @@ ${ch(4)}
 const records = {
   font: SANS,
   markFont: JP,
-  panel: C.lacquer, panel2: '#1f2858', line: '#36427e', line2: C.gold,
+  panel: NAVY_LO, panel2: NAVY_HI, line: '#4255a6', line2: C.gold,
   ink: C.ink, muted: C.muted,
   stroke: '#8cc8ff', area: '#8cc8ff', peak: C.pink,
-  heat: ['#222b5c', '#2d4a8a', '#3f73b8', '#6fa8e6', '#bfe0ff'],
+  heat: ['#2c3b80', '#3557a0', '#4a80c4', '#78b2ea', '#c6e4ff'],
   ranks: [
     { name: 'Shirasagi', mark: '伍', col: C.gold },
     { name: 'Commissioner', mark: '肆', col: '#e0566e' },
@@ -1050,7 +1062,7 @@ const records = {
     { name: 'Retainer', mark: '弐', col: '#8cc8ff' },
     { name: 'Apprentice', mark: '壱', col: '#9aa6cf' },
   ],
-  unwritten: { name: 'Unpainted', mark: '?', col: '#3a4478' },
+  unwritten: { name: 'Unpainted', mark: '?', col: '#4a5a9e' },
   onRank: C.lacquer,
   labels: { last31: 'The last 31 days', year: 'A year of festivals' },
 };

@@ -27,21 +27,21 @@
 
 <br/><br/>
 
-<a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/card-columbina.svg" width="180" alt="Columbina — The Damselette - Kuutar"/></a>
-&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/card-sandrone.svg" width="180" alt="Sandrone — Marionette Guillotin"/></a>
-&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="180" alt="Robin — The Halovian Singer of Penacony"/></a>
-&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="180" alt="Ayaka — Shirasagi Himegimi"/></a>
+<a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/card-columbina.svg" width="22%" alt="Columbina — The Damselette - Kuutar"/></a>
+&nbsp;
+<a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/card-sandrone.svg" width="22%" alt="Sandrone — Marionette Guillotin"/></a>
+&nbsp;
+<a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="22%" alt="Robin — The Halovian Singer of Penacony"/></a>
+&nbsp;
+<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="22%" alt="Ayaka — Shirasagi Himegimi"/></a>
 
 <br/><br/>
 
-<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="180" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
-&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="180" alt="Pulonia — Clockwork Marionette"/></a>
-&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="180" alt="Aino — Clink-Clank Krumkake"/></a>
+<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="22%" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
+&nbsp;
+<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="22%" alt="Pulonia — Clockwork Marionette"/></a>
+&nbsp;
+<a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="22%" alt="Aino — Clink-Clank Krumkake"/></a>
 
 <br/><br/>
 
@@ -77,9 +77,9 @@
 
 <br/><br/>
 
-<a href="https://www.linkedin.com/in/dionisius-geovanni-caesario-1a5419225/"><img src="./assets/ayaka/contact-linkedin.svg" width="200" alt="LinkedIn"/></a>
-<a href="mailto:dionisiuscaesario@gmail.com"><img src="./assets/ayaka/contact-email.svg" width="200" alt="Email: dionisiuscaesario@gmail.com"/></a>
-<a href="https://dionisius.seleniasync.com"><img src="./assets/ayaka/contact-portfolio.svg" width="200" alt="Portfolio: dionisius.seleniasync.com"/></a>
+<a href="https://www.linkedin.com/in/dionisius-geovanni-caesario-1a5419225/"><img src="./assets/ayaka/contact-linkedin.svg" width="30%" alt="LinkedIn"/></a>
+<a href="mailto:dionisiuscaesario@gmail.com"><img src="./assets/ayaka/contact-email.svg" width="30%" alt="Email: dionisiuscaesario@gmail.com"/></a>
+<a href="https://dionisius.seleniasync.com"><img src="./assets/ayaka/contact-portfolio.svg" width="30%" alt="Portfolio: dionisius.seleniasync.com"/></a>
 
 <br/><br/>
 
