@@ -1018,7 +1018,7 @@ function linkedinBanner(content, site) {
 // ---------------------------------------------------------------- assets + README
 function assets(content, ctx = {}) {
   VERSIONS = content.versions || {};
-  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer(), 'stack.svg': stackPanel(content, ctx.icons || {}), 'prologue.svg': prologue(content), 'letter.svg': closingLetter(content), 'version-note.svg': versionNote(content) };
+  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer(), 'stack.svg': stackPanel(content, ctx.icons || {}), 'prologue.svg': prologue(content), 'letter.svg': closingLetter(content), 'version-note.svg': versionNote(content), 'lanterns.svg': lanternString() };
   HEADINGS.forEach((_, i) => { out[`ch-${i + 1}.svg`] = heading(i); });
   content.projects.forEach((p, i) => {
     out[`card-${p.key}.svg`] = card(p, flavorOf(p, i), i);
@@ -1067,83 +1067,73 @@ function versionNote(content) {
 </svg>`;
 }
 
+// a string of paper lanterns on a sagging cord, hung in the gap between chapters
+function lanternString() {
+  const W = 800, H = 70, y0 = 8, sag = 30;
+  const cordY = x => { const t = x / W; return (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag) + t * t * y0; };
+  const lantern = (x, k) => {
+    const y = cordY(x), red = k % 2 === 0;
+    const body = red ? '#d64555' : '#eef6ff', rib = red ? '#a8263c' : '#9cc4e8', ink = red ? '#fff3ef' : '#2b4f9e';
+    return `<g class="sway" style="transform-origin:${x}px ${y.toFixed(1)}px;animation-delay:${(-k * .7).toFixed(1)}s">
+      <path d="M${x} ${y.toFixed(1)}V${(y + 6).toFixed(1)}" stroke="#d6b25e" stroke-width="1.2"/>
+      <circle cx="${x}" cy="${(y + 20).toFixed(1)}" r="20" fill="${red ? '#ff9a6a' : '#cfe6ff'}" opacity=".22"/>
+      <rect x="${x - 7}" y="${(y + 6).toFixed(1)}" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <ellipse cx="${x}" cy="${(y + 20).toFixed(1)}" rx="11" ry="12" fill="${body}"/>
+      <path d="M${x - 11} ${(y + 15).toFixed(1)}Q${x} ${(y + 17).toFixed(1)} ${x + 11} ${(y + 15).toFixed(1)}M${x - 11} ${(y + 25).toFixed(1)}Q${x} ${(y + 27).toFixed(1)} ${x + 11} ${(y + 25).toFixed(1)}" fill="none" stroke="${rib}" stroke-width=".9"/>
+      <text x="${x}" y="${(y + 24).toFixed(1)}" text-anchor="middle" font-family="${JP}" font-size="9" font-weight="700" fill="${ink}">${['祭', '花', '雪', '月', '縁'][k % 5]}</text>
+      <rect x="${x - 7}" y="${(y + 31).toFixed(1)}" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <path d="M${x} ${(y + 34).toFixed(1)}V${(y + 40).toFixed(1)}" stroke="${red ? '#c8364f' : '#7fa8e0'}" stroke-width="1.4"/>
+      <path d="M${x - 2} ${(y + 40).toFixed(1)}L${x - 3} ${(y + 48).toFixed(1)}H${x + 3}L${x + 2} ${(y + 40).toFixed(1)}Z" fill="${red ? '#c8364f' : '#7fa8e0'}"/>
+    </g>`;
+  };
+  const xs = [96, 248, 400, 552, 704];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="">
+  <style>${SWAY_CSS}</style>
+  <path d="M0 ${y0}Q${W / 2} ${y0 + sag * 2} ${W} ${y0}" fill="none" stroke="#c8364f" stroke-width="2.4"/>
+  <path d="M0 ${y0}Q${W / 2} ${y0 + sag * 2} ${W} ${y0}" fill="none" stroke="#f0d999" stroke-opacity=".6" stroke-width="1" stroke-dasharray="3 5"/>
+  ${xs.map(lantern).join('')}
+</svg>`;
+}
+
 // project cards four to a row. Widths are a share of the README column, so the row still
 // fits when the page is zoomed in; GitHub strips CSS, so a space keeps them apart.
 const cardRows = cards => Array.from({ length: Math.ceil(cards.length / 4) }, (_, r) =>
   cards.slice(r * 4, r * 4 + 4).join('\n&nbsp;\n')).join('\n<br/>\n');
 
 function readme(content, a) {
-  const ch = i => `<img src="${a(`ch-${i + 1}.svg`)}" width="85%" alt="Chapter ${ROMAN[i]} — ${HEADINGS[i]}"/>`;
-  const div = `<img src="${a('divider.svg')}" width="70%" alt=""/>\n<br/><br/>`;
+  // Everything is one HTML block with no blank lines: GitHub then adds no paragraph margins,
+  // so the images stack into a single column with only hairline seams between them.
+  const img = (file, alt, width = '100%') => '<img src="' + a(file) + '" width="' + width + '" alt="' + esc(alt) + '"/>';
+  const ch = i => img('ch-' + (i + 1) + '.svg', 'Chapter ' + ROMAN[i] + ' — ' + HEADINGS[i]);
+  const lanterns = img('lanterns.svg', '');
   const c = content.contacts;
-  return `<div align="center">
-
-<img src="${a('header.svg')}" width="100%" alt="Frostflake Heron — ${esc(content.name)} | ${esc(content.user)}, ${esc(content.role)}"/>
-
-<br/><br/>
-
-${ch(0)}
-
-<br/><br/>
-
-<img src="${a('prologue.svg')}" width="85%" alt="${esc(prologueAlt(content))}"/>
-
-${div}
-
-${ch(1)}
-
-<br/><br/>
-
-<img src="${a('stack.svg')}" width="85%" alt="Tech stack — ${content.stack.map(g => `${esc(g.title)}: ${g.items.map(i => esc(i.label)).join(', ')}`).join('; ')}"/>
-
-${div}
-
-${ch(2)}
-
-<br/><br/>
-
-<img src="${a('version-note.svg')}" width="85%" alt="${esc(`${(content.versions.intro || []).join(' ')} ${content.versions.v1.note}: ${content.versions.v1.text}. ${content.versions.v2.note}: ${content.versions.v2.text}.`)}"/>
-
-<br/><br/>
-
-${cardRows(content.projects.map((p, i) => `<a href="${p.url}"><img src="${a(`card-${p.key}.svg`)}" width="22%" alt="${esc(p.name)} — ${esc(flavorOf(p, i).epithet)}"/></a>`))}
-
-<br/><br/>
-
-${content.projects.map(p => `<a href="${p.url}"><img src="${a(`row-${p.key}.svg`)}" width="85%" alt="${esc(p.name)}: ${esc(p.desc)} ${esc(p.stack.join(', '))}"/></a>`).join('\n')}
-
-${div}
-
-${ch(3)}
-
-<br/><br/>
-
-<img src="${a('records-activity.svg')}" width="85%" alt="Contribution ledger: last 31 days and the past year"/>
-
-<br/><br/>
-
-<img src="${a('records-laurels.svg')}" width="85%" alt="Ranks: commits, pull requests, reviews, issues, stars, repositories, followers and experience"/>
-
-${div}
-
-${ch(4)}
-
-<br/><br/>
-
-<img src="${a('letter.svg')}" width="85%" alt="${esc(content.closing)}"/>
-
-<br/><br/>
-
-<a href="${c.linkedin}"><img src="${a('contact-linkedin.svg')}" width="30%" alt="LinkedIn"/></a>
-<a href="mailto:${c.email}"><img src="${a('contact-email.svg')}" width="30%" alt="Email: ${esc(c.email)}"/></a>
-<a href="${c.portfolio}"><img src="${a('contact-portfolio.svg')}" width="30%" alt="Portfolio: ${esc(c.portfolio.replace(/^https?:\/\//, ''))}"/></a>
-
-<br/><br/>
-
-<img src="${a('footer.svg')}" width="100%" alt="Until the next festival — may the snow fall gently on your code."/>
-
-</div>
-`;
+  const v = content.versions;
+  const parts = [
+    img('header.svg', 'Frostflake Heron — ' + content.name + ' | ' + content.user + ', ' + content.role),
+    lanterns,
+    ch(0),
+    img('prologue.svg', prologueAlt(content)),
+    lanterns,
+    ch(1),
+    img('stack.svg', 'Tech stack — ' + content.stack.map(g => g.title + ': ' + g.items.map(i => i.label).join(', ')).join('; ')),
+    lanterns,
+    ch(2),
+    img('version-note.svg', (v.intro || []).join(' ') + ' ' + v.v1.note + ': ' + v.v1.text + '. ' + v.v2.note + ': ' + v.v2.text + '.'),
+    cardRows(content.projects.map((p, i) => '<a href="' + p.url + '">' + img('card-' + p.key + '.svg', p.name + ' — ' + flavorOf(p, i).epithet, '22%') + '</a>')),
+    ...content.projects.map(p => '<a href="' + p.url + '">' + img('row-' + p.key + '.svg', p.name + ': ' + p.desc + ' ' + p.stack.join(', ')) + '</a>'),
+    lanterns,
+    ch(3),
+    img('records-activity.svg', 'Contribution ledger: last 31 days and the past year'),
+    img('records-laurels.svg', 'Ranks: commits, pull requests, reviews, issues, stars, repositories, followers and experience'),
+    lanterns,
+    ch(4),
+    img('letter.svg', content.closing),
+    ['<a href="' + c.linkedin + '">' + img('contact-linkedin.svg', 'LinkedIn', '32%') + '</a>',
+      '<a href="mailto:' + c.email + '">' + img('contact-email.svg', 'Email: ' + c.email, '32%') + '</a>',
+      '<a href="' + c.portfolio + '">' + img('contact-portfolio.svg', 'Portfolio: ' + c.portfolio.replace(/^https?:\/\//, ''), '32%') + '</a>'].join('\n&nbsp;\n'),
+    img('footer.svg', 'Until the next festival — may the snow fall gently on your code.'),
+  ];
+  return '<div align="center">\n' + parts.join('\n<br/>\n') + '\n</div>\n';
 }
 
 const records = {
