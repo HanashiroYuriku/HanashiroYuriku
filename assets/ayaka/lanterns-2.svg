@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 70" width="800" height="70" role="img" aria-label="">
+  <style>.sway{animation:sway 4.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}</style>
+  <path d="M0 8Q400 68 800 8" fill="none" stroke="#c8364f" stroke-width="2.4"/>
+  <path d="M0 8Q400 68 800 8" fill="none" stroke="#f0d999" stroke-opacity=".6" stroke-width="1" stroke-dasharray="3 5"/>
+  <g class="sway" style="transform-origin:96px 14.3px;animation-delay:0.0s">
+      <path d="M96 14.3V20.3" stroke="#d6b25e" stroke-width="1.2"/>
+      <circle cx="96" cy="34.3" r="20" fill="#ffe2a0" opacity=".22"/>
+      <rect x="89" y="20.3" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <ellipse cx="96" cy="34.3" rx="11" ry="12" fill="#e6c46a"/>
+      <path d="M85 29.3Q96 31.3 107 29.3M85 39.3Q96 41.3 107 39.3" fill="none" stroke="#b8913a" stroke-width=".9"/>
+      <text x="96" y="38.3" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="9" font-weight="700" fill="#4a3208">雪</text>
+      <rect x="89" y="45.3" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <path d="M96 48.3V54.3" stroke="#c8364f" stroke-width="1.4"/>
+      <path d="M94 54.3L93 62.3H99L98 54.3Z" fill="#c8364f"/>
+    </g><g class="sway" style="transform-origin:248px 20.8px;animation-delay:-0.7s">
+      <path d="M248 20.8V26.8" stroke="#d6b25e" stroke-width="1.2"/>
+      <circle cx="248" cy="40.8" r="20" fill="#ffc2d6" opacity=".22"/>
+      <rect x="241" y="26.8" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <ellipse cx="248" cy="40.8" rx="11" ry="12" fill="#f6a6c1"/>
+      <path d="M237 35.8Q248 37.8 259 35.8M237 45.8Q248 47.8 259 45.8" fill="none" stroke="#d9789c" stroke-width=".9"/>
+      <text x="248" y="44.8" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="9" font-weight="700" fill="#6e1f3a">月</text>
+      <rect x="241" y="51.8" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <path d="M248 54.8V60.8" stroke="#c8364f" stroke-width="1.4"/>
+      <path d="M246 60.8L245 68.8H251L250 60.8Z" fill="#c8364f"/>
+    </g><g class="sway" style="transform-origin:400px 23.0px;animation-delay:-1.4s">
+      <path d="M400 23.0V29.0" stroke="#d6b25e" stroke-width="1.2"/>
+      <circle cx="400" cy="43.0" r="20" fill="#d9c8ff" opacity=".22"/>
+      <rect x="393" y="29.0" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <ellipse cx="400" cy="43.0" rx="11" ry="12" fill="#c3a6ff"/>
+      <path d="M389 38.0Q400 40.0 411 38.0M389 48.0Q400 50.0 411 48.0" fill="none" stroke="#9278d6" stroke-width=".9"/>
+      <text x="400" y="47.0" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="9" font-weight="700" fill="#2e2270">縁</text>
+      <rect x="393" y="54.0" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <path d="M400 57.0V63.0" stroke="#c8364f" stroke-width="1.4"/>
+      <path d="M398 63.0L397 71.0H403L402 63.0Z" fill="#c8364f"/>
+    </g><g class="sway" style="transform-origin:552px 20.8px;animation-delay:-2.1s">
+      <path d="M552 20.8V26.8" stroke="#d6b25e" stroke-width="1.2"/>
+      <circle cx="552" cy="40.8" r="20" fill="#ff9a6a" opacity=".22"/>
+      <rect x="545" y="26.8" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <ellipse cx="552" cy="40.8" rx="11" ry="12" fill="#d64555"/>
+      <path d="M541 35.8Q552 37.8 563 35.8M541 45.8Q552 47.8 563 45.8" fill="none" stroke="#a8263c" stroke-width=".9"/>
+      <text x="552" y="44.8" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="9" font-weight="700" fill="#fff3ef">祭</text>
+      <rect x="545" y="51.8" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <path d="M552 54.8V60.8" stroke="#d6b25e" stroke-width="1.4"/>
+      <path d="M550 60.8L549 68.8H555L554 60.8Z" fill="#d6b25e"/>
+    </g><g class="sway" style="transform-origin:704px 14.3px;animation-delay:-2.8s">
+      <path d="M704 14.3V20.3" stroke="#d6b25e" stroke-width="1.2"/>
+      <circle cx="704" cy="34.3" r="20" fill="#cfe6ff" opacity=".22"/>
+      <rect x="697" y="20.3" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <ellipse cx="704" cy="34.3" rx="11" ry="12" fill="#cfe8ff"/>
+      <path d="M693 29.3Q704 31.3 715 29.3M693 39.3Q704 41.3 715 39.3" fill="none" stroke="#8fb6e6" stroke-width=".9"/>
+      <text x="704" y="38.3" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="9" font-weight="700" fill="#2b4f9e">花</text>
+      <rect x="697" y="45.3" width="14" height="3" rx="1" fill="#2a1d18"/>
+      <path d="M704 48.3V54.3" stroke="#c8364f" stroke-width="1.4"/>
+      <path d="M702 54.3L701 62.3H707L706 54.3Z" fill="#c8364f"/>
+    </g>
+</svg>

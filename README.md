@@ -2,19 +2,19 @@
 <div align="center">
 <img src="./assets/ayaka/header.svg" width="100%" alt="Frostflake Heron — Dionisius Geovanni Caesario | HanashiroYuriku, Backend &amp; Golang Enthusiast"/>
 <br/>
-<img src="./assets/ayaka/lanterns.svg" width="100%" alt=""/>
+<img src="./assets/ayaka/lanterns-1.svg" width="100%" alt=""/>
 <br/>
 <img src="./assets/ayaka/ch-1.svg" width="100%" alt="Chapter I — Prologue: A Heron Takes the Stage"/>
 <br/>
 <img src="./assets/ayaka/prologue.svg" width="100%" alt="An Informatics graduate from Universitas Atma Jaya Yogyakarta specializing in backend development, currently working as an IT Specialist at Indomaret Group. I am deeply passionate about building scalable, maintainable, and high-performance applications, with a strong focus on Clean Architecture and Modular Structures. Currently: IT Specialist, Indomaret Group. Education: B.S. in Informatics, Universitas Atma Jaya Yogyakarta. Based in: Bekasi, West Java, Indonesia. Craft: Backend Engineering, Go &amp; .NET · Clean, Hexagonal &amp; Vertical Slice Architecture · CQRS."/>
 <br/>
-<img src="./assets/ayaka/lanterns.svg" width="100%" alt=""/>
+<img src="./assets/ayaka/lanterns-2.svg" width="100%" alt=""/>
 <br/>
 <img src="./assets/ayaka/ch-2.svg" width="100%" alt="Chapter II — Kamisato Arts: Techniques Mastered"/>
 <br/>
 <img src="./assets/ayaka/stack.svg" width="100%" alt="Tech stack — Languages: Go, C#, TypeScript, JavaScript, PHP; Frameworks &amp; Libraries: Fiber, GORM, Bubble Tea, .NET, EF Core, MediatR, Cortex.Mediator, FluentValidation, Serilog, JWT, Next.js, React, Tailwind CSS, shadcn/ui, TanStack Query, Laravel; Databases &amp; Caching: PostgreSQL, MySQL, MariaDB, Redis; Architecture &amp; Patterns: Clean Architecture, Hexagonal Architecture, Vertical Slice Architecture, CQRS"/>
 <br/>
-<img src="./assets/ayaka/lanterns.svg" width="100%" alt=""/>
+<img src="./assets/ayaka/lanterns-3.svg" width="100%" alt=""/>
 <br/>
 <img src="./assets/ayaka/ch-3.svg" width="100%" alt="Chapter III — Hanafuda of the Commission"/>
 <br/>
@@ -48,7 +48,7 @@
 <br/>
 <a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/row-aino.svg" width="100%" alt="Aino: An ASP.NET Core MVC web application layered into Core, Infrastructure and Web with Clean Architecture. .NET, ASP.NET Core MVC, EF Core"/></a>
 <br/>
-<img src="./assets/ayaka/lanterns.svg" width="100%" alt=""/>
+<img src="./assets/ayaka/lanterns-4.svg" width="100%" alt=""/>
 <br/>
 <img src="./assets/ayaka/ch-4.svg" width="100%" alt="Chapter IV — The Festival Ledger"/>
 <br/>
@@ -56,7 +56,7 @@
 <br/>
 <img src="./assets/ayaka/records-laurels.svg" width="100%" alt="Ranks: commits, pull requests, reviews, issues, stars, repositories, followers and experience"/>
 <br/>
-<img src="./assets/ayaka/lanterns.svg" width="100%" alt=""/>
+<img src="./assets/ayaka/lanterns-5.svg" width="100%" alt=""/>
 <br/>
 <img src="./assets/ayaka/ch-5.svg" width="100%" alt="Chapter V — Letters Beneath the Sakura"/>
 <br/>

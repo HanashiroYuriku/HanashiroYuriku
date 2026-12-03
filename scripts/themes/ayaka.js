@@ -746,10 +746,22 @@ function nameFan(cx, cy, r, a0, a1, ribs = 14) {
   const P = (a, rr) => [cx + rr * Math.cos(a * Math.PI / 180), cy + rr * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
   const step = (a1 - a0) / ribs, inner = r * .36;
   let panels = '', sticks = '';
-  for (let k = 0; k < ribs; k++) {
-    const a = a0 + k * step, b = a + step;
-    panels += `<path d="M${P(a, inner)}L${P(a, r)}L${P(b, r)}L${P(b, inner)}Z" fill="url(#paper)" stroke="#0b1030" stroke-opacity=".35" stroke-width=".8"/>`;
+  // SVG has no angular gradient, so the paper is cut into thin wedges, each tinted by its
+  // angle: gold at the outer leaf easing through a soft neutral into indigo
+  const SWEEP = [[0, '#f3dc8e'], [.22, '#ebcd7c'], [.38, '#d4b05a'], [.5, '#a99a6a'], [.6, '#6f7590'], [.72, '#3d4f98'], [.86, '#25357a'], [1, '#16205a']];
+  const mix = t => {
+    const i = Math.max(1, SWEEP.findIndex(([o]) => o >= t));
+    const [o0, c0] = SWEEP[i - 1], [o1, c1] = SWEEP[i];
+    const u = (t - o0) / (o1 - o0 || 1), ch = (c, k) => parseInt(c.slice(1 + k * 2, 3 + k * 2), 16);
+    return '#' + [0, 1, 2].map(k => Math.round(ch(c0, k) + (ch(c1, k) - ch(c0, k)) * u).toString(16).padStart(2, '0')).join('');
+  };
+  const SLICES = 90, sl = (a1 - a0) / SLICES;
+  for (let k = 0; k < SLICES; k++) {
+    const a = a0 + k * sl, b = a + sl * 1.04; // a hair of overlap hides seams
+    panels += `<path d="M${P(a, inner)}L${P(a, r)}L${P(b, r)}L${P(b, inner)}Z" fill="${mix(k / (SLICES - 1))}"/>`;
   }
+  // the folds between leaves
+  for (let k = 1; k < ribs; k++) panels += `<path d="M${P(a0 + k * step, inner)}L${P(a0 + k * step, r)}" stroke="#0b1030" stroke-opacity=".35" stroke-width=".8"/>`;
   for (let k = 0; k <= ribs; k++) sticks += `<path d="M${cx} ${cy}L${P(a0 + k * step, inner + 6)}"/>`;
   const arc = rr => `M${P(a0, rr)}A${rr} ${rr} 0 0 1 ${P(a1, rr)}`;
   const fa = a0 + (a1 - a0) * .78, [fx, fy] = P(fa, r * .7).split(' ').map(Number);
@@ -1018,7 +1030,7 @@ function linkedinBanner(content, site) {
 // ---------------------------------------------------------------- assets + README
 function assets(content, ctx = {}) {
   VERSIONS = content.versions || {};
-  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer(), 'stack.svg': stackPanel(content, ctx.icons || {}), 'prologue.svg': prologue(content), 'letter.svg': closingLetter(content), 'version-note.svg': versionNote(content), 'lanterns.svg': lanternString() };
+  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer(), 'stack.svg': stackPanel(content, ctx.icons || {}), 'prologue.svg': prologue(content), 'letter.svg': closingLetter(content), 'version-note.svg': versionNote(content), ...Object.fromEntries([0, 1, 2, 3, 4].map(k => [`lanterns-${k + 1}.svg`, lanternString(k * 2)])) };
   HEADINGS.forEach((_, i) => { out[`ch-${i + 1}.svg`] = heading(i); });
   content.projects.forEach((p, i) => {
     out[`card-${p.key}.svg`] = card(p, flavorOf(p, i), i);
@@ -1067,23 +1079,34 @@ function versionNote(content) {
 </svg>`;
 }
 
+// lantern colours from the theme's palette: [body, ribs, lettering, glow]
+// crimson (cords and seals), ice blue (Languages, moonlight), gold (frames, Databases),
+// sakura pink (Frameworks, petals), lavender (Architecture & Patterns)
+const LANTERN_COLOURS = [
+  ['#d64555', '#a8263c', '#fff3ef', '#ff9a6a'],
+  ['#cfe8ff', '#8fb6e6', '#2b4f9e', '#cfe6ff'],
+  ['#e6c46a', '#b8913a', '#4a3208', '#ffe2a0'],
+  ['#f6a6c1', '#d9789c', '#6e1f3a', '#ffc2d6'],
+  ['#c3a6ff', '#9278d6', '#2e2270', '#d9c8ff'],
+];
+
 // a string of paper lanterns on a sagging cord, hung in the gap between chapters
-function lanternString() {
+function lanternString(shift = 0) {
   const W = 800, H = 70, y0 = 8, sag = 30;
   const cordY = x => { const t = x / W; return (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag) + t * t * y0; };
   const lantern = (x, k) => {
-    const y = cordY(x), red = k % 2 === 0;
-    const body = red ? '#d64555' : '#eef6ff', rib = red ? '#a8263c' : '#9cc4e8', ink = red ? '#fff3ef' : '#2b4f9e';
+    const y = cordY(x), red = (k + shift) % 5 === 0;
+    const [body, rib, ink, glow] = LANTERN_COLOURS[(k + shift) % 5];
     return `<g class="sway" style="transform-origin:${x}px ${y.toFixed(1)}px;animation-delay:${(-k * .7).toFixed(1)}s">
       <path d="M${x} ${y.toFixed(1)}V${(y + 6).toFixed(1)}" stroke="#d6b25e" stroke-width="1.2"/>
-      <circle cx="${x}" cy="${(y + 20).toFixed(1)}" r="20" fill="${red ? '#ff9a6a' : '#cfe6ff'}" opacity=".22"/>
+      <circle cx="${x}" cy="${(y + 20).toFixed(1)}" r="20" fill="${glow}" opacity=".22"/>
       <rect x="${x - 7}" y="${(y + 6).toFixed(1)}" width="14" height="3" rx="1" fill="#2a1d18"/>
       <ellipse cx="${x}" cy="${(y + 20).toFixed(1)}" rx="11" ry="12" fill="${body}"/>
       <path d="M${x - 11} ${(y + 15).toFixed(1)}Q${x} ${(y + 17).toFixed(1)} ${x + 11} ${(y + 15).toFixed(1)}M${x - 11} ${(y + 25).toFixed(1)}Q${x} ${(y + 27).toFixed(1)} ${x + 11} ${(y + 25).toFixed(1)}" fill="none" stroke="${rib}" stroke-width=".9"/>
-      <text x="${x}" y="${(y + 24).toFixed(1)}" text-anchor="middle" font-family="${JP}" font-size="9" font-weight="700" fill="${ink}">${['祭', '花', '雪', '月', '縁'][k % 5]}</text>
+      <text x="${x}" y="${(y + 24).toFixed(1)}" text-anchor="middle" font-family="${JP}" font-size="9" font-weight="700" fill="${ink}">${['祭', '花', '雪', '月', '縁'][(k + shift) % 5]}</text>
       <rect x="${x - 7}" y="${(y + 31).toFixed(1)}" width="14" height="3" rx="1" fill="#2a1d18"/>
-      <path d="M${x} ${(y + 34).toFixed(1)}V${(y + 40).toFixed(1)}" stroke="${red ? '#c8364f' : '#7fa8e0'}" stroke-width="1.4"/>
-      <path d="M${x - 2} ${(y + 40).toFixed(1)}L${x - 3} ${(y + 48).toFixed(1)}H${x + 3}L${x + 2} ${(y + 40).toFixed(1)}Z" fill="${red ? '#c8364f' : '#7fa8e0'}"/>
+      <path d="M${x} ${(y + 34).toFixed(1)}V${(y + 40).toFixed(1)}" stroke="${red ? '#d6b25e' : '#c8364f'}" stroke-width="1.4"/>
+      <path d="M${x - 2} ${(y + 40).toFixed(1)}L${x - 3} ${(y + 48).toFixed(1)}H${x + 3}L${x + 2} ${(y + 40).toFixed(1)}Z" fill="${red ? '#d6b25e' : '#c8364f'}"/>
     </g>`;
   };
   const xs = [96, 248, 400, 552, 704];
@@ -1105,27 +1128,28 @@ function readme(content, a) {
   // so the images stack into a single column with only hairline seams between them.
   const img = (file, alt, width = '100%') => '<img src="' + a(file) + '" width="' + width + '" alt="' + esc(alt) + '"/>';
   const ch = i => img('ch-' + (i + 1) + '.svg', 'Chapter ' + ROMAN[i] + ' — ' + HEADINGS[i]);
-  const lanterns = img('lanterns.svg', '');
+  let gap = 0;
+  const lanterns = () => img('lanterns-' + (++gap) + '.svg', '');
   const c = content.contacts;
   const v = content.versions;
   const parts = [
     img('header.svg', 'Frostflake Heron — ' + content.name + ' | ' + content.user + ', ' + content.role),
-    lanterns,
+    lanterns(),
     ch(0),
     img('prologue.svg', prologueAlt(content)),
-    lanterns,
+    lanterns(),
     ch(1),
     img('stack.svg', 'Tech stack — ' + content.stack.map(g => g.title + ': ' + g.items.map(i => i.label).join(', ')).join('; ')),
-    lanterns,
+    lanterns(),
     ch(2),
     img('version-note.svg', (v.intro || []).join(' ') + ' ' + v.v1.note + ': ' + v.v1.text + '. ' + v.v2.note + ': ' + v.v2.text + '.'),
     cardRows(content.projects.map((p, i) => '<a href="' + p.url + '">' + img('card-' + p.key + '.svg', p.name + ' — ' + flavorOf(p, i).epithet, '22%') + '</a>')),
     ...content.projects.map(p => '<a href="' + p.url + '">' + img('row-' + p.key + '.svg', p.name + ': ' + p.desc + ' ' + p.stack.join(', ')) + '</a>'),
-    lanterns,
+    lanterns(),
     ch(3),
     img('records-activity.svg', 'Contribution ledger: last 31 days and the past year'),
     img('records-laurels.svg', 'Ranks: commits, pull requests, reviews, issues, stars, repositories, followers and experience'),
-    lanterns,
+    lanterns(),
     ch(4),
     img('letter.svg', content.closing),
     ['<a href="' + c.linkedin + '">' + img('contact-linkedin.svg', 'LinkedIn', '32%') + '</a>',
