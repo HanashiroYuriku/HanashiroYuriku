@@ -50,6 +50,24 @@ function crest(cx, cy, r, col, w = 1.6) {
   return `<g transform="translate(${cx} ${cy})"><g fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round">${arms}<circle r="${r}" stroke-opacity=".55"/></g><g fill="${col}">${petal}</g><circle r="${r * .07}" fill="${C.night}"/></g>`;
 }
 
+// original family-crest style emblem: a double kikkō (tortoiseshell) hexagon around a
+// five-petal camellia. Inspired by Inazuma's crests, not a copy of any of them.
+function kamon(cx, cy, r, col, op = 1) {
+  const hex = rr => Array.from({ length: 6 }, (_, k) => {
+    const a = (-90 + 60 * k) * Math.PI / 180;
+    return `${(rr * Math.cos(a)).toFixed(1)} ${(rr * Math.sin(a)).toFixed(1)}`;
+  }).join('L');
+  const thin = Math.max(1, r * .05);
+  return `<g transform="translate(${cx} ${cy})" opacity="${op}">
+    <path d="M${hex(r)}Z" fill="none" stroke="${col}" stroke-width="${(r * .13).toFixed(1)}" stroke-linejoin="round"/>
+    <path d="M${hex(r * .74)}Z" fill="${col}" fill-opacity=".12" stroke="${col}" stroke-width="${thin.toFixed(1)}"/>
+    <g fill="${col}">${[0, 72, 144, 216, 288].map(a => `<circle cy="${(-r * .3).toFixed(1)}" r="${(r * .2).toFixed(1)}" transform="rotate(${a})"/>`).join('')}</g>
+    <g stroke="${C.night}" stroke-opacity=".55" stroke-width="${Math.max(.8, r * .035).toFixed(1)}">${[36, 108, 180, 252, 324].map(a => `<path d="M0 0V${(-r * .5).toFixed(1)}" transform="rotate(${a})"/>`).join('')}</g>
+    <circle r="${(r * .17).toFixed(1)}" fill="${C.night}" stroke="${col}" stroke-width="${thin.toFixed(1)}"/>
+    <circle r="${(r * .07).toFixed(1)}" fill="${col}"/>
+  </g>`;
+}
+
 // open folding fan between angles a0..a1 (degrees, -90 = up)
 function fan(cx, cy, r, a0, a1, ribs = 12) {
   const P = (a, rr) => [cx + rr * Math.cos(a * Math.PI / 180), cy + rr * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
@@ -143,7 +161,7 @@ function header(content) {
   </g>
   <circle cx="${wx}" cy="${wy}" r="${R}" fill="none" stroke="${C.gold}" stroke-width="4"/>
   <circle cx="${wx}" cy="${wy}" r="${R + 9}" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
-  ${crest(wx, wy - R - 2, 13, C.gold2)}
+  ${kamon(wx, wy - R - 2, 15, C.gold2)}
 
   ${fan(792, 404, 128, -165, -25)}
   ${tassel(706, 0, 64)}
@@ -151,7 +169,7 @@ function header(content) {
   <!-- title -->
   ${['白', '鷺', 'の', '舞'].map((ch, i) => `<text x="62" y="${116 + i * 36}" text-anchor="middle" font-family="${JP}" font-size="24" fill="${C.ice}" fill-opacity=".6">${ch}</text>`).join('')}
   <path d="M86 92V250" stroke="${C.gold}" stroke-opacity=".6"/>
-  ${crest(126, 106, 14, C.gold)}
+  ${kamon(126, 106, 15, C.gold)}
   <text x="150" y="112" font-family="${SERIF}" font-size="16" font-style="italic" letter-spacing="2" fill="${C.ice}">「 Frostflake Heron of the Backend 」</text>
   ${nameLines.map((l, i) => `<text x="112" y="${(nameLines.length > 1 ? 180 : 200) + i * 56}" font-family="${SERIF}" font-size="50" font-weight="700" fill="${C.frost}">${esc(l)}</text>`).join('\n  ')}
   <text x="114" y="282" font-family="${SERIF}" font-size="22" font-style="italic" fill="${C.ice}">${esc(content.user)}</text>
@@ -187,7 +205,7 @@ const heading = (i) => `
   <rect x="480" y="10" width="310" height="76" fill="url(#sg)" mask="url(#m)"/>
   <rect x="9" y="9" width="782" height="78" rx="6" fill="none" stroke="${C.gold}" stroke-opacity=".4"/>
   ${tassel(54, 9, 8)}
-  ${crest(752, 48, 20, C.ice, 1.4)}
+  ${kamon(752, 48, 24, C.ice)}
   <text x="400" y="38" text-anchor="middle" font-size="12" letter-spacing="3" fill="${C.gold2}"><tspan font-family="${JP}">${CHAPTER[i]}</tspan><tspan font-family="${SANS}"> · CHAPTER ${ROMAN[i]}</tspan></text>
   <text x="400" y="72" text-anchor="middle" font-family="${SERIF}" font-size="27" font-weight="700" fill="${C.frost}">${esc(HEADINGS[i])}</text>
 </svg>`;
@@ -196,7 +214,7 @@ const divider = () => `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 34" width="800" height="34" role="img" aria-label="divider">
   <path d="M90 17H360M440 17H710" stroke="${C.gold}" stroke-width="1.2"/>
   <path d="M120 21H350M450 21H680" stroke="${C.gold}" stroke-opacity=".35"/>
-  ${crest(400, 17, 13, C.gold, 1.4)}
+  ${kamon(400, 17, 14, C.gold)}
   <path d="${PETAL}" transform="translate(372 15) rotate(-30) scale(.7)" fill="${C.pink}"/>
   <path d="${PETAL}" transform="translate(428 19) rotate(40) scale(.6)" fill="${C.sakura}"/>
   <circle cx="90" cy="17" r="3" fill="${C.crimson}"/><circle cx="710" cy="17" r="3" fill="${C.crimson}"/>
@@ -216,7 +234,7 @@ function footer() {
   <g clip-path="url(#frame)">
     <rect width="1200" height="150" fill="url(#sky)"/>
     ${burst(150, 56, 40, C.pink, 0)}${burst(1050, 50, 44, C.ice, 1.6)}${burst(880, 40, 26, C.gold2, .8)}
-    ${crest(600, 30, 14, C.gold)}
+    ${kamon(600, 30, 16, C.gold)}
     <text x="600" y="78" text-anchor="middle" font-family="${SERIF}" font-size="21" font-style="italic" fill="${C.frost}">Until the next festival — may the snow fall gently on your code.</text>
     <text x="600" y="104" text-anchor="middle" font-size="12" letter-spacing="4" fill="${C.ice}" fill-opacity=".8"><tspan font-family="${JP}">また会いましょう</tspan><tspan font-family="${SANS}"> · TO BE CONTINUED</tspan></text>
     <rect y="122" width="1200" height="28" fill="url(#sg)"/>
@@ -431,7 +449,7 @@ function stackPanel(content, icons) {
   // the fan sits in the bottom-right corner: rows keep clear of its arc
   const fanR = H => Math.min(H - 24, 236);
   const clearOfFan = H => top => {
-    const cx = W - 20, cy = H - 4, r = fanR(H) + 14, bottom = top + chipH;
+    const cx = W - 22, cy = H - 12, r = fanR(H) + 14, bottom = top + chipH;
     const dy = cy - bottom;
     return Math.min(W - 40, dy >= r ? W - 40 : cx - Math.sqrt(r * r - dy * dy));
   };
@@ -445,7 +463,7 @@ function stackPanel(content, icons) {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Tech stack: ${esc(all)}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#0d1745"/><stop offset=".55" stop-color="#1f3d8c"/><stop offset="1" stop-color="#4f86d4"/></linearGradient>
-    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="${W - 20 - fr}" y1="0" x2="${W - 20}" y2="0">
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="${W - 22 - fr}" y1="0" x2="${W - 22}" y2="0">
       <stop offset="0" stop-color="#f3dc8e"/><stop offset=".45" stop-color="#c9a24a"/><stop offset=".62" stop-color="#2b3f8f"/><stop offset="1" stop-color="#16205a"/>
     </linearGradient>
     <radialGradient id="moonGlow"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></radialGradient>
@@ -461,7 +479,7 @@ function stackPanel(content, icons) {
     ${cloud(W - 150, 54, 1.1, .22)}${cloud(560, H - 70, 1.3, .2)}${cloud(120, H - 26, 1.6, .18)}
     <path d="M0 ${H - 40}Q120 ${H - 74} 240 ${H - 46}T480 ${H - 50}T${W} ${H - 60}V${H}H0Z" fill="#9cc6f5" opacity=".18"/>
     <path d="M0 ${H - 18}Q160 ${H - 44} 320 ${H - 22}T640 ${H - 26}T${W} ${H - 30}V${H}H0Z" fill="#c5e0ff" opacity=".16"/>
-    ${nameFan(W - 20, H - 4, fr, -172, -92)}
+    ${nameFan(W - 22, H - 12, fr, -180, -90)}
     ${body.join('\n  ')}
     ${pt.els}
   </g>
@@ -506,7 +524,7 @@ function linkedinBanner(content, site) {
   </defs>
   <rect width="${W}" height="${H}" fill="url(#sky)"/>
   ${Array.from({ length: 80 }, () => `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 340).toFixed(0)}" r="${(rnd() * 1.2 + .3).toFixed(1)}" fill="${C.ice2}" opacity="${(.3 + rnd() * .7).toFixed(2)}"/>`).join('')}
-  ${crest(210, 176, 96, C.ice, 1.4).replace('<g transform', '<g opacity=".18" transform')}
+  ${kamon(210, 176, 100, C.ice, .18)}
   ${still(1012, 262, 40, C.pink, .9)}${still(930, 50, 34, C.ice, .8)}${still(1520, 64, 44, C.gold2, .85)}${still(120, 60, 34, C.gold2, .6)}
 
   <g clip-path="url(#win)">
@@ -520,13 +538,13 @@ function linkedinBanner(content, site) {
   </g>
   <circle cx="${wx}" cy="${wy}" r="${R}" fill="none" stroke="${C.gold}" stroke-width="4"/>
   <circle cx="${wx}" cy="${wy}" r="${R + 9}" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
-  ${crest(wx, wy - R - 2, 12, C.gold2)}
+  ${kamon(wx, wy - R - 2, 14, C.gold2)}
   ${fan(1186, 362, 116, -165, -25)}
   ${tassel(1100, 0, 56, C.crimson, false)}
 
   ${['白', '鷺', 'の', '舞'].map((ch, i) => `<text x="428" y="${92 + i * 34}" text-anchor="middle" font-family="${JP}" font-size="23" fill="${C.ice}" fill-opacity=".6">${ch}</text>`).join('')}
   <path d="M452 70V222" stroke="${C.gold}" stroke-opacity=".6"/>
-  ${crest(492, 84, 13, C.gold)}
+  ${kamon(492, 84, 15, C.gold)}
   <text x="516" y="90" font-family="${SERIF}" font-size="16" font-style="italic" letter-spacing="2" fill="${C.ice}">「 Frostflake Heron of the Backend 」</text>
   ${nameLines.map((l, i) => `<text x="478" y="${(nameLines.length > 1 ? 152 : 172) + i * 54}" font-family="${SERIF}" font-size="50" font-weight="700" fill="${C.frost}">${esc(l)}</text>`).join('\n  ')}
   <text x="480" y="246" font-family="${SERIF}" font-size="20" font-style="italic" fill="${C.ice}">${esc(content.user)}</text>

@@ -19,7 +19,14 @@
     <path d="M48 43L45 79H63L60 43Z" fill="#c8364f"/>
     <g stroke="#8e1f35" stroke-width="1"><path d="M49 47V77"/><path d="M52 47V77"/><path d="M55 47V77"/><path d="M58 47V77"/></g>
   </g>
-  <g transform="translate(752 48)"><g fill="none" stroke="#a9d4ff" stroke-width="1.4" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 -8.4V-18.400000000000002M-3.4000000000000004 -14.8L0 -12L3.4000000000000004 -14.8"/></g><g transform="rotate(60)"><path d="M0 -8.4V-18.400000000000002M-3.4000000000000004 -14.8L0 -12L3.4000000000000004 -14.8"/></g><g transform="rotate(120)"><path d="M0 -8.4V-18.400000000000002M-3.4000000000000004 -14.8L0 -12L3.4000000000000004 -14.8"/></g><g transform="rotate(180)"><path d="M0 -8.4V-18.400000000000002M-3.4000000000000004 -14.8L0 -12L3.4000000000000004 -14.8"/></g><g transform="rotate(240)"><path d="M0 -8.4V-18.400000000000002M-3.4000000000000004 -14.8L0 -12L3.4000000000000004 -14.8"/></g><g transform="rotate(300)"><path d="M0 -8.4V-18.400000000000002M-3.4000000000000004 -14.8L0 -12L3.4000000000000004 -14.8"/></g><circle r="20" stroke-opacity=".55"/></g><g fill="#a9d4ff"><ellipse cy="-4" rx="2.4" ry="4" transform="rotate(0)"/><ellipse cy="-4" rx="2.4" ry="4" transform="rotate(72)"/><ellipse cy="-4" rx="2.4" ry="4" transform="rotate(144)"/><ellipse cy="-4" rx="2.4" ry="4" transform="rotate(216)"/><ellipse cy="-4" rx="2.4" ry="4" transform="rotate(288)"/></g><circle r="1.4000000000000001" fill="#0d1230"/></g>
+  <g transform="translate(752 48)" opacity="1">
+    <path d="M0.0 -24.0L20.8 -12.0L20.8 12.0L0.0 24.0L-20.8 12.0L-20.8 -12.0Z" fill="none" stroke="#a9d4ff" stroke-width="3.1" stroke-linejoin="round"/>
+    <path d="M0.0 -17.8L15.4 -8.9L15.4 8.9L0.0 17.8L-15.4 8.9L-15.4 -8.9Z" fill="#a9d4ff" fill-opacity=".12" stroke="#a9d4ff" stroke-width="1.2"/>
+    <g fill="#a9d4ff"><circle cy="-7.2" r="4.8" transform="rotate(0)"/><circle cy="-7.2" r="4.8" transform="rotate(72)"/><circle cy="-7.2" r="4.8" transform="rotate(144)"/><circle cy="-7.2" r="4.8" transform="rotate(216)"/><circle cy="-7.2" r="4.8" transform="rotate(288)"/></g>
+    <g stroke="#0d1230" stroke-opacity=".55" stroke-width="0.8"><path d="M0 0V-12.0" transform="rotate(36)"/><path d="M0 0V-12.0" transform="rotate(108)"/><path d="M0 0V-12.0" transform="rotate(180)"/><path d="M0 0V-12.0" transform="rotate(252)"/><path d="M0 0V-12.0" transform="rotate(324)"/></g>
+    <circle r="4.1" fill="#0d1230" stroke="#a9d4ff" stroke-width="1.2"/>
+    <circle r="1.7" fill="#a9d4ff"/>
+  </g>
   <text x="400" y="38" text-anchor="middle" font-size="12" letter-spacing="3" fill="#f0d999"><tspan font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif">第五章</tspan><tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"> · CHAPTER V</tspan></text>
   <text x="400" y="72" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="27" font-weight="700" fill="#f2f8ff">Letters Beneath the Sakura</text>
 </svg>
