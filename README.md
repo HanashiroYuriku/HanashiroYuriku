@@ -20,29 +20,7 @@ with a strong focus on <b>Clean Architecture</b> and <b>Modular Structures</b>.
 
 <br/><br/>
 
-<b>壱 · Languages</b><br/>
-<img src="https://img.shields.io/badge/Go-161d47?style=for-the-badge&logo=go&logoColor=a9d4ff" alt="Go"/>
-<img src="https://img.shields.io/badge/C%23-161d47?style=for-the-badge&logo=csharp&logoColor=a9d4ff" alt="C#"/>
-<img src="https://img.shields.io/badge/TypeScript-161d47?style=for-the-badge&logo=typescript&logoColor=a9d4ff" alt="TypeScript"/>
-<img src="https://img.shields.io/badge/JavaScript-161d47?style=for-the-badge&logo=javascript&logoColor=a9d4ff" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/PHP-161d47?style=for-the-badge&logo=php&logoColor=a9d4ff" alt="PHP"/>
-
-<b>弐 · Frameworks &amp; Libraries</b><br/>
-<img src="https://img.shields.io/badge/Fiber-161d47?style=for-the-badge&logo=go&logoColor=f29bbb" alt="Fiber"/>
-<img src="https://img.shields.io/badge/GORM-161d47?style=for-the-badge" alt="GORM"/>
-<img src="https://img.shields.io/badge/.NET-161d47?style=for-the-badge&logo=dotnet&logoColor=f29bbb" alt=".NET"/>
-<img src="https://img.shields.io/badge/EF%20Core-161d47?style=for-the-badge&logo=dotnet&logoColor=f29bbb" alt="EF Core"/>
-<img src="https://img.shields.io/badge/MediatR%20(CQRS)-161d47?style=for-the-badge" alt="MediatR (CQRS)"/>
-<img src="https://img.shields.io/badge/Serilog-161d47?style=for-the-badge" alt="Serilog"/>
-<img src="https://img.shields.io/badge/Next.js-161d47?style=for-the-badge&logo=nextdotjs&logoColor=f29bbb" alt="Next.js"/>
-<img src="https://img.shields.io/badge/Laravel-161d47?style=for-the-badge&logo=laravel&logoColor=f29bbb" alt="Laravel"/>
-
-<b>参 · Databases, Caching &amp; Paradigms</b><br/>
-<img src="https://img.shields.io/badge/PostgreSQL-161d47?style=for-the-badge&logo=postgresql&logoColor=d6b25e" alt="PostgreSQL"/>
-<img src="https://img.shields.io/badge/MySQL-161d47?style=for-the-badge&logo=mysql&logoColor=d6b25e" alt="MySQL"/>
-<img src="https://img.shields.io/badge/MariaDB-161d47?style=for-the-badge&logo=mariadb&logoColor=d6b25e" alt="MariaDB"/>
-<img src="https://img.shields.io/badge/Redis-161d47?style=for-the-badge&logo=redis&logoColor=d6b25e" alt="Redis"/>
-<img src="https://img.shields.io/badge/Clean%20Architecture-161d47?style=for-the-badge" alt="Clean Architecture"/>
+<img src="./assets/ayaka/stack.svg" width="85%" alt="Tech stack — Languages: Go, C#, TypeScript, JavaScript, PHP; Frameworks &amp; Libraries: Fiber, GORM, .NET, EF Core, MediatR (CQRS), Serilog, Next.js, Laravel; Databases, Caching &amp; Paradigms: PostgreSQL, MySQL, MariaDB, Redis, Clean Architecture"/>
 
 <img src="./assets/ayaka/divider.svg" width="70%" alt=""/>
 <br/><br/>

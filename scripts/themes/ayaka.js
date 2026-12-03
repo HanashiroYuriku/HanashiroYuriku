@@ -3,7 +3,7 @@
 // with the moon, a folding fan, fireworks, falling sakura and seigaiha waves.
 // Projects are hanafuda-style flower cards; contacts are sealed letters under the sakura.
 // All artwork here is original: no game art, logos or crests are reproduced.
-const { esc, wrap, rng, badge, md } = require('../lib');
+const { esc, wrap, rng, md } = require('../lib');
 
 const SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif";
 const SERIF = "Georgia,'Times New Roman',serif";
@@ -365,6 +365,111 @@ function letter(kind, seed) {
 </svg>`;
 }
 
+// ---------------------------------------------------------------- tech stack panel
+// One image instead of loose badges, so the stack sits on a namecard-like night scene:
+// a crescent moon, curling clouds and waves, and a gold-to-indigo fan with a camellia.
+const STACK_COL = ['#a9d4ff', '#f29bbb', '#f0d999'];
+
+function cloud(x, y, s, op) {
+  return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}">
+    <path d="M-60 10Q-62 -8 -44 -10Q-40 -30 -18 -26Q-8 -44 14 -36Q34 -42 40 -22Q62 -22 60 0Q66 14 50 14H-50Q-62 14 -60 10Z" fill="#8fbdf2"/>
+    <path d="M-30 4a9 9 0 1 1 9 -9M14 -6a7 7 0 1 0 -7 -7M38 4a6 6 0 1 1 6 -6" fill="none" stroke="#d7eaff" stroke-width="2.2" stroke-linecap="round"/>
+  </g>`;
+}
+
+// the namecard fan: gold at the outer edge, deepening to indigo, with a white camellia
+function nameFan(cx, cy, r, a0, a1, ribs = 14) {
+  const P = (a, rr) => [cx + rr * Math.cos(a * Math.PI / 180), cy + rr * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
+  const step = (a1 - a0) / ribs, inner = r * .36;
+  let panels = '', sticks = '';
+  for (let k = 0; k < ribs; k++) {
+    const a = a0 + k * step, b = a + step;
+    panels += `<path d="M${P(a, inner)}L${P(a, r)}L${P(b, r)}L${P(b, inner)}Z" fill="url(#paper)" stroke="#0b1030" stroke-opacity=".35" stroke-width=".8"/>`;
+  }
+  for (let k = 0; k <= ribs; k++) sticks += `<path d="M${cx} ${cy}L${P(a0 + k * step, inner + 6)}"/>`;
+  const arc = rr => `M${P(a0, rr)}A${rr} ${rr} 0 0 1 ${P(a1, rr)}`;
+  const fa = a0 + (a1 - a0) * .78, [fx, fy] = P(fa, r * .7).split(' ').map(Number);
+  const flower = `<g transform="translate(${fx} ${fy}) rotate(${fa + 90})">
+    ${[0, 72, 144, 216, 288].map(t => `<ellipse cy="-11" rx="9" ry="12" transform="rotate(${t})" fill="#f7fbff"/>`).join('')}
+    <circle r="5" fill="${C.gold2}"/><path d="M-22 10q8 -2 14 -8M20 12q-6 -4 -10 -10" stroke="#cfe3ff" stroke-width="1.6" fill="none"/></g>`;
+  return `<g>${panels}
+    <path d="${arc(r * .9)}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+    <path d="${arc(r)}" fill="none" stroke="#e8cf86" stroke-width="2.4"/>
+    ${flower}
+    <g stroke="#10121f" stroke-width="4" stroke-linecap="round">${sticks}</g>
+    <circle cx="${cx}" cy="${cy}" r="7" fill="${C.gold}" stroke="#10121f" stroke-width="2"/></g>`;
+}
+
+function stackPanel(content, icons) {
+  const W = 800, padX = 34, areaW = 500, chipH = 30, gapX = 8, gapY = 8;
+  // rough width of 12px bold uppercase text with 1.5px tracking
+  const textW = s => [...s.toUpperCase()].reduce((w, c) => w + (c === ' ' || c === '.' ? 5 : /[MW]/.test(c) ? 11.5 : /[I(]/.test(c) ? 5.5 : 8.6), 0);
+  // lay the chips out; `limit(top)` is how far right a row starting at `top` may reach
+  const layout = limit => {
+  let y = 30;
+  const body = [];
+  content.stack.forEach((g, gi) => {
+    const col = STACK_COL[gi % STACK_COL.length];
+    body.push(`<text x="${padX}" y="${y + 13}" font-size="13" letter-spacing="3" fill="${C.gold2}"><tspan font-family="${JP}" font-size="15">${KANJI[gi]}</tspan><tspan font-family="${SANS}" font-weight="700"> · ${esc(g.title.toUpperCase())}</tspan></text>`);
+    y += 26;
+    let x = padX;
+    for (const it of g.items) {
+      const icon = it.logo && icons[it.logo];
+      const w = 14 + (icon ? 24 : 0) + textW(it.label) + 12;
+      if (x + w > limit(y)) { x = padX; y += chipH + gapY; }
+      body.push(`<g>
+    <rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${chipH}" rx="6" fill="#0b1235" fill-opacity=".78" stroke="${C.gold}" stroke-opacity=".55"/>
+    ${icon ? `<path d="${icon}" transform="translate(${x + 13} ${y + 7}) scale(${(16 / 24).toFixed(4)})" fill="${col}"/>` : ''}
+    <text x="${x + 14 + (icon ? 24 : 0)}" y="${y + 19.5}" font-family="${SANS}" font-size="12" font-weight="700" letter-spacing="1.5" fill="${C.frost}">${esc(it.label.toUpperCase())}</text>
+  </g>`);
+      x += w + gapX;
+    }
+    y += chipH + 24;
+  });
+  return { body, H: Math.max(260, y + 4) };
+  };
+  // the fan sits in the bottom-right corner: rows keep clear of its arc
+  const fanR = H => Math.min(H - 24, 236);
+  const clearOfFan = H => top => {
+    const cx = W - 20, cy = H - 4, r = fanR(H) + 14, bottom = top + chipH;
+    const dy = cy - bottom;
+    return Math.min(W - 40, dy >= r ? W - 40 : cx - Math.sqrt(r * r - dy * dy));
+  };
+  const first = layout(() => padX + areaW);
+  const { body, H } = layout(clearOfFan(first.H));
+  const rnd = rng(41);
+  const pt = petals(rnd, 10, W, H);
+  const fr = fanR(H);
+  const all = content.stack.flatMap(g => g.items.map(i => i.label)).join(', ');
+  return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Tech stack: ${esc(all)}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#0d1745"/><stop offset=".55" stop-color="#1f3d8c"/><stop offset="1" stop-color="#4f86d4"/></linearGradient>
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="${W - 20 - fr}" y1="0" x2="${W - 20}" y2="0">
+      <stop offset="0" stop-color="#f3dc8e"/><stop offset=".45" stop-color="#c9a24a"/><stop offset=".62" stop-color="#2b3f8f"/><stop offset="1" stop-color="#16205a"/>
+    </linearGradient>
+    <radialGradient id="moonGlow"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></radialGradient>
+    <mask id="cres"><circle cx="${W - 300}" cy="44" r="16" fill="#fff"/><circle cx="${W - 293}" cy="38" r="14" fill="#000"/></mask>
+    <clipPath id="frame"><rect width="${W}" height="${H}" rx="14"/></clipPath>
+  </defs>
+  <style>${pt.css}.tw{animation:tw 4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}</style>
+  <g clip-path="url(#frame)">
+    <rect width="${W}" height="${H}" fill="url(#bg)"/>
+    ${Array.from({ length: 34 }, () => `<circle class="tw" cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * H * .6).toFixed(0)}" r="${(rnd() + .3).toFixed(1)}" fill="#e6f1ff" style="animation-delay:${(rnd() * 4).toFixed(1)}s"/>`).join('')}
+    <circle cx="${W - 300}" cy="44" r="46" fill="url(#moonGlow)"/>
+    <circle cx="${W - 300}" cy="44" r="16" fill="#eef5ff" mask="url(#cres)"/>
+    ${cloud(W - 150, 54, 1.1, .22)}${cloud(560, H - 70, 1.3, .2)}${cloud(120, H - 26, 1.6, .18)}
+    <path d="M0 ${H - 40}Q120 ${H - 74} 240 ${H - 46}T480 ${H - 50}T${W} ${H - 60}V${H}H0Z" fill="#9cc6f5" opacity=".18"/>
+    <path d="M0 ${H - 18}Q160 ${H - 44} 320 ${H - 22}T640 ${H - 26}T${W} ${H - 30}V${H}H0Z" fill="#c5e0ff" opacity=".16"/>
+    ${nameFan(W - 20, H - 4, fr, -172, -92)}
+    ${body.join('\n  ')}
+    ${pt.els}
+  </g>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="13" fill="none" stroke="${C.gold}" stroke-width="1.5"/>
+  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="9" fill="none" stroke="${C.gold}" stroke-opacity=".35"/>
+</svg>`;
+}
+
 // ---------------------------------------------------------------- LinkedIn banner
 // A still (unanimated) 1584×396 cover image. LinkedIn puts the profile photo over the
 // bottom-left, so the text starts right of it.
@@ -438,8 +543,8 @@ function linkedinBanner(content, site) {
 }
 
 // ---------------------------------------------------------------- assets + README
-function assets(content) {
-  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer() };
+function assets(content, ctx = {}) {
+  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer(), 'stack.svg': stackPanel(content, ctx.icons || {}) };
   HEADINGS.forEach((_, i) => { out[`ch-${i + 1}.svg`] = heading(i); });
   content.projects.forEach((p, i) => {
     out[`card-${p.key}.svg`] = card(p, flavorOf(p, i), i);
@@ -450,8 +555,6 @@ function assets(content) {
 }
 
 function readme(content, a) {
-  const BADGE_BG = '161d47';
-  const LOGO = ['a9d4ff', 'f29bbb', 'd6b25e'];
   const ch = i => `<img src="${a(`ch-${i + 1}.svg`)}" width="85%" alt="Chapter ${ROMAN[i]} — ${HEADINGS[i]}"/>`;
   const div = `<img src="${a('divider.svg')}" width="70%" alt=""/>\n<br/><br/>`;
   const c = content.contacts;
@@ -473,8 +576,7 @@ ${ch(1)}
 
 <br/><br/>
 
-${content.stack.map((g, i) => `<b>${KANJI[i]} · ${esc(g.title)}</b><br/>
-${g.items.map(it => badge(it, BADGE_BG, LOGO[i % LOGO.length])).join('\n')}`).join('\n\n')}
+<img src="${a('stack.svg')}" width="85%" alt="Tech stack — ${content.stack.map(g => `${esc(g.title)}: ${g.items.map(i => esc(i.label)).join(', ')}`).join('; ')}"/>
 
 ${div}
 

@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const content = require('./content');
 const { fetchRecords, mockRecords, activitySvg, laurelsSvg } = require('./records');
+const { loadIcons } = require('./icons');
 
 const ROOT = path.join(__dirname, '..');
 const THEMES = {
@@ -56,8 +57,9 @@ const write = (rel, text) => {
     data = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
   }
 
+  const icons = await loadIcons(content);
   for (const [id, theme] of Object.entries(THEMES)) {
-    for (const [file, svg] of Object.entries(theme.assets(content))) write(`assets/${id}/${file}`, svg);
+    for (const [file, svg] of Object.entries(theme.assets(content, { icons }))) write(`assets/${id}/${file}`, svg);
     if (data) {
       write(`assets/${id}/records-activity.svg`, activitySvg(data, theme.records, content.user));
       write(`assets/${id}/records-laurels.svg`, laurelsSvg(data, theme.records, content.user));
