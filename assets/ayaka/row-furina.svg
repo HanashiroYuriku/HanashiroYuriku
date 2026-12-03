@@ -1,12 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 108" width="800" height="108" role="img" aria-label="Furina: A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules. (Go · Fiber · GORM · PostgreSQL)">
-  <rect x="1" y="1" width="798" height="106" rx="8" fill="#141a3e" stroke="#d6b25e" stroke-opacity=".55"/>
-  <rect x="1" y="1" width="7" height="106" rx="3.5" fill="#8cc8ff"/>
-  <circle cx="44" cy="54" r="18" fill="none" stroke="#d6b25e" stroke-width="1.4"/>
-  <text x="44" y="60" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="16" fill="#f0d999">弐</text>
-  <text x="80" y="31" font-family="Georgia,'Times New Roman',serif" font-size="18" font-weight="700" fill="#f2f8ff">Furina <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#9aa6cf">· Waves of Seigaiha</tspan></text>
-  <text x="80" y="53" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#d8ecff" fill-opacity=".9">A lightweight, scalable backend service to track Genshin Impact character ascensions,</text><text x="80" y="71" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#d8ecff" fill-opacity=".9">weapon upgrades, and daily farming schedules.</text>
-  <text x="80" y="93" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#8cc8ff">Go · Fiber · GORM · PostgreSQL</text>
-  <rect x="724" y="34" width="58" height="40" rx="4" fill="#c8364f"/>
-  <rect x="727" y="37" width="52" height="34" rx="3" fill="none" stroke="#f0d999" stroke-opacity=".6"/>
-  <path d="M747 46l10 8-10 8" fill="none" stroke="#f0d999" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 128" width="800" height="128" role="img" aria-label="Furina: A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules. (Go · Fiber · GORM · PostgreSQL)">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c690"/><stop offset=".6" stop-color="#d4af72"/><stop offset="1" stop-color="#bf9558"/></linearGradient>
+    <linearGradient id="lacq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65a4e"/><stop offset="1" stop-color="#8a3a32"/></linearGradient>
+    <clipPath id="headClip"><rect x="20" y="16" width="150" height="100"/></clipPath>
+    <filter id="sh" x="-2%" y="-10%" width="104%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#sh)">
+    <path d="M20 16L28 8H786L778 16V116L786 108V8" fill="#b88d50"/>
+    <rect x="20" y="16" width="758" height="100" fill="url(#wood)"/>
+  </g>
+  <path d="M20 16L28 8H786L778 16Z" fill="#f0dcb0"/>
+  <path d="M778 16L786 8V108L778 116Z" fill="#a98048"/>
+  <g stroke="#9b733a" stroke-opacity=".28" stroke-width="1" fill="none"><path d="M214 82.8C394 81.9 574 83.7 778 82.3"/><path d="M240 25.7C420 28.6 600 22.7 778 27.1"/><path d="M201 107.7C381 108.8 561 106.5 778 108.2"/><path d="M210 101.5C390 103.6 570 99.3 778 102.5"/><path d="M222 43.7C402 46.2 582 41.2 778 45.0"/><path d="M189 59.1C369 57.8 549 60.4 778 58.4"/></g>
+
+  <!-- lacquered head -->
+  <rect x="20" y="16" width="150" height="100" fill="url(#lacq)"/>
+  <path d="M20 16L28 8H178L170 16Z" fill="#cf7466"/>
+  <g clip-path="url(#headClip)"><path d="M20 106C60 86 100 46 160 22M80 92C100 102 120 104 140 114" fill="none" stroke="#f6e2bd" stroke-opacity=".45" stroke-width="1.6"/><g transform="translate(146.6 51.9) rotate(41) scale(1.18)" opacity="0.82">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(82.3 25.9) rotate(55) scale(0.94)" opacity="0.78">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(32.4 51.7) rotate(29) scale(0.94)" opacity="0.53">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(58.3 29.7) rotate(21) scale(0.98)" opacity="0.82">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(132.8 89.7) rotate(10) scale(0.75)" opacity="0.80">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(156.4 35.8) rotate(9) scale(1.08)" opacity="0.54">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(73.8 57.2) rotate(66) scale(0.76)" opacity="0.45">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(91.3 106.1) rotate(33) scale(0.79)" opacity="0.74">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(92.5 41.9) rotate(35) scale(0.77)" opacity="0.61">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g></g>
+  <path d="M170 16V116" stroke="#6e2c25" stroke-width="2"/>
+  <path d="M20 16V116" stroke="#6e2c25" stroke-opacity=".6"/>
+  <text x="95" y="74" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第弐番</text>
+
+  <!-- writing on the wood -->
+  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Furina <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#7a5530">· Waves of Seigaiha</tspan></text>
+  <text x="194" y="64" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">A lightweight, scalable backend service to track Genshin Impact character</text><text x="194" y="82" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">ascensions, weapon upgrades, and daily farming schedules.</text>
+  <text x="194" y="104" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#2f5fb0">Go · Fiber · GORM · PostgreSQL</text>
+
+  <!-- 大吉 seal -->
+  <g transform="translate(724 66) rotate(-6)">
+    <rect x="-23" y="-27" width="46" height="54" rx="5" fill="#c8364f" fill-opacity=".92"/>
+    <rect x="-19" y="-23" width="38" height="46" rx="3" fill="none" stroke="#fbe3df" stroke-opacity=".8" stroke-width="1.4"/>
+    <text y="-3" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">大</text>
+    <text y="18" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">吉</text>
+  </g>
 </svg>

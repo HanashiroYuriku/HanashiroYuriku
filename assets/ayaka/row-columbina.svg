@@ -1,12 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 108" width="800" height="108" role="img" aria-label="Columbina: A backend service designed with Clean Architecture, Vertical Slice Architecture, and the CQRS pattern. (.NET · MySQL · Cortex.Mediator · RFC 7807 · EF Core · Fluent API Configuration)">
-  <rect x="1" y="1" width="798" height="106" rx="8" fill="#141a3e" stroke="#d6b25e" stroke-opacity=".55"/>
-  <rect x="1" y="1" width="7" height="106" rx="3.5" fill="#c3b8ff"/>
-  <circle cx="44" cy="54" r="18" fill="none" stroke="#d6b25e" stroke-width="1.4"/>
-  <text x="44" y="60" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="16" fill="#f0d999">壱</text>
-  <text x="80" y="31" font-family="Georgia,'Times New Roman',serif" font-size="18" font-weight="700" fill="#f2f8ff">Columbina <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#9aa6cf">· Moon over Susuki</tspan></text>
-  <text x="80" y="53" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#d8ecff" fill-opacity=".9">A backend service designed with Clean Architecture, Vertical Slice Architecture, and the</text><text x="80" y="71" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#d8ecff" fill-opacity=".9">CQRS pattern.</text>
-  <text x="80" y="93" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#c3b8ff">.NET · MySQL · Cortex.Mediator · RFC 7807 · EF Core · Fluent API Configuration</text>
-  <rect x="724" y="34" width="58" height="40" rx="4" fill="#c8364f"/>
-  <rect x="727" y="37" width="52" height="34" rx="3" fill="none" stroke="#f0d999" stroke-opacity=".6"/>
-  <path d="M747 46l10 8-10 8" fill="none" stroke="#f0d999" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 128" width="800" height="128" role="img" aria-label="Columbina: A backend service designed with Clean Architecture, Vertical Slice Architecture, and the CQRS pattern. (.NET · MySQL · Cortex.Mediator · RFC 7807 · EF Core · Fluent API Configuration)">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c690"/><stop offset=".6" stop-color="#d4af72"/><stop offset="1" stop-color="#bf9558"/></linearGradient>
+    <linearGradient id="lacq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65a4e"/><stop offset="1" stop-color="#8a3a32"/></linearGradient>
+    <clipPath id="headClip"><rect x="20" y="16" width="150" height="100"/></clipPath>
+    <filter id="sh" x="-2%" y="-10%" width="104%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#sh)">
+    <path d="M20 16L28 8H786L778 16V116L786 108V8" fill="#b88d50"/>
+    <rect x="20" y="16" width="758" height="100" fill="url(#wood)"/>
+  </g>
+  <path d="M20 16L28 8H786L778 16Z" fill="#f0dcb0"/>
+  <path d="M778 16L786 8V108L778 116Z" fill="#a98048"/>
+  <g stroke="#9b733a" stroke-opacity=".28" stroke-width="1" fill="none"><path d="M186 37.2C366 37.1 546 37.3 778 37.1"/><path d="M174 43.7C354 44.8 534 42.5 778 44.3"/><path d="M245 30.4C425 30.3 605 30.5 778 30.4"/><path d="M194 34.0C374 32.7 554 35.4 778 33.4"/><path d="M214 91.3C394 91.2 574 91.4 778 91.2"/><path d="M179 62.7C359 62.8 539 62.6 778 62.8"/></g>
+
+  <!-- lacquered head -->
+  <rect x="20" y="16" width="150" height="100" fill="url(#lacq)"/>
+  <path d="M20 16L28 8H178L170 16Z" fill="#cf7466"/>
+  <g clip-path="url(#headClip)"><path d="M20 106C60 86 100 46 160 22M80 92C100 102 120 104 140 114" fill="none" stroke="#f6e2bd" stroke-opacity=".45" stroke-width="1.6"/><g transform="translate(107.1 96.2) rotate(54) scale(0.97)" opacity="0.67">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(138.8 96.9) rotate(54) scale(1.25)" opacity="0.75">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(65.9 84.9) rotate(1) scale(1.26)" opacity="0.75">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(77.7 67.9) rotate(3) scale(0.79)" opacity="0.81">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(91.3 94.4) rotate(32) scale(1.21)" opacity="0.63">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(168.2 64.8) rotate(71) scale(0.90)" opacity="0.55">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(131.3 108.8) rotate(31) scale(0.97)" opacity="0.54">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(30.9 30.6) rotate(67) scale(0.83)" opacity="0.64">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(111.9 19.4) rotate(10) scale(1.39)" opacity="0.50">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g></g>
+  <path d="M170 16V116" stroke="#6e2c25" stroke-width="2"/>
+  <path d="M20 16V116" stroke="#6e2c25" stroke-opacity=".6"/>
+  <text x="95" y="74" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第壱番</text>
+
+  <!-- writing on the wood -->
+  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Columbina <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#7a5530">· Moon over Susuki</tspan></text>
+  <text x="194" y="64" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">A backend service designed with Clean Architecture, Vertical Slice Architecture,</text><text x="194" y="82" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">and the CQRS pattern.</text>
+  <text x="194" y="104" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#5a4aa8">.NET · MySQL · Cortex.Mediator · RFC 7807 · EF Core · Fluent API Configuration</text>
+
+  <!-- 大吉 seal -->
+  <g transform="translate(724 66) rotate(-6)">
+    <rect x="-23" y="-27" width="46" height="54" rx="5" fill="#c8364f" fill-opacity=".92"/>
+    <rect x="-19" y="-23" width="38" height="46" rx="3" fill="none" stroke="#fbe3df" stroke-opacity=".8" stroke-width="1.4"/>
+    <text y="-3" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">大</text>
+    <text y="18" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">吉</text>
+  </g>
 </svg>

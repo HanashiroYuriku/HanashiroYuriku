@@ -325,22 +325,59 @@ function card(p, f, i) {
 </svg>`;
 }
 
+// a project as an omikuji (fortune slip) stick lying on its side: a plain wooden shaft with
+// a lacquered head painted with plum blossoms and its number, and a 大吉 seal at the tip
 function row(p, f, i) {
+  const rnd = rng(300 + i * 13);
   const stack = p.stack.join(' · ');
-  const d = wrap(p.desc, 88);
-  const h = 72 + d.length * 18;
+  const d = wrap(p.desc, 80);
+  const h = 92 + d.length * 18;
+  const x0 = 20, x1 = 786, bev = 8, yt = 8, yf = yt + bev, yb = h - 12, head = 150, hx = x0 + head;
+  const tx = hx + 24, my = (yf + yb) / 2;
+  const grain = Array.from({ length: 6 }, () => {
+    const y = yf + 6 + rnd() * (yb - yf - 12), dy = (rnd() - .5) * 6, xs = hx + rnd() * 80;
+    return `<path d="M${xs.toFixed(0)} ${y.toFixed(1)}C${(xs + 180).toFixed(0)} ${(y + dy).toFixed(1)} ${(xs + 360).toFixed(0)} ${(y - dy).toFixed(1)} ${x1 - bev} ${(y + dy / 2).toFixed(1)}"/>`;
+  }).join('');
+  const plum = (x, y, s, op) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd() * 72).toFixed(0)}) scale(${s.toFixed(2)})" opacity="${op}">
+      ${[0, 72, 144, 216, 288].map(a => `<circle cy="-5.5" r="4.2" transform="rotate(${a})" fill="#f6e2bd"/>`).join('')}<circle r="2.2" fill="#c9864a"/></g>`;
+  const blossoms = Array.from({ length: 9 }, () => plum(x0 + rnd() * head, yf + rnd() * (yb - yf), .7 + rnd() * .7, (.45 + rnd() * .4).toFixed(2))).join('');
+  const twigs = `<path d="M${x0} ${yb - 10}C${x0 + 40} ${yb - 30} ${x0 + 80} ${yf + 30} ${hx - 10} ${yf + 6}M${x0 + 60} ${yb - 24}C${x0 + 80} ${yb - 14} ${x0 + 100} ${yb - 12} ${x0 + 120} ${yb - 2}" fill="none" stroke="#f6e2bd" stroke-opacity=".45" stroke-width="1.6"/>`;
   return `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="800" height="${h}" role="img" aria-label="${esc(p.name)}: ${esc(p.desc)} (${esc(stack)})">
-  <rect x="1" y="1" width="798" height="${h - 2}" rx="8" fill="${C.lacquer}" stroke="${C.gold}" stroke-opacity=".55"/>
-  <rect x="1" y="1" width="7" height="${h - 2}" rx="3.5" fill="${f.light}"/>
-  <circle cx="44" cy="${h / 2}" r="18" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
-  <text x="44" y="${h / 2 + 6}" text-anchor="middle" font-family="${JP}" font-size="16" fill="${C.gold2}">${KANJI[i] || i + 1}</text>
-  <text x="80" y="31" font-family="${SERIF}" font-size="18" font-weight="700" fill="${C.frost}">${esc(p.name)} <tspan font-family="${SANS}" font-weight="400" font-size="13" fill="${C.muted}">· ${esc(f.epithet)}</tspan></text>
-  ${d.map((l, k) => `<text x="80" y="${53 + k * 18}" font-family="${SANS}" font-size="13" fill="${C.ice2}" fill-opacity=".9">${esc(l)}</text>`).join('')}
-  <text x="80" y="${53 + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="600" fill="${f.light}">${esc(stack)}</text>
-  <rect x="724" y="${h / 2 - 20}" width="58" height="40" rx="4" fill="${C.crimson}"/>
-  <rect x="727" y="${h / 2 - 17}" width="52" height="34" rx="3" fill="none" stroke="${C.gold2}" stroke-opacity=".6"/>
-  <path d="M747 ${h / 2 - 8}l10 8-10 8" fill="none" stroke="${C.gold2}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c690"/><stop offset=".6" stop-color="#d4af72"/><stop offset="1" stop-color="#bf9558"/></linearGradient>
+    <linearGradient id="lacq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65a4e"/><stop offset="1" stop-color="#8a3a32"/></linearGradient>
+    <clipPath id="headClip"><rect x="${x0}" y="${yf}" width="${head}" height="${yb - yf}"/></clipPath>
+    <filter id="sh" x="-2%" y="-10%" width="104%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#sh)">
+    <path d="M${x0} ${yf}L${x0 + bev} ${yt}H${x1}L${x1 - bev} ${yf}V${yb}L${x1} ${yb - bev}V${yt}" fill="#b88d50"/>
+    <rect x="${x0}" y="${yf}" width="${x1 - bev - x0}" height="${yb - yf}" fill="url(#wood)"/>
+  </g>
+  <path d="M${x0} ${yf}L${x0 + bev} ${yt}H${x1}L${x1 - bev} ${yf}Z" fill="#f0dcb0"/>
+  <path d="M${x1 - bev} ${yf}L${x1} ${yt}V${yb - bev}L${x1 - bev} ${yb}Z" fill="#a98048"/>
+  <g stroke="#9b733a" stroke-opacity=".28" stroke-width="1" fill="none">${grain}</g>
+
+  <!-- lacquered head -->
+  <rect x="${x0}" y="${yf}" width="${head}" height="${yb - yf}" fill="url(#lacq)"/>
+  <path d="M${x0} ${yf}L${x0 + bev} ${yt}H${hx + bev}L${hx} ${yf}Z" fill="#cf7466"/>
+  <g clip-path="url(#headClip)">${twigs}${blossoms}</g>
+  <path d="M${hx} ${yf}V${yb}" stroke="#6e2c25" stroke-width="2"/>
+  <path d="M${x0} ${yf}V${yb}" stroke="#6e2c25" stroke-opacity=".6"/>
+  <text x="${x0 + head / 2}" y="${my + 8}" text-anchor="middle" font-family="${JP}" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第${KANJI[i] || i + 1}番</text>
+
+  <!-- writing on the wood -->
+  <text x="${tx}" y="${yf + 26}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#43260f">${esc(p.name)} <tspan font-family="${SANS}" font-weight="400" font-size="13" fill="#7a5530">· ${esc(f.epithet)}</tspan></text>
+  ${d.map((l, k) => `<text x="${tx}" y="${yf + 48 + k * 18}" font-family="${SANS}" font-size="13" fill="#3f2a17">${esc(l)}</text>`).join('')}
+  <text x="${tx}" y="${yf + 48 + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="700" fill="${f.col}">${esc(stack)}</text>
+
+  <!-- 大吉 seal -->
+  <g transform="translate(724 ${my}) rotate(-6)">
+    <rect x="-23" y="-27" width="46" height="54" rx="5" fill="${C.crimson}" fill-opacity=".92"/>
+    <rect x="-19" y="-23" width="38" height="46" rx="3" fill="none" stroke="#fbe3df" stroke-opacity=".8" stroke-width="1.4"/>
+    <text y="-3" text-anchor="middle" font-family="${JP}" font-size="18" font-weight="700" fill="#fff3ef">大</text>
+    <text y="18" text-anchor="middle" font-family="${JP}" font-size="18" font-weight="700" fill="#fff3ef">吉</text>
+  </g>
 </svg>`;
 }
 
