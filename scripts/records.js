@@ -103,8 +103,12 @@ function activitySvg({ days, yearTotal }, t, user) {
   const statW = 180;
   const statRow = stats.map(([label, value], i) => {
     const x = 28 + i * (statW + 8);
+    // optional theme touches: a faint kanji watermark and a gilded top edge on each box
+    const mark = t.statKanji ? `
+  <text x="${x + statW - 12}" y="82" text-anchor="end" font-family="${t.markFont}" font-size="46" font-weight="700" fill="${t.ink}" fill-opacity=".1">${esc(t.statKanji[i])}</text>
+  <rect x="${x + 10}" y="26" width="${statW - 20}" height="2" rx="1" fill="${t.line2}" fill-opacity=".7"/>` : '';
     return `
-  <rect x="${x}" y="26" width="${statW}" height="64" rx="6" fill="${t.panel2}" fill-opacity=".6"/>
+  <rect x="${x}" y="26" width="${statW}" height="64" rx="6" fill="${t.panel2}" fill-opacity=".6"/>${mark}
   <text x="${x + 14}" y="48" font-family="${F}" font-size="11" fill="${t.muted}">${esc(label)}</text>
   <text x="${x + 14}" y="76" font-family="${F}" font-size="22" font-weight="700" fill="${t.ink}">${esc(value)}</text>`;
   }).join('');
@@ -127,7 +131,7 @@ function activitySvg({ days, yearTotal }, t, user) {
   const peakI = last.reduce((b, d, i) => (d.count > last[b].count ? i : b), 0);
   const [px, py] = pts[peakI];
   const peak = last[peakI].count ? `
-  <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${t.peak}" stroke="${t.panel}" stroke-width="2"/>
+  ${t.peakMark ? t.peakMark(px, py) : `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${t.peak}" stroke="${t.panel}" stroke-width="2"/>`}
   <text x="${px.toFixed(1)}" y="${(py - 12).toFixed(1)}" text-anchor="middle" font-family="${F}" font-size="12" font-weight="700" fill="${t.ink}">${last[peakI].count}</text>` : '';
 
   // the year as a heatmap (sequential: one hue)
@@ -141,27 +145,43 @@ function activitySvg({ days, yearTotal }, t, user) {
   weeks.forEach((w, i) => { const m = w[0].date.slice(5, 7); if (!starts.length || starts[starts.length - 1].m !== m) starts.push({ i, m }); });
   const months = starts.map(({ i, m }, k) => {
     const nextI = k + 1 < starts.length ? starts[k + 1].i : weeks.length;
-    return nextI - i < 3 ? '' : `<text x="${hx + i * (cs + cg)}" y="${hy - 8}" font-family="${F}" font-size="10" fill="${t.muted}">${MONTHS[+m - 1]}</text>`;
+    const name = t.months ? t.months[+m - 1] : MONTHS[+m - 1];
+    // kanji month names are wider, so they need a week more of room
+    return nextI - i < (t.months ? 4 : 3) ? '' : `<text x="${hx + i * (cs + cg)}" y="${hy - 8}" font-family="${t.months ? t.markFont : F}" font-size="10" fill="${t.muted}">${name}</text>`;
   }).join('');
   const cells = weeks.map((w, i) => w.map((d, j) =>
     `<rect x="${hx + i * (cs + cg)}" y="${hy + j * (cs + cg)}" width="${cs}" height="${cs}" rx="2" fill="${t.heat[level(d.count)]}"><title>${d.count} on ${d.date}</title></rect>`).join('')).join('');
+  // optional: a little glint on the busiest days
+  const glints = t.glint ? weeks.map((w, i) => w.map((d, j) => level(d.count) === 4
+    ? `<path transform="translate(${hx + i * (cs + cg) + cs - 1} ${hy + j * (cs + cg) + 1})" d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff"/>` : '').join('')).join('') : '';
   const lx = W - 28 - 5 * (cs + cg) - 64, ly = hy + 7 * (cs + cg);
+  const less = t.labels.less || 'Less', more = t.labels.more || 'More';
+  const legendFont = t.labels.less ? t.markFont : F;
   const legend = `
-  <text x="${lx}" y="${ly + 18}" font-family="${F}" font-size="10" fill="${t.muted}">Less</text>
+  <text x="${lx + 20}" y="${ly + 18}" text-anchor="end" font-family="${legendFont}" font-size="10" fill="${t.muted}">${esc(less)}</text>
   ${t.heat.map((c, i) => `<rect x="${lx + 28 + i * (cs + cg)}" y="${ly + 8}" width="${cs}" height="${cs}" rx="2" fill="${c}"/>`).join('')}
-  <text x="${lx + 32 + 5 * (cs + cg)}" y="${ly + 18}" font-family="${F}" font-size="10" fill="${t.muted}">More</text>`;
+  <text x="${lx + 32 + 5 * (cs + cg)}" y="${ly + 18}" font-family="${legendFont}" font-size="10" fill="${t.muted}">${esc(more)}</text>`;
+
+  // optional: the area fades downward and the line glows
+  const areaFill = t.areaGradient ? 'url(#areaFill)' : t.area;
+  const areaDefs = t.areaGradient ? `<defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.area}" stop-opacity=".55"/><stop offset="1" stop-color="${t.area}" stop-opacity="0"/></linearGradient></defs>` : '';
+  const glow = t.areaGradient ? `<path d="${line}" fill="none" stroke="${t.stroke}" stroke-width="7" stroke-opacity=".18" stroke-linejoin="round" stroke-linecap="round"/>` : '';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Contribution ledger for ${esc(user)}: ${fmt(yearTotal)} contributions in the last year, current streak ${current} days, longest streak ${longest} days.">
+  ${areaDefs}
   ${frame(t, W, H)}
+  ${t.backdrop ? t.backdrop(W, H) : ''}
   ${statRow}
   <text x="28" y="122" font-family="${F}" font-size="13" font-weight="700" fill="${t.ink}">${esc(t.labels.last31)}</text>
   ${grid}${xLabels}
-  <path d="${area}" fill="${t.area}" fill-opacity=".28"/>
+  <path d="${area}" fill="${areaFill}" fill-opacity="${t.areaGradient ? 1 : .28}"/>
+  ${glow}
   <path d="${line}" fill="none" stroke="${t.stroke}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   ${peak}
   <path d="M28 304H772" stroke="${t.line}"/>
   <text x="28" y="${hy - 22}" font-family="${F}" font-size="13" font-weight="700" fill="${t.ink}">${esc(t.labels.year)}</text>
-  ${months}${cells}${legend}
+  ${months}${cells}${glints}${legend}
+  ${t.foreground ? t.foreground(W, H) : ''}
 </svg>
 `;
 }
@@ -206,6 +226,9 @@ function laurelsSvg({ metrics }, t, user) {
     const prog = next == null ? 1 : Math.max(0, Math.min(1, (v - floor) / (next - floor)));
     const x = pad + (i % cols) * (cw + gap), y = pad + Math.floor(i / cols) * (ch + gap);
     const mx = x + cw / 2, my = y + 62, barW = cw - 40;
+    const caption = `${fmt(v)}${unit}${next == null ? ' · max rank' : ` · next at ${fmt(next)}`}`;
+    // a theme may draw the whole card itself
+    if (t.rankCard) return t.rankCard({ x, y, cw, ch, mx, my, rank, reached: rank !== t.unwritten, title, caption, prog });
     return `
   <g>
     <rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="6" fill="${t.panel}" stroke="${t.line}"/>
@@ -222,7 +245,7 @@ function laurelsSvg({ metrics }, t, user) {
   </g>`;
   }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Ranks for ${esc(user)}: ${LAURELS.map(([k, title]) => `${title} ${metrics[k] || 0}`).join(', ')}">
-  ${frame(t, W, H)}${cards}
+  ${frame(t, W, H)}${t.ranksBackdrop ? t.ranksBackdrop(W, H) : ''}${cards}
 </svg>
 `;
 }

@@ -1064,7 +1064,66 @@ const records = {
   ],
   unwritten: { name: 'Unpainted', mark: '?', col: '#4a5a9e' },
   onRank: C.lacquer,
-  labels: { last31: 'The last 31 days', year: 'A year of festivals' },
+  labels: { last31: 'The last 31 days', year: 'A year of festivals', less: '少', more: '多' },
+
+  // the activity ledger: a festival night behind the numbers
+  statKanji: ['計', '連', '極', '祭'], // total, streak, longest, festival (busiest day)
+  months: ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'],
+  areaGradient: true,
+  glint: true,
+  peakMark: (x, y) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+    <circle r="10" fill="${C.pink}" opacity=".25"/>
+    ${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-4.4" rx="3.4" ry="4.6" transform="rotate(${a})" fill="#f7b6cc" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/>`).join('')}
+    <circle r="1.8" fill="#fff4c2"/></g>`,
+  backdrop: (W, H) => {
+    const rnd = rng(17);
+    return `<g>${Array.from({ length: 40 }, () => `<circle cx="${(20 + rnd() * (W - 40)).toFixed(0)}" cy="${(20 + rnd() * (H - 40)).toFixed(0)}" r="${(rnd() * .9 + .3).toFixed(1)}" fill="${C.ice2}" opacity="${(.15 + rnd() * .35).toFixed(2)}"/>`).join('')}</g>
+    <circle cx="200" cy="116" r="22" fill="${C.ice2}" opacity=".08"/>
+    <mask id="moonCut"><circle cx="200" cy="116" r="8" fill="#fff"/><circle cx="204" cy="113" r="7" fill="#000"/></mask>
+    <circle cx="200" cy="116" r="8" fill="${C.frost}" mask="url(#moonCut)"/>`;
+  },
+  foreground: (W, H) => {
+    const pt = petals(rng(29), 7, W, H);
+    return `<style>${pt.css}</style>${pt.els}`;
+  },
+
+  // the ranks: each card an omamori charm on a cord, ringed by a branch of plum in bloom,
+  // or holding a closed bud where the rank is not yet reached
+  rankCard: ({ x, y, cw, ch, mx, my, rank, reached, title, caption, prog }) => {
+    const col = reached ? rank.col : '#5d6db0';
+    const bx0 = x + 12, bx1 = x + cw - 12, top = y + 18, bot = y + ch - 2;
+    const cy = my + 14, barW = bx1 - bx0 - 28;
+    const tagW = Math.max(80, rank.name.length * 8 + 24);
+    const pouch = `M${bx0 + 16} ${top}H${bx1 - 16}L${bx1} ${top + 16}V${bot - 6}Q${bx1} ${bot} ${bx1 - 6} ${bot}H${bx0 + 6}Q${bx0} ${bot} ${bx0} ${bot - 6}V${top + 16}Z`;
+    const blossom = (bx, by) => `<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)})">${[0, 72, 144, 216, 288].map(a => `<circle cy="-2.8" r="2.5" transform="rotate(${a})" fill="${col}"/>`).join('')}<circle r="1.2" fill="#fff4c2"/></g>`;
+    const branch = side => `<path d="M${mx + side * 5} ${cy + 30}Q${mx + side * 38} ${cy + 16} ${mx + side * 31} ${cy - 12}Q${mx + side * 27} ${cy - 26} ${mx + side * 14} ${cy - 31}" fill="none" stroke="#a8836e" stroke-width="1.6" stroke-linecap="round"/>
+      ${[[22, 24], [33, 7], [31, -13], [21, -27]].map(([dx, dy]) => blossom(mx + side * dx, cy + dy)).join('')}
+      <circle cx="${mx + side * 35}" cy="${cy - 2}" r="1.6" fill="${col}" opacity=".8"/>`;
+    const emblem = reached ? `${branch(-1)}${branch(1)}
+      <circle cx="${mx}" cy="${cy}" r="18" fill="${NAVY_LO}" stroke="${col}" stroke-width="2"/>
+      <text x="${mx}" y="${cy + 6}" text-anchor="middle" font-family="${JP}" font-size="16" font-weight="700" fill="${C.ink}">${esc(rank.mark)}</text>`
+      : `<circle cx="${mx}" cy="${cy}" r="18" fill="none" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <path d="M${mx} ${cy + 9}V${cy + 15}" stroke="#7f9a68" stroke-width="1.6"/>
+      <path d="M${mx - 5} ${cy + 6}L${mx} ${cy + 11}L${mx + 5} ${cy + 6}Z" fill="#7f9a68"/>
+      <path d="M${mx} ${cy - 11}C${mx + 8} ${cy - 3} ${mx + 6} ${cy + 6} ${mx} ${cy + 8}C${mx - 6} ${cy + 6} ${mx - 8} ${cy - 3} ${mx} ${cy - 11}Z" fill="${col}" fill-opacity=".3" stroke="${col}" stroke-dasharray="2.5 2"/>`;
+    return `
+  <g>
+    <defs><linearGradient id="pouch${x}${y}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NAVY_HI}"/><stop offset="1" stop-color="${NAVY_LO}"/></linearGradient></defs>
+    <path d="${pouch}" fill="url(#pouch${x}${y})" stroke="${col}" stroke-width="1.6"/>
+    <path d="${pouch}" transform="translate(${mx} ${(top + bot) / 2}) scale(.9 .93) translate(${-mx} ${-(top + bot) / 2})" fill="none" stroke="${col}" stroke-opacity=".55" stroke-dasharray="3 3"/>
+    <path d="M${mx - 3} ${y + 14}L${mx - 6} ${top + 8}M${mx + 3} ${y + 14}L${mx + 6} ${top + 8}" stroke="${col}" stroke-width="2"/>
+    <ellipse cx="${mx - 7}" cy="${y + 9}" rx="7" ry="4.5" fill="none" stroke="${col}" stroke-width="2.2"/>
+    <ellipse cx="${mx + 7}" cy="${y + 9}" rx="7" ry="4.5" fill="none" stroke="${col}" stroke-width="2.2"/>
+    <circle cx="${mx}" cy="${y + 11}" r="3" fill="${col}"/>
+    <rect x="${mx - tagW / 2}" y="${top + 8}" width="${tagW}" height="15" rx="3" fill="${col}" fill-opacity="${reached ? 1 : .55}"/>
+    <text x="${mx}" y="${top + 19}" text-anchor="middle" font-family="${SANS}" font-size="8.5" font-weight="700" letter-spacing="2" fill="${reached ? C.lacquer : C.ink}">${esc(rank.name.toUpperCase())}</text>
+    ${emblem}
+    <text x="${mx}" y="${y + 124}" text-anchor="middle" font-family="${SANS}" font-size="14" font-weight="700" fill="${C.ink}">${esc(title)}</text>
+    <text x="${mx}" y="${y + 140}" text-anchor="middle" font-family="${SANS}" font-size="11.5" fill="${C.muted}">${esc(caption)}</text>
+    <rect x="${bx0 + 14}" y="${y + 147}" width="${barW}" height="5" rx="2.5" fill="${NAVY_HI}" stroke="${col}" stroke-opacity=".3"/>
+    <rect x="${bx0 + 14}" y="${y + 147}" width="${Math.max(prog > 0 ? 5 : 0, prog * barW).toFixed(1)}" height="5" rx="2.5" fill="${col}"/>
+  </g>`;
+  },
 };
 
 module.exports = { id: 'ayaka', name: 'Frostflake Heron — Kamisato Ayaka', assets, readme, records, linkedinBanner };
