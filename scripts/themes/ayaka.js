@@ -1160,6 +1160,12 @@ function linkedinBanner(content, site) {
   ${Array.from({ length: 80 }, () => `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 340).toFixed(0)}" r="${(rnd() * 1.2 + .3).toFixed(1)}" fill="${C.ice2}" opacity="${(.3 + rnd() * .7).toFixed(2)}"/>`).join('')}
   ${kamon(210, 176, 100, C.ice, .18)}
   ${still(1012, 262, 40, C.pink, .9)}${still(930, 50, 34, C.ice, .8)}${still(1520, 64, 44, C.gold2, .85)}${still(120, 60, 34, C.gold2, .6)}
+  <!-- the header's landscape: snowy hills, a torii in a misty valley, clouds and herons -->
+  <defs><filter id="mist" x="-30%" y="-400%" width="160%" height="900%"><feGaussianBlur stdDeviation="11"/></filter></defs>
+  ${cloud(330, 70, .9, .14)}${cloud(620, 34, .9, .12)}${cloud(1450, 230, .9, .12)}
+  ${heron(700, 36, .8, 1, .45)}${heron(736, 54, .55, 1, .35)}
+  ${hills(W, 356, 1, toriiSil(905, 330, 2.4, '#eef5ff', .28) + `<g filter="url(#mist)" fill="#eef5ff"><ellipse cx="905" cy="332" rx="250" ry="13" opacity=".14"/><ellipse cx="905" cy="330" rx="170" ry="14" opacity=".2"/><ellipse cx="905" cy="328" rx="110" ry="15" opacity=".28"/><ellipse cx="905" cy="326" rx="70" ry="14" opacity=".34"/></g>`)}
+  <g filter="url(#mist)" fill="#eef5ff"><ellipse cx="792" cy="346" rx="840" ry="8" opacity=".2"/><ellipse cx="400" cy="350" rx="380" ry="6" opacity=".14"/><ellipse cx="1200" cy="344" rx="380" ry="6" opacity=".14"/></g>
 
   <g clip-path="url(#win)">
     <rect x="${wx - R}" y="${wy - R}" width="${2 * R}" height="${2 * R}" fill="url(#winSky)"/>
