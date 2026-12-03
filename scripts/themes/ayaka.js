@@ -260,8 +260,8 @@ const HEADINGS = [
 const heading = (i) => `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 96" width="800" height="96" role="img" aria-label="Chapter ${ROMAN[i]}: ${esc(HEADINGS[i])}">
   <defs>
-    <linearGradient id="lq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.navy}"/><stop offset="1" stop-color="${C.night}"/></linearGradient>
-    ${seigaiha('sg', '#3d559c', C.night, 12, 1)}
+    <linearGradient id="lq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a3a86"/><stop offset="1" stop-color="#1e2b68"/></linearGradient>
+    ${seigaiha('sg', '#5470c0', '#1e2b68', 12, 1)}
     <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
     <mask id="m"><rect x="480" y="10" width="310" height="76" fill="url(#fade)"/></mask>
   </defs>
@@ -426,7 +426,7 @@ const SCENES = {
     const bloom = flip => `<g transform="translate(120 ${flip ? 240 : 222}) scale(1 ${flip ? -.45 : 1})" opacity="${flip ? .3 : 1}">
         ${[-70, -35, 0, 35, 70].map(a => petal(a, 22, 28, -20, '#e8f4ff', .55)).join('')}
         ${[-50, -15, 20, 55].map(a => petal(a, 15, 20, -14, '#f6fbff', .7)).join('')}
-        <circle cy="-14" r="8" fill="#bfe0ff"/>${[-6, -2, 2, 6].map(x => `<path d="M${x} -14V-24" stroke="#8fc4ff" stroke-width="1.6"/><circle cx="${x}" cy="-25" r="1.8" fill="#dff2ff"/>`).join('')}
+        <circle cy="-14" r="7" fill="#dff2ff"/>
       </g>`;
     return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2c74"/><stop offset="1" stop-color="#2d63bd"/></linearGradient>
       <radialGradient id="fglow"><stop offset="0" stop-color="#dff2ff" stop-opacity=".7"/><stop offset="1" stop-color="#dff2ff" stop-opacity="0"/></radialGradient></defs>
