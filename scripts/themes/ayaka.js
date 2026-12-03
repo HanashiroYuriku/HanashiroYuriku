@@ -743,7 +743,7 @@ function nameFan(cx, cy, r, a0, a1, ribs = 14) {
 }
 
 function stackPanel(content, icons) {
-  const W = 800, padX = 34, areaW = 500, chipH = 30, gapX = 8, gapY = 8;
+  const W = 800, padX = 34, areaW = 500, chipH = 32, gapX = 8, gapY = 9;
   // rough width of 12px bold uppercase text with 1.5px tracking
   const textW = s => [...s.toUpperCase()].reduce((w, c) => w + (c === ' ' || c === '.' ? 5 : /[MW]/.test(c) ? 11.5 : /[I(]/.test(c) ? 5.5 : 8.6), 0);
   // lay the chips out; `limit(top)` is how far right a row starting at `top` may reach
@@ -752,17 +752,38 @@ function stackPanel(content, icons) {
   const body = [];
   content.stack.forEach((g, gi) => {
     const col = STACK_COL[gi % STACK_COL.length];
-    body.push(`<text x="${padX}" y="${y + 13}" font-size="13" letter-spacing="3" fill="${C.gold2}"><tspan font-family="${JP}" font-size="15">${KANJI[gi]}</tspan><tspan font-family="${SANS}" font-weight="700"> · ${esc(g.title.toUpperCase())}</tspan></text>`);
-    y += 26;
+    // heading: the kanji numeral stamped in a round seal, the title, then a gilded rule
+    const title = g.title.toUpperCase();
+    const titleEnd = padX + 30 + textW(title) * .86;
+    // the rule stops short of the moon and clouds in the upper right
+    const ruleEnd = Math.max(titleEnd + 30, Math.min(limit(y) - 6, 450));
+    body.push(`<g>
+    <circle cx="${padX + 11}" cy="${y + 8}" r="11.5" fill="${C.crimson}" stroke="${C.gold}" stroke-width="1.2"/>
+    <circle cx="${padX + 11}" cy="${y + 8}" r="9" fill="none" stroke="#fde3e6" stroke-opacity=".5"/>
+    <text x="${padX + 11}" y="${y + 13}" text-anchor="middle" font-family="${JP}" font-size="13" font-weight="700" fill="#fff3f0">${KANJI[gi]}</text>
+    <text x="${padX + 30}" y="${y + 13}" font-family="${SANS}" font-size="12.5" font-weight="700" letter-spacing="2.6" fill="${C.gold2}">${esc(title)}</text>
+    <path d="M${titleEnd + 12} ${y + 8}H${ruleEnd}" stroke="${C.gold}" stroke-opacity=".55"/>
+    <path d="M${ruleEnd + 5} ${y + 8}l-4 -4 -4 4 4 4z" fill="${C.gold}" opacity=".8"/>
+  </g>`);
+    y += 28;
     let x = padX;
     for (const it of g.items) {
       const icon = it.logo && icons[it.logo];
-      const w = 14 + (icon ? 24 : 0) + textW(it.label) + 12;
+      const w = 12 + (icon ? 28 : 4) + textW(it.label) + 14;
       if (x + w > limit(y)) { x = padX; y += chipH + gapY; }
+      // a lacquered plate: sheen on top, the category's motif woven faintly through it,
+      // a coloured strip on the left, the logo in a gilded medallion, a double gold border
+      const cx = x + 12 + 11, cy = y + chipH / 2, tx = x + 12 + (icon ? 28 : 4);
       body.push(`<g>
-    <rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${chipH}" rx="6" fill="#0b1235" fill-opacity=".78" stroke="${C.gold}" stroke-opacity=".55"/>
-    ${icon ? `<path d="${icon}" transform="translate(${x + 13} ${y + 7}) scale(${(16 / 24).toFixed(4)})" fill="${col}"/>` : ''}
-    <text x="${x + 14 + (icon ? 24 : 0)}" y="${y + 19.5}" font-family="${SANS}" font-size="12" font-weight="700" letter-spacing="1.5" fill="${C.frost}">${esc(it.label.toUpperCase())}</text>
+    <rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${chipH}" rx="5" fill="url(#chipBg)"/>
+    <rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${chipH}" rx="5" fill="url(#motif${gi % 3})" opacity=".22"/>
+    <rect x="${x + 1}" y="${y + 1}" width="${(w - 2).toFixed(0)}" height="${chipH / 2 - 2}" rx="4" fill="#fff" opacity=".07"/>
+    <path d="M${x + 5} ${y}H${x + 7}V${y + chipH}H${x + 5}Q${x} ${y + chipH} ${x} ${y + chipH - 5}V${y + 5}Q${x} ${y} ${x + 5} ${y}Z" fill="${col}"/>
+    <rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${chipH}" rx="5" fill="none" stroke="${C.gold}" stroke-opacity=".85" stroke-width="1.1"/>
+    <rect x="${x + 9.5}" y="${y + 3}" width="${(w - 12.5).toFixed(0)}" height="${chipH - 6}" rx="3" fill="none" stroke="${C.gold}" stroke-opacity=".28"/>
+    ${icon ? `<circle cx="${cx}" cy="${cy}" r="10" fill="#0a1035" stroke="${C.gold}" stroke-width="1.1"/>
+    <path d="${icon}" transform="translate(${cx - 6.5} ${cy - 6.5}) scale(${(13 / 24).toFixed(4)})" fill="${col}"/>` : ''}
+    <text x="${tx}" y="${y + 20.5}" font-family="${SANS}" font-size="12" font-weight="700" letter-spacing="1.5" fill="${C.frost}">${esc(it.label.toUpperCase())}</text>
   </g>`);
       x += w + gapX;
     }
@@ -793,6 +814,14 @@ function stackPanel(content, icons) {
     <radialGradient id="moonGlow"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></radialGradient>
     <mask id="cres"><circle cx="${W - 300}" cy="44" r="16" fill="#fff"/><circle cx="${W - 293}" cy="38" r="14" fill="#000"/></mask>
     <clipPath id="frame"><rect width="${W}" height="${H}" rx="14"/></clipPath>
+    <linearGradient id="chipBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2d72"/><stop offset="1" stop-color="#0b1338"/></linearGradient>
+    ${seigaiha('motif0', '#8fc4ff', '#1d2d72', 6, .8)}
+    <pattern id="motif1" width="18" height="18" patternUnits="userSpaceOnUse">
+      ${[[5, 5], [14, 13]].map(([px, py]) => `<g transform="translate(${px} ${py})">${[0, 72, 144, 216, 288].map(a => `<circle cy="-1.8" r="1.6" transform="rotate(${a})" fill="#f6a6c1"/>`).join('')}</g>`).join('')}
+    </pattern>
+    <pattern id="motif2" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M8 0L8 16M0 8H16M0 0L16 16M16 0L0 16M8 0L0 8L8 16L16 8Z" fill="none" stroke="${C.gold2}" stroke-width=".7"/>
+    </pattern>
   </defs>
   <style>${pt.css}.tw{animation:tw 4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}</style>
   <g clip-path="url(#frame)">
