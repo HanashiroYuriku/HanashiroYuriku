@@ -74,7 +74,8 @@ function mockRecords() {
 
 // ---------------------------------------------------------------- shared pieces
 const frame = (t, w, h) => `
-  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="10" fill="${t.panel}" stroke="${t.line}"/>
+  ${t.panelGradient ? `<defs><linearGradient id="panelBg" x1="0" y1="0" x2=".35" y2="1">${t.panelGradient.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient></defs>` : ''}
+  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="10" fill="${t.panelGradient ? 'url(#panelBg)' : t.panel}" stroke="${t.line}"/>
   <rect x="10" y="10" width="${w - 20}" height="${h - 20}" rx="6" fill="none" stroke="${t.line2}"/>`;
 
 function streaks(days) {
@@ -158,9 +159,9 @@ function activitySvg({ days, yearTotal }, t, user) {
   const less = t.labels.less || 'Less', more = t.labels.more || 'More';
   const legendFont = t.labels.less ? t.markFont : F;
   const legend = `
-  <text x="${lx + 20}" y="${ly + 18}" text-anchor="end" font-family="${legendFont}" font-size="10" fill="${t.muted}">${esc(less)}</text>
+  <text x="${lx + 20}" y="${ly + 18}" text-anchor="end" font-family="${legendFont}" font-size="10" font-weight="700" fill="${t.ink}">${esc(less)}</text>
   ${t.heat.map((c, i) => `<rect x="${lx + 28 + i * (cs + cg)}" y="${ly + 8}" width="${cs}" height="${cs}" rx="2" fill="${c}"/>`).join('')}
-  <text x="${lx + 32 + 5 * (cs + cg)}" y="${ly + 18}" font-family="${legendFont}" font-size="10" fill="${t.muted}">${esc(more)}</text>`;
+  <text x="${lx + 32 + 5 * (cs + cg)}" y="${ly + 18}" font-family="${legendFont}" font-size="10" font-weight="700" fill="${t.ink}">${esc(more)}</text>`;
 
   // optional: the area fades downward and the line glows
   const areaFill = t.areaGradient ? 'url(#areaFill)' : t.area;

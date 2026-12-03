@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 384" width="800" height="384" role="img" aria-label="Ranks for HanashiroYuriku: Commits 1427, Pull Requests 0, Reviews 0, Issues 0, Stars 0, Repositories 12, Followers 28, Experience 3">
   
-  <rect x="1" y="1" width="798" height="382" rx="10" fill="#1e2b68" stroke="#4255a6"/>
-  <rect x="10" y="10" width="780" height="364" rx="6" fill="none" stroke="#d6b25e"/>
+  <defs><linearGradient id="panelBg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#0d1745"/><stop offset="0.55" stop-color="#1f3d8c"/><stop offset="1" stop-color="#4f86d4"/></linearGradient></defs>
+  <rect x="1" y="1" width="798" height="382" rx="10" fill="url(#panelBg)" stroke="#4255a6"/>
+  <rect x="10" y="10" width="780" height="364" rx="6" fill="none" stroke="#d6b25e"/><g opacity="1"><path d="M0 374L0 324L64 296L120 314L184 278L248 310L320 288L376 316L448 282L512 308L584 274L656 304L720 286L800 312V374Z" fill="#c8dcff" fill-opacity="0.26"/><path d="M0 374L0 348L80 324L160 344L224 320L304 348L384 328L464 352L544 326L624 346L704 324L800 344V374Z" fill="#e6f0ff" fill-opacity="0.39"/></g><g transform="translate(140 30) scale(0.8)" opacity="0.1">
+    <path d="M-60 10Q-62 -8 -44 -10Q-40 -30 -18 -26Q-8 -44 14 -36Q34 -42 40 -22Q62 -22 60 0Q66 14 50 14H-50Q-62 14 -60 10Z" fill="#8fbdf2"/>
+    <path d="M-30 4a9 9 0 1 1 9 -9M14 -6a7 7 0 1 0 -7 -7M38 4a6 6 0 1 1 6 -6" fill="none" stroke="#d7eaff" stroke-width="2.2" stroke-linecap="round"/>
+  </g><g transform="translate(520 24) scale(0.9)" opacity="0.09">
+    <path d="M-60 10Q-62 -8 -44 -10Q-40 -30 -18 -26Q-8 -44 14 -36Q34 -42 40 -22Q62 -22 60 0Q66 14 50 14H-50Q-62 14 -60 10Z" fill="#8fbdf2"/>
+    <path d="M-30 4a9 9 0 1 1 9 -9M14 -6a7 7 0 1 0 -7 -7M38 4a6 6 0 1 1 6 -6" fill="none" stroke="#d7eaff" stroke-width="2.2" stroke-linecap="round"/>
+  </g><g transform="translate(700 200) scale(0.8)" opacity="0.08">
+    <path d="M-60 10Q-62 -8 -44 -10Q-40 -30 -18 -26Q-8 -44 14 -36Q34 -42 40 -22Q62 -22 60 0Q66 14 50 14H-50Q-62 14 -60 10Z" fill="#8fbdf2"/>
+    <path d="M-30 4a9 9 0 1 1 9 -9M14 -6a7 7 0 1 0 -7 -7M38 4a6 6 0 1 1 6 -6" fill="none" stroke="#d7eaff" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
   <g>
     <defs><linearGradient id="pouch1818" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a86"/><stop offset="1" stop-color="#1e2b68"/></linearGradient></defs>
     <path d="M46 36H172L188 52V178Q188 184 182 184H36Q30 184 30 178V52Z" fill="url(#pouch1818)" stroke="#e0566e" stroke-width="1.6"/>

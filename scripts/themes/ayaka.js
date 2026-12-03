@@ -24,7 +24,7 @@ const NAVY_HI = '#2a3a86', NAVY_LO = '#1e2b68';
 
 // per-project hanafuda card: col = plaque/bar colour, light = text colour on navy
 const FLAVOR = {
-  columbina: { epithet: 'The Damselette - Kuutar', col: '#33307a', light: '#b8b2ff', scene: 'moons', fall: 'white' },
+  columbina: { epithet: 'The Damselette - Kuutar', col: '#5a50c8', light: '#b8b2ff', scene: 'moons', fall: 'white' },
   furina: { epithet: 'Regina of All Waters, Kindreds, Peoples and Laws', col: '#2a7fc4', light: '#8fd0ff', scene: 'verdict', fall: 'water' },
   robin: { epithet: 'The Halovian Singer of Penacony', col: '#7a4fc0', light: '#cdb0ff', scene: 'halo', fall: 'sparkle' },
   ayaka: { epithet: 'Shirasagi Himegimi', col: '#9fd3f5', onCol: '#13306b', ink: '#2a6fb0', light: '#9fd3f5', scene: 'rain' },
@@ -147,10 +147,14 @@ function fan(cx, cy, r, a0, a1, ribs = 12) {
   const P = (a, rr) => [cx + rr * Math.cos(a * Math.PI / 180), cy + rr * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
   const step = (a1 - a0) / ribs, inner = r * .42;
   let panels = '', sticks = '';
-  for (let k = 0; k < ribs; k++) {
-    const a = a0 + k * step, b = a + step;
-    panels += `<path d="M${P(a, inner)}L${P(a, r)}L${P(b, r)}L${P(b, inner)}Z" fill="${k % 2 ? C.gold : C.gold2}"/>`;
+  // the paper is one smooth sweep of gold (thin wedges tinted by angle), the folds drawn over it
+  const SL = 72, sl = (a1 - a0) / SL, g0 = [0xf6, 0xe3, 0xa1], g1 = [0xc9, 0x9a, 0x3a];
+  for (let k = 0; k < SL; k++) {
+    const a = a0 + k * sl, b = a + sl * 1.05, t = Math.sin(k / (SL - 1) * Math.PI); // light at the edges, deeper in the middle
+    const c = '#' + g0.map((v, i) => Math.round(v + (g1[i] - v) * t).toString(16).padStart(2, '0')).join('');
+    panels += `<path d="M${P(a, inner)}L${P(a, r)}L${P(b, r)}L${P(b, inner)}Z" fill="${c}"/>`;
   }
+  for (let k = 1; k < ribs; k++) panels += `<path d="M${P(a0 + k * step, inner)}L${P(a0 + k * step, r)}" stroke="#7a5a1e" stroke-opacity=".35" stroke-width=".8"/>`;
   for (let k = 0; k <= ribs; k++) sticks += `<path d="M${cx} ${cy}L${P(a0 + k * step, inner)}"/>`;
   const arc = (rr) => `M${P(a0, rr)}A${rr} ${rr} 0 0 1 ${P(a1, rr)}`;
   return `<g>${panels}
@@ -208,6 +212,26 @@ function tassel(x, y, len, col = C.crimson, sway = true) {
 }
 const SWAY_CSS = '.sway{animation:sway 4.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}';
 
+// ---------------------------------------------------------------- scenery
+// snowy hills as two faint layers: a pale far ridge and a brighter near one
+function hills(W, base, op = 1, between = '', k = 1) {
+  const far = [[0, -50], [.08, -78], [.15, -60], [.23, -96], [.31, -64], [.4, -86], [.47, -58], [.56, -92], [.64, -66], [.73, -100], [.82, -70], [.9, -88], [1, -62]];
+  const near = [[0, -26], [.1, -50], [.2, -30], [.28, -54], [.38, -26], [.48, -46], [.58, -22], [.68, -48], [.78, -28], [.88, -50], [1, -30]];
+  const path = pts => `M0 ${base}` + pts.map(([t, dy]) => `L${(t * W).toFixed(0)} ${base + dy}`).join('') + `V${base}Z`;
+  return `<g opacity="${op}"><path d="${path(far)}" fill="#c8dcff" fill-opacity="${(.1 * k).toFixed(2)}"/>${between}<path d="${path(near)}" fill="#e6f0ff" fill-opacity="${(.15 * k).toFixed(2)}"/></g>`;
+}
+
+// a small torii standing on a ridge
+const toriiSil = (x, y, s, col = '#eef5ff', op = .4) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${col}" opacity="${op}">
+  <path d="M-16 -22Q0 -26 16 -22L15 -19Q0 -22 -15 -19Z"/><rect x="-13" y="-15" width="26" height="2.4"/>
+  <rect x="-11" y="-19" width="3" height="19"/><rect x="8" y="-19" width="3" height="19"/></g>`;
+
+// a heron in flight, as a pale silhouette
+const heron = (x, y, s, dir = 1, op = .5) => `<g transform="translate(${x} ${y}) scale(${s * dir} ${s})" fill="#eef5ff" opacity="${op}">
+  <path d="M-18 2Q-4 -2 10 0L22 -3L10 2Q-4 4 -18 2Z"/>
+  <path d="M-4 0Q-10 -18 -28 -22Q-12 -10 2 -1Z"/><path d="M0 0Q8 -16 26 -20Q10 -8 4 0Z"/>
+  <path d="M-18 2L-32 6" stroke="#eef5ff" stroke-width="1.2"/></g>`;
+
 // ---------------------------------------------------------------- header
 function header(content) {
   const rnd = rng(7);
@@ -229,6 +253,7 @@ function header(content) {
     <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25348a"/><stop offset="1" stop-color="#5d7cc9"/></linearGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="${C.ice2}" stop-opacity=".55"/><stop offset="1" stop-color="${C.ice2}" stop-opacity="0"/></radialGradient>
     <clipPath id="frame"><rect width="${W}" height="${H}" rx="16"/></clipPath>
+    <filter id="mist" x="-30%" y="-400%" width="160%" height="900%"><feGaussianBlur stdDeviation="11"/></filter>
     <clipPath id="win"><circle cx="${wx}" cy="${wy}" r="${R}"/></clipPath>
     ${seigaiha('sg', '#6f93d6', '#141c4c', 18)}
   </defs>
@@ -238,6 +263,15 @@ function header(content) {
   ${Array.from({ length: 55 }, () => `<circle class="tw" cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 360).toFixed(0)}" r="${(rnd() * 1.2 + .3).toFixed(1)}" fill="${C.ice2}" style="animation-delay:${(rnd() * 4).toFixed(1)}s"/>`).join('')}
   ${burst(190, 92, 68, C.pink, 0)}${burst(500, 58, 46, C.ice, 1.2)}${burst(1110, 70, 52, C.gold2, 2.1)}${burst(700, 150, 34, C.sakura, .7)}
 
+  <!-- distant snowy hills, drifting clouds, a torii on the ridge and herons in flight -->
+  ${hills(W, 398, 1, toriiSil(598, 360, 2.7, '#eef5ff', .28) + `<g filter="url(#mist)" fill="#eef5ff"><ellipse cx="600" cy="384" rx="640" ry="9" opacity=".22"/><ellipse cx="300" cy="388" rx="300" ry="6" opacity=".14"/><ellipse cx="900" cy="378" rx="300" ry="7" opacity=".16"/><ellipse cx="598" cy="360" rx="280" ry="14" opacity=".14"/><ellipse cx="598" cy="358" rx="200" ry="15" opacity=".2"/><ellipse cx="598" cy="356" rx="140" ry="16" opacity=".26"/><ellipse cx="598" cy="354" rx="95" ry="17" opacity=".34"/><ellipse cx="598" cy="350" rx="62" ry="14" opacity=".34"/></g>`)}
+  <!-- low mist drifting along the foot of the hills -->
+  <g filter="url(#mist)" fill="#e6f0ff">
+    <ellipse cx="590" cy="372" rx="150" ry="9" opacity=".2"/><ellipse cx="420" cy="386" rx="190" ry="8" opacity=".14"/>
+    <ellipse cx="720" cy="384" rx="130" ry="7" opacity=".14"/><ellipse cx="180" cy="380" rx="160" ry="7" opacity=".1"/>
+  </g>
+  ${cloud(250, 58, .9, .16)}${cloud(640, 230, 1.1, .14)}
+  ${heron(612, 92, .8, 1, .45)}${heron(648, 112, .55, 1, .35)}
   <!-- round shoji window with the moon -->
   <g clip-path="url(#win)">
     <rect x="${wx - R}" y="${wy - R}" width="${2 * R}" height="${2 * R}" fill="url(#winSky)"/>
@@ -288,10 +322,24 @@ const heading = (i) => `
     ${seigaiha('sg', '#5470c0', '#1e2b68', 12, 1)}
     <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
     <mask id="m"><rect x="480" y="10" width="310" height="76" fill="url(#fade)"/></mask>
+    <!-- the left side mirrors the waves on the right: small camellias and snowflakes, fading inward -->
+    <radialGradient id="flkGlow"><stop offset="0" stop-color="#dff2ff" stop-opacity=".55"/><stop offset="1" stop-color="#dff2ff" stop-opacity="0"/></radialGradient>
+    <pattern id="flk" width="96" height="76" patternUnits="userSpaceOnUse">
+      <!-- miniatures of the glowing ice camellia on Ayaka's card, scattered at odd sizes and angles -->
+      ${[[12, 14, .2, -12], [52, 8, .14, 20], [78, 30, .22, 8], [30, 44, .16, -28], [64, 62, .19, 35], [8, 66, .12, 15]].map(([fx, fy, fs, rot]) => `<circle cx="${fx}" cy="${fy - 3}" r="${(fs * 45).toFixed(1)}" fill="url(#flkGlow)"/>
+      <g transform="translate(${fx} ${fy}) rotate(${rot}) scale(${fs})">
+        ${[-70, -35, 0, 35, 70].map(a => `<ellipse cy="-20" rx="22" ry="28" transform="rotate(${a})" fill="#e8f4ff" fill-opacity=".45" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>`).join('')}
+        ${[-50, -15, 20, 55].map(a => `<ellipse cy="-14" rx="15" ry="20" transform="rotate(${a})" fill="#f6fbff" fill-opacity=".6" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>`).join('')}
+        <circle cy="-14" r="7" fill="#dff2ff"/></g>`).join('')}
+      ${[[36, 18, 3.6, 0], [88, 8, 2.6, 20], [20, 32, 2.4, 10], [90, 52, 3.2, 35], [46, 68, 2.8, 5], [70, 44, 2, 25]].map(([sx, sy, sr, rot]) => `<g transform="translate(${sx} ${sy}) rotate(${rot})" stroke="#9fc4ff" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0 -${sr}V${sr}M-${(sr * .33).toFixed(2)} -${(sr * .72).toFixed(2)}L0 -${(sr * .45).toFixed(2)}L${(sr * .33).toFixed(2)} -${(sr * .72).toFixed(2)}"/>`).join('')}</g>`).join('')}
+    </pattern>
+    <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="mL"><rect x="10" y="10" width="310" height="76" fill="url(#fadeL)"/></mask>
   </defs>
   <style>${SWAY_CSS}</style>
   <rect x="1" y="1" width="798" height="94" rx="10" fill="url(#lq)" stroke="${C.gold}" stroke-width="1.5"/>
   <rect x="480" y="10" width="310" height="76" fill="url(#sg)" mask="url(#m)"/>
+  <rect x="10" y="10" width="310" height="76" fill="url(#flk)" mask="url(#mL)"/>
   <rect x="9" y="9" width="782" height="78" rx="6" fill="none" stroke="${C.gold}" stroke-opacity=".4"/>
   ${tassel(54, 9, 8)}
   ${kamon(752, 48, 24, C.ice)}
@@ -317,12 +365,17 @@ function footer() {
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NAVY_LO}"/><stop offset="1" stop-color="${NAVY_HI}"/></linearGradient>
     <clipPath id="frame"><rect width="1200" height="150" rx="14"/></clipPath>
+    <filter id="mist" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
     ${seigaiha('sg', '#7a96dc', NAVY_LO, 14)}
   </defs>
   <style>${FW_CSS}${pt.css}</style>
   <g clip-path="url(#frame)">
     <rect width="1200" height="150" fill="url(#sky)"/>
     ${burst(150, 56, 40, C.pink, 0)}${burst(1050, 50, 44, C.ice, 1.6)}${burst(880, 40, 26, C.gold2, .8)}
+    ${cloud(320, 34, .8, .14)}${cloud(820, 92, .9, .12)}${cloud(80, 104, .8, .1)}
+    <g transform="translate(0 61) scale(1 .5)">${hills(1200, 122)}</g>
+    <g filter="url(#mist)" fill="#eef5ff"><ellipse cx="600" cy="120" rx="620" ry="6" opacity=".2"/><ellipse cx="260" cy="116" rx="220" ry="5" opacity=".14"/><ellipse cx="960" cy="116" rx="220" ry="5" opacity=".14"/></g>
+    ${heron(420, 38, .55, -1, .4)}${heron(452, 52, .4, -1, .32)}
     ${kamon(600, 30, 16, C.gold)}
     <text x="600" y="78" text-anchor="middle" font-family="${SERIF}" font-size="21" font-style="italic" fill="${C.frost}">Until the next festival — may the snow fall gently on your code.</text>
     <text x="600" y="104" text-anchor="middle" font-size="12" letter-spacing="4" fill="${C.ice}" fill-opacity=".8"><tspan font-family="${JP}">また会いましょう</tspan><tspan font-family="${SANS}"> · TO BE CONTINUED</tspan></text>
@@ -580,6 +633,82 @@ function statusRibbon(p) {
   </g></g>`;
 }
 
+// ---------------------------------------------------------------- card frame silhouettes
+// Each card has its own large, faint silhouette in the frame layer (with the corner clouds and
+// the waves at the foot). The picture covers its middle, so only its edges show around it:
+// wingtips at the sides, a head above, legs or strings in the gap before the nameplate.
+
+// a feathered wing fanning out from (cx, cy); side -1 = left, 1 = right
+function featherWing(cx, cy, side, span) {
+  return Array.from({ length: 8 }, (_, k) => {
+    const ang = -70 + k * 11, len = span * (.5 + k * .065), rad = ang * Math.PI / 180;
+    const mx = cx + side * Math.cos(rad) * len / 2, my = cy + Math.sin(rad) * len / 2;
+    return `<ellipse cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" rx="${(len / 2).toFixed(1)}" ry="${(7 + k * .6).toFixed(1)}" transform="rotate(${(side * ang).toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)})"/>`;
+  }).join('');
+}
+
+const FRAME_ART = {
+  // a dove with its wings spread wide
+  // a great crescent moon behind the picture, stars, and two small doves in the margins
+  moons: () => `<mask id="frameMoon"><rect x="-20" y="-20" width="280" height="440" fill="#fff"/><circle cx="160" cy="150" r="150" fill="#000"/></mask>
+    <circle cx="120" cy="190" r="170" mask="url(#frameMoon)"/>
+    ${[[30, 30, 3], [214, 70, 2.4], [16, 210, 2.6], [226, 280, 3], [200, 24, 2]].map(([x, y, r]) => `<path transform="translate(${x} ${y})" d="M0 -${r * 2}L${r * .5} -${r * .5}L${r * 2} 0L${r * .5} ${r * .5}L0 ${r * 2}L-${r * .5} ${r * .5}L-${r * 2} 0L-${r * .5} -${r * .5}Z" fill-opacity=".9"/>`).join('')}
+    <g transform="translate(222 140) scale(.8)"><path d="M-2 0Q-8 -14 -20 -18Q-10 -6 4 -1Z"/><path d="M-12 3Q-2 -2 8 0Q12 1 14 -2L18 0L14 2Q10 7 0 7Q-6 7 -12 3Z"/></g>
+    <g transform="translate(18 300) scale(-.7 .7)"><path d="M-2 0Q-8 -14 -20 -18Q-10 -6 4 -1Z"/><path d="M-12 3Q-2 -2 8 0Q12 1 14 -2L18 0L14 2Q10 7 0 7Q-6 7 -12 3Z"/></g>`,
+  // a great holographic gear ringing the picture
+  teatime: () => {
+    const teeth = Array.from({ length: 64 }, (_, k) => {
+      const t = k / 64 * Math.PI * 2, r = (k % 4 === 1 || k % 4 === 2) ? 152 : 138;
+      return `${k ? 'L' : 'M'}${(120 + Math.cos(t) * r).toFixed(1)} ${(186 + Math.sin(t) * r).toFixed(1)}`;
+    }).join('');
+    return `<path d="${teeth}Z" fill="none" stroke-width="6"/><circle cx="120" cy="186" r="124" fill="none" stroke-width="2"/>
+      <path d="M120 20L134 172L286 186L134 200L120 352L106 200L-46 186L106 172Z" fill-opacity=".5"/>`;
+  },
+  // angel wings with a halo above
+  halo: () => `${featherWing(110, 170, -1, 160)}${featherWing(130, 170, 1, 160)}
+    <ellipse cx="120" cy="30" rx="58" ry="9" fill="none" stroke-width="3"/><ellipse cx="124" cy="26" rx="50" ry="7" fill="none" stroke-width="1.4"/>`,
+  // a flying heron: wide wings, long neck up to the right, legs trailing down
+  rain: () => `${featherWing(104, 176, -1, 170)}${featherWing(130, 170, 1, 150)}
+    <ellipse cx="118" cy="182" rx="26" ry="16" transform="rotate(-25 118 182)"/>
+    <path d="M136 170C156 136 168 92 196 54C206 40 218 32 226 34L224 42C216 40 208 46 202 56C178 96 164 142 146 178Z"/>
+    <circle cx="224" cy="36" r="7"/><path d="M228 32L252 24L230 40Z"/>
+    <path d="M108 194C86 240 50 286 14 330M116 196C96 244 62 292 26 336" fill="none" stroke-width="3.2"/>`,
+  // curling waves rising on both sides, droplets above
+  // pastries and tea peeking out around the picture
+  verdict: () => {
+    const cake = (x, y, s, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-12 8H12V-2L-12 -8Z"/><path d="M-12 -8L12 -2" stroke-width="2.4"/><circle cx="6" cy="-7" r="3"/></g>`;
+    const macaron = (x, y, s, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><ellipse cy="-4" rx="12" ry="5"/><rect x="-11" y="-2" width="22" height="3" fill-opacity=".5"/><ellipse cy="4" rx="12" ry="5"/></g>`;
+    const pudding = (x, y, s, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-10 8H10L7 -5H-7Z"/><path d="M-7 -5H7Q6 -10 0 -10Q-6 -10 -7 -5Z" fill-opacity=".7"/><ellipse cy="9" rx="14" ry="2.6"/></g>`;
+    const cup = (x, y, s, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-10 -6H10Q9 8 0 10Q-9 8 -10 -6Z"/><path d="M9 -3C15 -3 15 5 8 5" fill="none" stroke-width="2.4"/><ellipse cy="12" rx="14" ry="2.4"/></g>`;
+    return `${cake(24, 34, 1.1, -14)}${macaron(216, 30, 1, 12)}${pudding(14, 140, 1, 8)}${cup(226, 120, 1, -6)}
+      ${macaron(12, 250, .9, -20)}${cake(228, 230, 1, 18)}${cup(16, 330, .9, 6)}${pudding(224, 330, .9, -8)}`;
+  },
+  // a marionette control bar above, its strings falling down both sides
+  // machinery: big gears at the corners, riveted pipes down the sides, a piston below
+  marionette: () => {
+    const gear = (x, y, r, n) => {
+      const pts = Array.from({ length: n * 4 }, (_, k) => {
+        const t = k / (n * 4) * Math.PI * 2, rr = (k % 4 === 1 || k % 4 === 2) ? r : r * .82;
+        return `${k ? 'L' : 'M'}${(x + Math.cos(t) * rr).toFixed(1)} ${(y + Math.sin(t) * rr).toFixed(1)}`;
+      }).join('');
+      return `<path d="${pts}Z"/><circle cx="${x}" cy="${y}" r="${(r * .32).toFixed(1)}" fill="#141a3e" fill-opacity=".6"/>`;
+    };
+    const rivets = x => Array.from({ length: 9 }, (_, k) => `<circle cx="${x}" cy="${80 + k * 28}" r="2.2"/>`).join('');
+    return `${gear(20, 26, 30, 10)}${gear(222, 34, 24, 9)}${gear(14, 336, 26, 9)}
+      <rect x="11" y="60" width="9" height="270" rx="3" fill-opacity=".5"/><rect x="220" y="70" width="9" height="260" rx="3" fill-opacity=".5"/>
+      ${rivets(15.5)}${rivets(224.5)}
+      <rect x="206" y="318" width="22" height="10" rx="2"/><rect x="212" y="328" width="10" height="26"/><rect x="204" y="352" width="26" height="6" rx="2"/>`;
+  },
+  // a wind-up key above, bolts on either side
+  workshop: () => `<ellipse cx="96" cy="22" rx="22" ry="14" fill="none" stroke-width="7"/><ellipse cx="144" cy="22" rx="22" ry="14" fill="none" stroke-width="7"/>
+    <rect x="114" y="18" width="12" height="44"/>
+    ${[[16, 110, 20], [224, 150, -15], [14, 250, -10], [226, 290, 25]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-16 -16H16L20 -8L16 0H-16L-20 -8Z"/><rect x="-7" y="0" width="14" height="44"/></g>`).join('')}`,
+};
+
+const frameArt = f => FRAME_ART[f.scene]
+  ? `<g clip-path="url(#cardClip)" fill="${f.light}" stroke="${f.light}" fill-opacity=".3" stroke-opacity=".4">${FRAME_ART[f.scene]()}</g>`
+  : '';
+
 // the epithet above a card's picture: one line when it fits, otherwise two smaller lines
 function epithetLabel(epithet) {
   const text = epithet.toUpperCase();
@@ -610,9 +739,14 @@ function card(p, f, i) {
   <defs><clipPath id="sc"><rect x="22" y="48" width="196" height="266" rx="6"/></clipPath>
     <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NAVY_HI}"/><stop offset="1" stop-color="${NAVY_LO}"/></linearGradient>
     <clipPath id="cardClip"><rect x="1" y="1" width="238" height="398" rx="10"/></clipPath>
+    ${seigaiha('cardSg', '#4a64b4', NAVY_LO, 8, .8)}
+    <clipPath id="cardFoot"><rect x="10" y="360" width="220" height="30" rx="5"/></clipPath>
     <linearGradient id="spk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
   <style>${pt.css}${SWAY_CSS}</style>
   <rect x="1" y="1" width="238" height="398" rx="10" fill="url(#cardBg)" stroke="${C.gold}" stroke-width="2"/>
+  ${frameArt(f)}
+  <g clip-path="url(#cardClip)">${cloud(26, 22, .34, .2)}${cloud(214, 26, .3, .18)}</g>
+  <rect x="10" y="360" width="220" height="30" fill="url(#cardSg)" opacity=".35" clip-path="url(#cardFoot)"/>
   <rect x="9" y="9" width="222" height="382" rx="6" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
   ${epithetLabel(f.epithet)}
   <g clip-path="url(#sc)">${SCENES[f.scene]()}<g transform="translate(22 42)">${pt.els}</g></g>
@@ -1197,6 +1331,7 @@ const records = {
   font: SANS,
   markFont: JP,
   panel: NAVY_LO, panel2: NAVY_HI, line: '#4255a6', line2: C.gold,
+  panelGradient: [[0, '#0d1745'], [.55, '#1f3d8c'], [1, '#4f86d4']],
   ink: C.ink, muted: C.muted,
   stroke: '#8cc8ff', area: '#8cc8ff', peak: C.pink,
   heat: ['#2c3b80', '#3557a0', '#4a80c4', '#78b2ea', '#c6e4ff'],
@@ -1228,7 +1363,7 @@ const records = {
     </g></g>`,
   backdrop: (W, H) => {
     const rnd = rng(17);
-    return `<g>${Array.from({ length: 40 }, () => `<circle cx="${(20 + rnd() * (W - 40)).toFixed(0)}" cy="${(20 + rnd() * (H - 40)).toFixed(0)}" r="${(rnd() * .9 + .3).toFixed(1)}" fill="${C.ice2}" opacity="${(.15 + rnd() * .35).toFixed(2)}"/>`).join('')}</g>
+    return `${hills(W, H - 12, 1, '', 2.2)}${cloud(330, 180, 1.5, .09)}${cloud(640, 215, 1.2, .08)}${cloud(110, 160, 1, .07)}<g>${Array.from({ length: 40 }, () => `<circle cx="${(20 + rnd() * (W - 40)).toFixed(0)}" cy="${(20 + rnd() * (H - 40)).toFixed(0)}" r="${(rnd() * .9 + .3).toFixed(1)}" fill="${C.ice2}" opacity="${(.15 + rnd() * .35).toFixed(2)}"/>`).join('')}</g>
     <circle cx="200" cy="116" r="22" fill="${C.ice2}" opacity=".08"/>
     <mask id="moonCut"><circle cx="200" cy="116" r="8" fill="#fff"/><circle cx="204" cy="113" r="7" fill="#000"/></mask>
     <circle cx="200" cy="116" r="8" fill="${C.frost}" mask="url(#moonCut)"/>`;
@@ -1240,6 +1375,7 @@ const records = {
 
   // the ranks: each card an omamori charm on a cord, ringed by a branch of plum in bloom,
   // or holding a closed bud where the rank is not yet reached
+  ranksBackdrop: (W, H) => `${hills(W, H - 10, 1, '', 2.6)}${cloud(140, 30, .8, .1)}${cloud(520, 24, .9, .09)}${cloud(700, 200, .8, .08)}`,
   rankCard: ({ x, y, cw, ch, mx, my, rank, reached, title, caption, prog }) => {
     const col = reached ? rank.col : '#5d6db0';
     const bx0 = x + 12, bx1 = x + cw - 12, top = y + 18, bot = y + ch - 2;
