@@ -13,9 +13,10 @@
     <circle cx="92" cy="80" r="2" fill="#e0b12a"/><circle cx="148" cy="80" r="2" fill="#e0b12a"/>
     <circle cx="120" cy="205" r="70" fill="none" stroke="#e0b12a" stroke-opacity=".35" stroke-width="1.4"/>
     <circle cx="120" cy="205" r="58" fill="#f3eee2" stroke="#e0b12a" stroke-opacity=".6"/>
-    <g transform="translate(120 205) scale(1.7)"><g fill="#e0b12a"><ellipse cx="-12" cy="16" rx="8" ry="6" transform="rotate(-20 -12 16)"/>
-         <ellipse cx="14" cy="10" rx="8" ry="6" transform="rotate(-20 14 10)"/></g>
-         <path d="M-5 14V-20L21 -26V8M-5 -12L21 -18" fill="none" stroke="#e0b12a" stroke-width="3"/></g>
+    <g transform="translate(120 205) scale(1.7)"><g fill="#e0b12a"><path d="M-8 -16C-16 -26 -26 -26 -30 -24C-24 -20 -18 -16 -8 -10Z"/><path d="M8 -16C16 -26 26 -26 30 -24C24 -20 18 -16 8 -10Z"/>
+         <rect x="-7" y="-28" width="14" height="22" rx="7"/></g>
+         <path d="M-5 -21H5M-5 -16H5M-5 -11H5" stroke="#f3eee2" stroke-width="1.4"/>
+         <path d="M0 -6V20M0 20L-10 28M0 20L10 28" fill="none" stroke="#e0b12a" stroke-width="3" stroke-linecap="round"/></g>
     <path d="M34 300Q80 284 120 296Q160 308 206 292V318H34Z" fill="#e0b12a" opacity=".85"/>
   </g>
   

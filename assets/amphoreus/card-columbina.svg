@@ -13,9 +13,12 @@
     <circle cx="92" cy="80" r="2" fill="#7e5fae"/><circle cx="148" cy="80" r="2" fill="#7e5fae"/>
     <circle cx="120" cy="205" r="70" fill="none" stroke="#7e5fae" stroke-opacity=".35" stroke-width="1.4"/>
     <circle cx="120" cy="205" r="58" fill="#f3eee2" stroke="#7e5fae" stroke-opacity=".6"/>
-    <g transform="translate(120 205) scale(1.7)"><mask id="m"><circle r="24" fill="#fff"/><circle cx="11" cy="-8" r="20" fill="#000"/></mask>
-         <circle r="24" fill="#7e5fae" mask="url(#m)"/>
-         <path d="M14 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#7e5fae"/></g>
+    <g transform="translate(120 205) scale(1.7)"><g fill="#7e5fae">
+         <path d="M0 -28A7 7 0 0 1 0 -14A3.5 7 0 0 0 0 -28Z"/>
+         <path d="M0 -14A7 7 0 0 1 0 0Z"/>
+         <path d="M0 0A7 7 0 0 1 0 14A3.5 7 0 0 1 0 0Z"/>
+         <circle cy="21" r="7"/></g>
+         <g fill="none" stroke="#7e5fae" stroke-width="1.2"><circle cy="-21" r="7"/><circle cy="-7" r="7"/><circle cy="7" r="7"/><circle cy="21" r="7"/></g></g>
     <path d="M34 300Q80 284 120 296Q160 308 206 292V318H34Z" fill="#7e5fae" opacity=".85"/>
   </g>
   

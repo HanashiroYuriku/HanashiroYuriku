@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 256" width="800" height="256" role="img" aria-label="Dear Trailblazer, Let's discuss backend architecture, Go development, or potential opportunities! Open any file below to reach me. — Hanashiro Yuriku (花城優莉玖)">
+  <defs><radialGradient id="parch" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#f7f0de"/><stop offset=".8" stop-color="#ecdfc0"/><stop offset="1" stop-color="#d9c59a"/></radialGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".4"/></filter></defs>
+    <g filter="url(#sh)"><path d="M110 16Q300 8 500 14T692 14Q698 128 690 242Q500 250 300 244T108 244Q102 128 110 16Z" fill="url(#parch)"/></g>
+    <rect x="124" y="30" width="552" height="196" rx="4" fill="none" stroke="#b9aa8c" stroke-opacity=".6"/>
+  <path d="M140 100H650" stroke="#cdbfa4" stroke-opacity=".5"/><path d="M140 138H650" stroke="#cdbfa4" stroke-opacity=".5"/><path d="M140 176H650" stroke="#cdbfa4" stroke-opacity=".5"/><path d="M140 214H650" stroke="#cdbfa4" stroke-opacity=".5"/>
+  <path d="M560 46H648" stroke="#b9aa8c"/><path d="M656 40l6 6-6 6-6-6z" fill="#c0693a"/>
+  <text x="150" y="52" font-family="'Segoe Script','Snell Roundhand','Brush Script MT','Lucida Handwriting',cursive" font-size="20" fill="#3a2a1e" fill-opacity=".85">Dear Trailblazer,</text>
+  <text x="150" y="92" font-family="'Segoe Script','Snell Roundhand','Brush Script MT','Lucida Handwriting',cursive" font-size="22" fill="#3a2a1e">Let's discuss backend architecture, Go</text>
+  <text x="150" y="130" font-family="'Segoe Script','Snell Roundhand','Brush Script MT','Lucida Handwriting',cursive" font-size="22" fill="#3a2a1e">development, or potential opportunities!</text>
+  <text x="150" y="166" font-family="'Segoe Script','Snell Roundhand','Brush Script MT','Lucida Handwriting',cursive" font-size="16" fill="#3a2a1e" fill-opacity=".75">Open any file below to reach me.</text>
+  <text x="520" y="212" text-anchor="end" font-family="'Segoe Script','Snell Roundhand','Brush Script MT','Lucida Handwriting',cursive" font-size="21" fill="#3a2a1e">— Hanashiro Yuriku</text>
+  <text x="532" y="212" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" letter-spacing="1" fill="#3a2a1e">花城優莉玖</text>
+  <g transform="translate(652 204)">
+    <path d="M0 -19C8 -21 16 -14 18 -6C22 2 16 12 8 16C0 21 -10 18 -15 11C-21 3 -18 -9 -10 -15C-6 -18 -3 -19 0 -19Z" fill="#a8263c"/>
+    <circle r="12" fill="#c43b4e" stroke="#7e1a2a"/>
+    <path d="M-7 0C-7 -3.5 -1.75 -3.5 0 0C1.75 3.5 7 3.5 7 0C7 -3.5 1.75 -3.5 0 0C-1.75 3.5 -7 3.5 -7 0Z" fill="none" stroke="#f6d9dc" stroke-width="1.6"/></g>
+</svg>

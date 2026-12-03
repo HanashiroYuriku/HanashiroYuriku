@@ -31,9 +31,9 @@
   <text x="95" y="65" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第参番</text>
 
   <!-- writing on the wood -->
-  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Robin <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#7a5530">· Warbler in Bloom</tspan></text>
+  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Robin <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#7a5530">· The Halovian Singer of Penacony</tspan></text>
   <text x="194" y="64" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">A sleek Terminal User Interface (TUI) lyrics player built for the command line.</text>
-  <text x="194" y="86" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#c2456f">Go · Bubble Tea</text>
+  <text x="194" y="86" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#7a4fc0">Go · Bubble Tea</text>
 
   <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
   <g transform="translate(724 57) rotate(-6)">

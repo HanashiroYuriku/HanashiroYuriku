@@ -3,7 +3,9 @@
 // with the moon, a folding fan, fireworks, falling sakura and seigaiha waves.
 // Projects are hanafuda-style flower cards; contacts are sealed letters under the sakura.
 // All artwork here is original: no game art, logos or crests are reproduced.
-const { esc, wrap, rng, md } = require('../lib');
+const { esc, wrap, rng } = require('../lib');
+const { prologuePanel, prologueAlt } = require('../prologue');
+const { letterPanel } = require('../letter');
 
 const SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif";
 const SERIF = "Georgia,'Times New Roman',serif";
@@ -18,13 +20,13 @@ const C = {
 
 // per-project hanafuda card: col = plaque/bar colour, light = text colour on navy
 const FLAVOR = {
-  columbina: { epithet: 'Moon over Susuki', col: '#5a4aa8', light: '#c3b8ff', scene: 'moon' },
-  furina: { epithet: 'Waves of Seigaiha', col: '#2f5fb0', light: '#8cc8ff', scene: 'waves' },
-  robin: { epithet: 'Warbler in Bloom', col: '#c2456f', light: '#f6a6c1', scene: 'warbler' },
-  ayaka: { epithet: 'Camellia in Snow', col: C.crimson, light: '#ff9aab', scene: 'camellia' },
-  sandrone: { epithet: 'Maples over the Stream', col: '#c0532a', light: '#ffb08a', scene: 'maple' },
-  pulonia: { epithet: 'Paulownia in Bloom', col: '#2f7f6f', light: '#8fe0cc', scene: 'paulownia' },
-  aino: { epithet: 'Iris by the Bridge', col: '#4f7f3a', light: '#b5e08f', scene: 'iris' },
+  columbina: { epithet: 'The Damselette - Kuutar', col: '#33307a', light: '#b8b2ff', scene: 'moons', fall: 'white' },
+  furina: { epithet: 'Regina of All Waters, Kindreds, Peoples and Laws', col: '#2a7fc4', light: '#8fd0ff', scene: 'verdict', fall: 'water' },
+  robin: { epithet: 'The Halovian Singer of Penacony', col: '#7a4fc0', light: '#cdb0ff', scene: 'halo', fall: 'sparkle' },
+  ayaka: { epithet: 'Shirasagi Himegimi', col: '#9fd3f5', onCol: '#13306b', ink: '#2a6fb0', light: '#9fd3f5', scene: 'rain' },
+  sandrone: { epithet: 'Marionette Guillotin', col: '#a3262f', light: '#ff9aa6', scene: 'teatime', fall: 'holo' },
+  pulonia: { epithet: 'Clockwork Marionette', col: '#6e1f2a', light: '#e0a0aa', scene: 'marionette', fall: 'hardware' },
+  aino: { epithet: 'Clink-Clank Krumkake', col: '#b5397f', light: '#ffb3cf', scene: 'workshop', fall: 'macaron' },
 };
 const WIP = p => p.status === 'wip';
 const FALLBACK = Object.values(FLAVOR);
@@ -33,25 +35,83 @@ const KANJI = ['壱', '弐', '参', '肆', '伍', '陸', '漆', '捌', '玖', '�
 const CHAPTER = ['第一章', '第二章', '第三章', '第四章', '第五章'];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 
+// the handle's kanji, set beside the handle
+const kanjiTag = (content, size) => content.userKanji
+  ? `<tspan font-family="${JP}" font-style="normal" font-size="${size}" fill-opacity=".85">  ${esc(content.userKanji)}</tspan>` : '';
+
 // ---------------------------------------------------------------- motifs
 const PETAL = 'M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 -9 -2 -10Z';
 
-// sakura petals drifting down; negative delays so they are already mid-air on load
-function petals(rnd, n, w, h, cols = [C.sakura, C.pink, '#ffe1ea']) {
-  const css = `.fall{animation:fall linear infinite}@keyframes fall{from{transform:translate(0,-24px) rotate(0)}to{transform:translate(-140px,${h + 24}px) rotate(560deg)}}`;
+// things drifting down (sakura petals unless told otherwise); negative delays so they are
+// already mid-air on load. opts: shape(col) draws one item around 0,0; spin turns it as it
+// falls; drift is the sideways travel; slow/fast is the range of seconds per fall.
+function petals(rnd, n, w, h, cols = [C.sakura, C.pink, '#ffe1ea'], opts = {}) {
+  const { shape = col => `<path d="${PETAL}" fill="${col}" opacity=".9"/>`, spin = true, drift = -140, slow = 18, fast = 9 } = opts;
+  const name = spin ? 'fall' : 'drip';
+  const css = `.${name}{animation:${name} linear infinite}@keyframes ${name}{from{transform:translate(0,-24px)${spin ? ' rotate(0)' : ''}}to{transform:translate(${drift}px,${h + 24}px)${spin ? ' rotate(560deg)' : ''}}}`;
   const els = Array.from({ length: n }, () => {
-    const x = (rnd() * (w + 140)).toFixed(0), dur = (9 + rnd() * 9).toFixed(1), del = (-rnd() * 18).toFixed(1);
+    const x = (rnd() * (w - drift)).toFixed(0), dur = (fast + rnd() * (slow - fast)).toFixed(1), del = (-rnd() * slow).toFixed(1);
     const s = (.55 + rnd() * .6).toFixed(2), col = cols[Math.floor(rnd() * cols.length)];
-    return `<g transform="translate(${x} 0)"><g class="fall" style="animation-duration:${dur}s;animation-delay:${del}s"><path d="${PETAL}" transform="scale(${s})" fill="${col}" opacity=".9"/></g></g>`;
+    return `<g transform="translate(${x} 0)"><g class="${name}" style="animation-duration:${dur}s;animation-delay:${del}s"><g transform="scale(${s})">${shape(col)}</g></g></g>`;
   }).join('');
   return { css, els };
 }
 
-// original emblem: a six-armed snowflake around a small five-petal blossom
-function crest(cx, cy, r, col, w = 1.6) {
-  const arms = [0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a})"><path d="M0 ${-r * .42}V${-r * .92}M${-r * .17} ${-r * .74}L0 ${-r * .6}L${r * .17} ${-r * .74}"/></g>`).join('');
-  const petal = [0, 72, 144, 216, 288].map(a => `<ellipse cy="${-r * .2}" rx="${r * .12}" ry="${r * .2}" transform="rotate(${a})"/>`).join('');
-  return `<g transform="translate(${cx} ${cy})"><g fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round">${arms}<circle r="${r}" stroke-opacity=".55"/></g><g fill="${col}">${petal}</g><circle r="${r * .07}" fill="${C.night}"/></g>`;
+// what falls over each hanafuda card
+const HARDWARE = [
+  col => `<path d="M8 0L4 6.9H-4L-8 0L-4 -6.9H4Z" fill="${col}" stroke="#6f7892" stroke-width="1"/><circle r="3.2" fill="#6f7892" opacity=".6"/>`,
+  col => `<circle r="7.5" fill="${col}" stroke="#6f7892" stroke-width="1"/><path d="M-4 0H4M0 -4V4" stroke="#6f7892" stroke-width="1.8" stroke-linecap="round"/>`,
+  col => `<path d="${Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2, r = (k % 3 === 0) ? 6 : 8; return `${k ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join('')}Z" fill="${col}" stroke="#6f7892" stroke-width="1"/><circle r="2.6" fill="#6f7892" opacity=".6"/>`,
+];
+let hwPick = 0;
+
+// a see-through, glowing light-blue gear: a toothed ring with a four-pointed star at its heart
+function holoGear(x, y, r, rot = 0, glow = true) {
+  const teeth = Array.from({ length: 48 }, (_, k) => {
+    const a = k / 48 * Math.PI * 2, rr = (k % 4 === 1 || k % 4 === 2) ? r : r * .86;
+    return `${k ? 'L' : 'M'}${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)}`;
+  }).join('');
+  const star = `M0 ${-r * 1.3}L${r * .2} ${-r * .2}L${r * 1.3} 0L${r * .2} ${r * .2}L0 ${r * 1.3}L${-r * .2} ${r * .2}L${-r * 1.3} 0L${-r * .2} ${-r * .2}Z`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">
+    ${glow ? `<circle r="${r * 1.7}" fill="#5fd0ff" opacity=".14"/>` : ''}
+    <path d="${teeth}Z" fill="#5fd0ff" fill-opacity=".18" stroke="#8fe8ff" stroke-width="${Math.max(1, r * .08).toFixed(1)}"/>
+    <circle r="${r * .62}" fill="none" stroke="#8fe8ff" stroke-opacity=".8" stroke-width="${Math.max(.8, r * .05).toFixed(1)}"/>
+    <path d="${star}" transform="rotate(45)" fill="#bff3ff" fill-opacity=".35" stroke="#d6f8ff" stroke-width="${Math.max(.8, r * .05).toFixed(1)}"/>
+    <circle r="${r * .14}" fill="#e6fbff"/>
+  </g>`;
+}
+const FALLS = {
+  sakura: { n: 4 },
+  white: { n: 5, cols: ['#ffffff', '#eef3ff', '#dfe8ff'] },
+  sparkle: { n: 6, cols: ['url(#spk)'], opts: { shape: col => `<path d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="${col}"/>`, drift: -40 } },
+  hardware: { n: 5, cols: ['#d4dae6', '#e2c98a', '#b8c0d0'], opts: { shape: col => HARDWARE[hwPick++ % HARDWARE.length](col), drift: -60 } },
+  water: { n: 7, cols: ['#cfeeff', '#a9dcff'], opts: { shape: col => `<path d="M0 -8C4 -2 6 1 6 4A6 6 0 1 1 -6 4C-6 1 -4 -2 0 -8Z" fill="${col}" opacity=".85"/>`, spin: false, drift: 0, slow: 6, fast: 3 } },
+  holo: { n: 5, cols: ['#5fd0ff'], opts: { shape: () => holoGear(0, 0, 7, 0, false), drift: -50 } },
+  macaron: { n: 5, cols: ['#9ad0ff', '#f6a6c1'], opts: { shape: col => `<ellipse cy="-3.5" rx="8" ry="3.8" fill="${col}"/><rect x="-7.4" y="-1.6" width="14.8" height="3.2" fill="#fff4e0"/><ellipse cy="3.5" rx="8" ry="3.8" fill="${col}"/>`, drift: -80 } },
+};
+
+// a white dove in flight, facing right (dir = -1 faces left)
+function dove(x, y, s, dir = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s * dir} ${s})">
+    <path d="M-2 0Q-8 -18 -24 -24Q-12 -8 4 -1Z" fill="#e8eeff"/>
+    <path d="M-14 4L-26 -1L-24 6L-27 11L-14 8Z" fill="#fff"/>
+    <path d="M-14 4Q-4 -2 8 0Q14 1 16 -3L21 -1L16 2Q12 9 0 9Q-8 9 -14 4Z" fill="#fff"/>
+    <path d="M2 0Q6 -16 20 -22Q10 -6 9 1Z" fill="#fff"/>
+    <circle cx="14" cy="-1" r="1.1" fill="#1a2560"/>
+  </g>`;
+}
+
+// a white dove perched, wings folded, facing left
+function dovePerched(x, y, s) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M10 2L22 8L20 1Z" fill="#fff"/>
+    <ellipse cx="2" cy="0" rx="13" ry="8" fill="#fff"/>
+    <path d="M-2 -4Q8 -8 16 2Q6 4 -2 -4Z" fill="#e3e8ff"/>
+    <circle cx="-10" cy="-8" r="6" fill="#fff"/>
+    <path d="M-16 -8L-21 -7L-16 -5Z" fill="#f2c84b"/>
+    <circle cx="-11" cy="-9" r="1.1" fill="#2e2470"/>
+    <path d="M-2 8V12M4 8V12" stroke="#f29bbb" stroke-width="1.6"/>
+  </g>`;
 }
 
 // original family-crest style emblem: a double kikkō (tortoiseshell) hexagon around a
@@ -176,7 +236,7 @@ function header(content) {
   ${kamon(126, 106, 15, C.gold)}
   <text x="150" y="112" font-family="${SERIF}" font-size="16" font-style="italic" letter-spacing="2" fill="${C.ice}">「 Frostflake Heron of the Backend 」</text>
   ${nameLines.map((l, i) => `<text x="112" y="${(nameLines.length > 1 ? 180 : 200) + i * 56}" font-family="${SERIF}" font-size="50" font-weight="700" fill="${C.frost}">${esc(l)}</text>`).join('\n  ')}
-  <text x="114" y="282" font-family="${SERIF}" font-size="22" font-style="italic" fill="${C.ice}">${esc(content.user)}</text>
+  <text x="114" y="282" font-family="${SERIF}" font-size="22" font-style="italic" fill="${C.ice}">${esc(content.user)}${kanjiTag(content, 20)}</text>
   <path d="M114 302H300" stroke="${C.gold}" stroke-opacity=".7"/><path d="M308 302l6 -6 6 6 -6 6z" fill="${C.crimson}"/>
   <text x="114" y="334" font-family="${SANS}" font-size="15" font-weight="600" letter-spacing="4" fill="${C.gold2}">${esc(content.role.toUpperCase())}</text>
   <text x="114" y="370" font-family="${SERIF}" font-size="15" font-style="italic" fill="${C.muted}">“Grace in every line, discipline in every layer.”</text>
@@ -250,132 +310,273 @@ function footer() {
 
 // ---------------------------------------------------------------- hanafuda cards
 const SCENES = {
-  moon: () => {
-    const grass = Array.from({ length: 16 }, (_, i) => {
-      const x = 24 + i * 12.5, h = 70 + (i * 37 % 50), lean = (i % 2 ? 1 : -1) * (10 + i % 3 * 6);
-      return `<path d="M${x} 314Q${x + lean * .4} ${314 - h * .6} ${x + lean} ${314 - h}" stroke="#1a1440" stroke-width="3" fill="none"/>
-      <ellipse cx="${x + lean}" cy="${314 - h}" rx="3" ry="9" transform="rotate(${lean} ${x + lean} ${314 - h})" fill="#d9cfa0" opacity=".8"/>`;
-    }).join('');
-    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21184f"/><stop offset="1" stop-color="#6a58b0"/></linearGradient>
-      <radialGradient id="mg"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  moons: () => {
+    // four moons waxing from crescent to full; each is larger and overlaps the one behind it,
+    // so the column comes toward the viewer. Two doves fly past.
+    const moon = (cx, cy, r, phase, k) => {
+      const lit = '#eef3ff';
+      const cut = {
+        crescent: `<circle cx="${cx - r * .45}" cy="${cy - r * .1}" r="${r * .95}" fill="#000"/>`,
+        half: `<rect x="${cx - r}" y="${cy - r}" width="${r}" height="${2 * r}" fill="#000"/>`,
+        gibbous: `<circle cx="${cx - r * 1.55}" cy="${cy}" r="${r * 1.1}" fill="#000"/>`,
+        full: '',
+      }[phase];
+      return `<mask id="mn${k}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/>${cut}</mask>
+        <circle cx="${cx}" cy="${cy}" r="${r * 1.6}" fill="url(#mglow)"/>
+        <circle cx="${cx}" cy="${cy + r * .12}" r="${r * 1.04}" fill="#060b2a" opacity=".55"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#1c2a6e" stroke="#9fb8ff" stroke-opacity=".55"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${lit}" mask="url(#mn${k})"/>`;
+    };
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1240"/><stop offset=".6" stop-color="#26408f"/><stop offset="1" stop-color="#6b8fd8"/></linearGradient>
+      <radialGradient id="mglow"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient></defs>
       <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
-      <circle cx="120" cy="140" r="96" fill="url(#mg)"/><circle cx="120" cy="140" r="56" fill="#f6f0ff"/>
-      <circle cx="104" cy="128" r="8" fill="#e6defa"/><circle cx="134" cy="156" r="5" fill="#e6defa"/>
-      <path d="M22 262Q80 236 130 252T218 244V314H22Z" fill="#1a1440"/>${grass}`;
+      <circle cx="120" cy="176" r="92" fill="none" stroke="#9fb8ff" stroke-opacity=".3"/>
+      <circle cx="120" cy="176" r="72" fill="none" stroke="#9fb8ff" stroke-opacity=".25" stroke-dasharray="2 6"/>
+      ${[[28, 176], [212, 176], [120, 84], [55, 111], [185, 241]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#cfe0ff"/>`).join('')}
+      ${moon(140, 96, 17, 'crescent', 1)}${moon(114, 124, 22, 'half', 2)}${moon(104, 166, 29, 'gibbous', 3)}${moon(114, 222, 38, 'full', 4)}
+      <path d="M22 270Q70 252 120 266T218 258V314H22Z" fill="#e6eeff" opacity=".22"/>
+      <path d="M22 290Q80 276 130 290T218 284V314H22Z" fill="#e6eeff" opacity=".2"/>
+      ${dove(56, 128, 1.1, 1)}${dove(188, 236, .95, -1)}`;
   },
-  waves: () => `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f1ff"/><stop offset="1" stop-color="#8ec0f2"/></linearGradient>
-      ${seigaiha('wv', '#e8f3ff', '#2f5fb0', 14, 1.4)}</defs>
+  verdict: () => {
+    // pastries in bubbles drifting over waves, while a glowing stake descends onto the stage
+    const bubble = (x, y, inner) => `<g transform="translate(${x} ${y})"><circle r="19" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".6"/>${inner}<path d="M-11 -9A14 14 0 0 1 -2 -15" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+    const cake = `<path d="M-11 6L11 6L11 -2L-11 -6Z" fill="#fff4e0"/><path d="M-11 -6L11 -2L11 0L-11 -3Z" fill="#f28aa8"/><path d="M-11 1L11 3" stroke="#f6c37a" stroke-width="1.6"/><circle cx="6" cy="-6" r="2.6" fill="#e2405a"/>`;
+    const pudding = `<path d="M-10 7H10L7 -5H-7Z" fill="#f0b45a"/><path d="M-7 -5H7Q6 -9 0 -9Q-6 -9 -7 -5Z" fill="#8a4a1a"/><ellipse cy="8" rx="13" ry="2.4" fill="#fff"/>`;
+    const macaron = `<ellipse cy="-4" rx="11" ry="5" fill="#9ad0ff"/><rect x="-10" y="-2" width="20" height="3" fill="#fff4e0"/><ellipse cy="4" rx="11" ry="5" fill="#9ad0ff"/>`;
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2463"/><stop offset="1" stop-color="#2f6fc4"/></linearGradient>
+      <linearGradient id="blade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f7ff"/><stop offset=".5" stop-color="#8fd0ff"/><stop offset="1" stop-color="#2f8fff"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b46a"/><stop offset="1" stop-color="#7a5a2c"/></linearGradient>
+      <radialGradient id="spot"><stop offset="0" stop-color="#fff7d6" stop-opacity=".8"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient></defs>
       <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
-      <circle cx="120" cy="120" r="70" fill="#fff" opacity=".35"/>
-      <path d="M120 66C140 96 152 112 152 132A32 32 0 1 1 88 132C88 112 100 96 120 66Z" fill="#2f6fc7"/>
-      <path d="M104 136A16 16 0 0 0 118 152" fill="none" stroke="#cfe6ff" stroke-width="4" stroke-linecap="round"/>
-      <path d="M22 214Q50 196 76 212T130 210T184 208T218 206V314H22Z" fill="url(#wv)"/>
-      <path d="M22 214Q50 196 76 212T130 210T184 208T218 206" fill="none" stroke="#fff" stroke-width="3"/>`,
-  warbler: () => {
-    const flowers = [[60, 236], [92, 214], [150, 176], [188, 150], [176, 112], [112, 250], [204, 182], [70, 196]].map(([x, y], i) =>
-      `<g transform="translate(${x} ${y}) rotate(${i * 23})">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-6" rx="5" ry="7" transform="rotate(${a})" fill="#e8638f"/>`).join('')}<circle r="3" fill="#fff4c2"/></g>`).join('');
-    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1f5"/><stop offset="1" stop-color="#f6bfd2"/></linearGradient></defs>
-      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
-      <path d="M22 262C70 250 110 220 150 186S206 128 220 112" stroke="#4a2f2a" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <path d="M150 186C170 190 190 186 214 174M92 230C80 214 72 200 66 186" stroke="#4a2f2a" stroke-width="5" fill="none" stroke-linecap="round"/>
-      ${flowers}
-      <g transform="translate(118 178)">
-        <path d="M-14 4L-34 14L-30 4Z" fill="#5f7a38"/>
-        <ellipse cx="0" cy="0" rx="18" ry="11" fill="#86a34f"/>
-        <path d="M-10 -4Q0 -12 12 -2Q2 4 -10 -4Z" fill="#5f7a38"/>
-        <circle cx="16" cy="-8" r="9" fill="#86a34f"/><circle cx="19" cy="-10" r="2" fill="#1d1d1d"/>
-        <path d="M24 -8L32 -6L24 -4Z" fill="#d18a2b"/>
-        <path d="M-4 10L-6 16M4 10L4 16" stroke="#4a2f2a" stroke-width="2"/>
+      <g stroke="#8fc4ff" stroke-opacity=".3" fill="none"><circle cx="176" cy="120" r="66"/><circle cx="176" cy="120" r="10"/>
+        ${[0, 45, 90, 135].map(a => `<path d="M${176 + Math.cos(a * Math.PI / 180) * 66} ${120 + Math.sin(a * Math.PI / 180) * 66}L${176 - Math.cos(a * Math.PI / 180) * 66} ${120 - Math.sin(a * Math.PI / 180) * 66}"/>`).join('')}</g>
+      <path d="M22 130C40 96 86 94 92 120C96 140 76 150 64 140C56 132 62 120 72 124C60 104 34 116 30 150Q26 180 22 190Z" fill="#7fb8f0" opacity=".55"/>
+      <path d="M22 214Q50 196 76 210T130 206T218 200V262H22Z" fill="#5a9be6" opacity=".5"/>
+      ${bubble(56, 88, cake)}${bubble(196, 74, pudding)}${bubble(192, 186, macaron)}${bubble(48, 196, pudding)}
+      <path d="M120 42L150 268L90 268Z" fill="#fff7d6" opacity=".08"/>
+      <path d="M22 262H218V314H22Z" fill="url(#floor)"/>
+      <path d="M22 262H218" stroke="#f3dc8e" stroke-width="2"/><path d="M22 270H218" stroke="#f3dc8e" stroke-opacity=".4"/>
+      <ellipse cx="120" cy="276" rx="56" ry="10" fill="url(#spot)"/>
+      <!-- the stake: bud pommel, scrolled guard with a blue jewel, twin prongs and an anchor-like base -->
+      <g>
+        <path d="M120 48V246" stroke="#8fd0ff" stroke-width="30" stroke-opacity=".14" stroke-linecap="round"/>
+        <path d="M120 44C126 50 126 57 120 61C114 57 114 50 120 44Z" fill="#eef8ff" stroke="#7fbfff"/>
+        <path d="M116 48Q112 46 112 42M124 48Q128 46 128 42" stroke="#eef8ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <rect x="116" y="61" width="8" height="3" rx="1" fill="#3f7fd8"/>
+        <rect x="117" y="64" width="6" height="16" rx="3" fill="#bfe8ff"/>
+        <rect x="116" y="70" width="8" height="2.6" rx="1" fill="#3f7fd8"/>
+        ${[1, -1].map(s => `<path transform="translate(${s === 1 ? 0 : 240} 0) scale(${s} 1)" d="M111 88C102 80 91 81 88 89C86 96 92 99 96 95C93 92 96 87 101 89C105 91 106 95 111 97Z" fill="#eef8ff" stroke="#7fbfff" stroke-width="1"/>
+        <path transform="translate(${s === 1 ? 0 : 240} 0) scale(${s} 1)" d="M112 98C106 98 101 102 102 107C103 111 108 110 108 107C106 106 106 102 112 103Z" fill="#eef8ff" stroke="#7fbfff" stroke-width="1"/>`).join('')}
+        <path d="M109 82Q120 76 131 82L127 100Q120 107 113 100Z" fill="#3f7fd8" stroke="#dff2ff"/>
+        <path d="M120 84C124 90 124 95 120 98C116 95 116 90 120 84Z" fill="#dff2ff"/>
+        ${[1, -1].map(s => `<path transform="translate(${s === 1 ? 0 : 240} 0) scale(${s} 1)" d="M101 100Q106 97 111 102L114 226H107L104 108Q103 104 101 100Z" fill="url(#blade)" stroke="#dff2ff" stroke-width="1.1"/>
+        <path transform="translate(${s === 1 ? 0 : 240} 0) scale(${s} 1)" d="M107 226Q108 234 114 236Q112 230 114 226Z" fill="#bfe8ff"/>`).join('')}
+        <path d="M80 208Q86 214 92 220Q104 233 120 235Q136 233 148 220Q154 214 160 208Q163 222 152 236Q138 252 120 252Q102 252 88 236Q77 222 80 208Z" fill="url(#blade)" stroke="#dff2ff" stroke-width="1.2"/>
+        <path d="M120 216C126 226 128 233 120 241C112 233 114 226 120 216Z" fill="#dff2ff" stroke="#3f7fd8"/>
+        <circle cx="108" cy="238" r="3" fill="#dff2ff"/><circle cx="132" cy="238" r="3" fill="#dff2ff"/>
       </g>
-      <g fill="${C.gold}"><path d="M160 92V70l12 -3V86" stroke="${C.gold}" stroke-width="2.4" fill="none"/><ellipse cx="156" cy="93" rx="5" ry="3.5"/><ellipse cx="168" cy="87" rx="5" ry="3.5"/>
-      <path d="M66 120V102" stroke="${C.gold}" stroke-width="2.4"/><ellipse cx="62" cy="121" rx="5" ry="3.5"/><path d="M66 102q6 2 8 8" stroke="${C.gold}" stroke-width="2.4" fill="none"/></g>`;
-  },
-  camellia: () => {
-    const flakes = [[48, 70, 7], [190, 84, 9], [70, 280, 6], [196, 250, 8], [40, 170, 5], [166, 60, 5]].map(([x, y, r]) => crest(x, y, r, '#ffffff', 1.2)).join('');
-    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f7ff"/><stop offset="1" stop-color="#c9def8"/></linearGradient></defs>
-      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>${flakes}
-      <g fill="#2f5d50"><ellipse cx="78" cy="226" rx="34" ry="14" transform="rotate(-30 78 226)"/><ellipse cx="166" cy="228" rx="34" ry="14" transform="rotate(32 166 228)"/>
-      <ellipse cx="120" cy="252" rx="30" ry="12" transform="rotate(88 120 252)"/></g>
-      <path d="M60 236L100 212M180 238L142 214" stroke="#1f4036" stroke-width="2"/>
-      <g transform="translate(120 172)">
-        ${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-30" rx="26" ry="32" transform="rotate(${a})" fill="${C.crimson}"/>`).join('')}
-        ${[36, 108, 180, 252, 324].map(a => `<ellipse cy="-17" rx="16" ry="20" transform="rotate(${a})" fill="#e0566e"/>`).join('')}
-        <circle r="13" fill="#e9c46a"/>${Array.from({ length: 10 }, (_, k) => `<circle cx="${(Math.cos(k * .63) * 8).toFixed(1)}" cy="${(Math.sin(k * .63) * 8).toFixed(1)}" r="2" fill="#a8741a"/>`).join('')}
-        <path d="M-40 -34Q-20 -50 4 -46" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
+      <!-- Furina's top hat, dropped on the stage -->
+      <ellipse cx="168" cy="300" rx="24" ry="4" fill="#3a2a12" opacity=".45"/>
+      <g transform="translate(168 288) rotate(-14)">
+        <ellipse cy="10" rx="24" ry="6" fill="#16224f"/>
+        <path d="M-13 9L-11 -15Q0 -19 11 -15L13 9Z" fill="#1f2d66"/>
+        <ellipse cy="-15" rx="11" ry="3" fill="#2d3f86"/>
+        <path d="M-12.4 1H12.4L12.9 8H-12.9Z" fill="#8fd0ff"/>
+        <path d="M5 4L13 -3L14 6ZM5 4L15 8L9 12Z" fill="#fff"/><circle cx="5" cy="4" r="2" fill="#dff2ff"/>
+        <path d="M-9 -12Q-8 -2 -9 8" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
       </g>`;
   },
-  maple: () => {
-    // a five-lobed leaf with shorter lower lobes
-    const leaf = (x, y, s, r, col) => {
-      const lobe = [1, .82, .6, .6, .82];
-      const pts = Array.from({ length: 10 }, (_, k) => {
-        const a = (-90 + k * 36) * Math.PI / 180, rr = k % 2 ? .38 : lobe[k / 2];
-        return `${(Math.cos(a) * rr * 14).toFixed(1)} ${(Math.sin(a) * rr * 14).toFixed(1)}`;
-      }).join('L');
-      return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M${pts}Z" fill="${col}"/><path d="M0 0V14" stroke="${col}" stroke-width="1.4"/></g>`;
-    };
-    const cols = ['#d2452b', '#e8742f', '#f2a33a', '#b8322a'];
-    const leaves = [[150, 78, 1.5, 10], [182, 104, 1.1, -20], [124, 112, 1.2, 30], [196, 70, .9, 5], [94, 150, 1, -35], [160, 150, .8, 50],
-      [60, 196, .9, 15], [130, 196, 1.1, -10], [184, 214, .8, 40], [80, 238, .7, -25]]
-      .map(([x, y, s, r], k) => leaf(x, y, s, r, cols[k % cols.length])).join('');
-    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1dc"/><stop offset="1" stop-color="#f3c18f"/></linearGradient></defs>
+  halo: () => {
+    // a winged microphone stand under a golden halo, a dove perched on top, notes in the air
+    const staff = [0, 1, 2, 3, 4].map(k => `<path d="M22 ${118 + k * 7}C80 ${100 + k * 7} 150 ${146 + k * 7} 218 ${120 + k * 7}" stroke="#fff" stroke-opacity=".2" fill="none"/>`).join('');
+    const note = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#f6e3a1"><ellipse cx="-4" cy="8" rx="5" ry="3.6" transform="rotate(-20 -4 8)"/><path d="M0 7V-12q6 2 8 8" stroke="#f6e3a1" stroke-width="2" fill="none"/></g>`;
+    const wingPair = side => `<g transform="translate(${120 + side * 15} 118) scale(${side} 1)" fill="#f7f4ff" stroke="#b9a6ec" stroke-width="1">
+        <path d="M0 0C10 -14 24 -18 34 -16C26 -10 18 -6 0 6Z"/><path d="M0 6C10 -2 22 -4 30 -2C22 4 14 8 0 12Z"/></g>`;
+    const spark = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -8L2 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fff"/>`;
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2470"/><stop offset=".55" stop-color="#7a62cf"/><stop offset="1" stop-color="#ddd2fb"/></linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset="1" stop-color="#c9a24a"/></linearGradient>
+      <radialGradient id="hglow"><stop offset="0" stop-color="#fff4c2" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c2" stop-opacity="0"/></radialGradient></defs>
       <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
-      <circle cx="70" cy="96" r="30" fill="#fff" opacity=".45"/>
-      <path d="M218 52C190 62 168 76 140 86M176 70C170 88 172 100 180 112M150 82C140 96 132 104 120 110" stroke="#5a3424" stroke-width="5" fill="none" stroke-linecap="round"/>
-      ${leaves}
-      <path d="M22 262Q60 248 100 262T180 260T218 254V314H22Z" fill="#5e98d6"/>
-      <path d="M30 276Q70 264 110 276T200 272M40 294Q80 284 120 294T214 290" fill="none" stroke="#e6f2ff" stroke-width="2.4" stroke-linecap="round"/>
-      ${leaf(150, 284, .7, 25, '#e8742f')}${leaf(70, 302, .6, -40, '#d2452b')}`;
+      ${staff}
+      ${spark(44, 70, .8)}${spark(198, 96, .7)}${spark(40, 250, .6)}${spark(204, 236, .8)}${spark(170, 60, .5)}
+      <ellipse cx="120" cy="72" rx="60" ry="22" fill="url(#hglow)"/>
+      <ellipse cx="120" cy="72" rx="42" ry="9" fill="none" stroke="url(#gold)" stroke-width="3"/>
+      <ellipse cx="124" cy="66" rx="36" ry="7" fill="none" stroke="url(#gold)" stroke-width="1.6" opacity=".8"/>
+      <path d="M120 140V286" stroke="#efeafc" stroke-width="5"/><path d="M120 140V286" stroke="#7a4fc0" stroke-width="1.4" stroke-dasharray="6 10"/>
+      ${[170, 220, 262].map(y => `<rect x="114" y="${y}" width="12" height="4" rx="1.5" fill="url(#gold)"/>`).join('')}
+      <path d="M120 286L96 306M120 286L144 306M120 286V306" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+      ${wingPair(-1)}${wingPair(1)}
+      <rect x="107" y="98" width="26" height="40" rx="13" fill="#f7f4ff" stroke="url(#gold)" stroke-width="2"/>
+      <g stroke="#9c86e0" stroke-width="1.2">${[106, 112, 118, 124].map(y => `<path d="M110 ${y}H130"/>`).join('')}</g>
+      <rect x="105" y="128" width="30" height="6" rx="3" fill="url(#gold)"/>
+      <path d="M120 98L124 90L120 84L116 90Z" fill="#7a4fc0"/>
+      ${dovePerched(150, 96, .9)}
+      ${note(58, 130, 1)}${note(184, 150, .85)}${note(66, 206, .8)}${note(178, 248, .9)}`;
   },
-  paulownia: () => {
-    // three upright flower spikes (5-7-5) above three broad leaves
-    const spike = (x, rows) => Array.from({ length: rows }, (_, r) => {
-      const n = Math.max(1, Math.ceil((rows - r) / 2)), y = 196 - r * 15;
-      return Array.from({ length: n }, (_, k) => `<circle cx="${(x + (k - (n - 1) / 2) * 11).toFixed(1)}" cy="${y}" r="5.4" fill="${(r + k) % 2 ? '#7b5fb5' : '#a98bd6'}"/>`).join('');
+  rain: () => {
+    // a glowing ice camellia afloat in the rain, ripples spreading around it
+    const rnd = rng(55);
+    const drops = Array.from({ length: 26 }, () => {
+      const x = 24 + rnd() * 192, y = 42 + rnd() * 200, l = 10 + rnd() * 12;
+      return `<path class="rain" style="animation-delay:${(-rnd() * 1.6).toFixed(2)}s" d="M${x.toFixed(1)} ${y.toFixed(1)}v${l.toFixed(1)}" stroke="#cfe6ff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>`;
     }).join('');
-    const heart = (x, y, s, r) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 22C-26 6 -30 -14 -14 -20C-6 -23 0 -16 0 -10C0 -16 6 -23 14 -20C30 -14 26 6 0 22Z" fill="#2f6f5f"/>
-      <path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 18V-8M0 4L-12 -6M0 4L12 -6" stroke="#9fd8c4" stroke-width="1.4" fill="none"/>`;
-    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0faf6"/><stop offset="1" stop-color="#b6e0d2"/></linearGradient></defs>
+    const petal = (a, rx, ry, cy, fill, op) => `<ellipse cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${a})" fill="${fill}" fill-opacity="${op}" stroke="#ffffff" stroke-opacity=".7"/>`;
+    const bloom = flip => `<g transform="translate(120 ${flip ? 240 : 222}) scale(1 ${flip ? -.45 : 1})" opacity="${flip ? .3 : 1}">
+        ${[-70, -35, 0, 35, 70].map(a => petal(a, 22, 28, -20, '#e8f4ff', .55)).join('')}
+        ${[-50, -15, 20, 55].map(a => petal(a, 15, 20, -14, '#f6fbff', .7)).join('')}
+        <circle cy="-14" r="8" fill="#bfe0ff"/>${[-6, -2, 2, 6].map(x => `<path d="M${x} -14V-24" stroke="#8fc4ff" stroke-width="1.6"/><circle cx="${x}" cy="-25" r="1.8" fill="#dff2ff"/>`).join('')}
+      </g>`;
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2c74"/><stop offset="1" stop-color="#2d63bd"/></linearGradient>
+      <radialGradient id="fglow"><stop offset="0" stop-color="#dff2ff" stop-opacity=".7"/><stop offset="1" stop-color="#dff2ff" stop-opacity="0"/></radialGradient></defs>
+      <style>.rain{animation:rain 1.6s linear infinite}@keyframes rain{from{transform:translateY(-60px)}to{transform:translateY(280px)}}</style>
       <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
-      <circle cx="176" cy="84" r="26" fill="${C.gold2}" opacity=".55"/>
-      <path d="M78 214V180M120 214V140M162 214V180" stroke="#3f7f60" stroke-width="2.4"/>
-      ${spike(78, 5)}${spike(120, 7)}${spike(162, 5)}
-      ${heart(78, 252, 1.3, -24)}${heart(162, 252, 1.3, 24)}${heart(120, 266, 1.6, 0)}`;
+      <g fill="none" stroke="#9fc4ff" stroke-opacity=".18"><circle cx="70" cy="110" r="30"/><circle cx="70" cy="110" r="20"/><circle cx="70" cy="110" r="10"/>
+        <path d="M100 90C140 70 180 96 210 80M110 130C150 116 186 140 216 128"/></g>
+      <rect x="22" y="232" width="196" height="82" fill="#1c4a9a" opacity=".55"/>
+      ${[[70, 12, .5], [50, 8, .6], [92, 16, .3]].map(([rx, ry, o]) => `<ellipse cx="120" cy="240" rx="${rx}" ry="${ry}" fill="none" stroke="#cfe6ff" stroke-opacity="${o}"/>`).join('')}
+      <path d="M22 170C34 150 60 146 70 164C76 176 64 186 54 180C46 174 50 164 58 166C48 156 32 166 30 190C28 214 40 238 70 250C40 252 22 236 22 236Z" fill="#3f7fd6" opacity=".85"/>
+      <path d="M30 190C28 214 40 238 70 250" fill="none" stroke="#cfe6ff" stroke-width="2" opacity=".7"/>
+      <circle cx="120" cy="210" r="62" fill="url(#fglow)"/>
+      ${bloom(true)}${bloom(false)}
+      <path d="${PETAL}" transform="translate(186 196) rotate(40) scale(.9)" fill="#dff2ff" opacity=".8"/>
+      ${drops}`;
   },
-  iris: () => {
-    const flower = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
-        ${[-40, 40, 180].map(r => `<ellipse cy="14" rx="9" ry="16" transform="rotate(${r})" fill="#5b3fa8"/><path d="M0 4V20" stroke="#f2c84b" stroke-width="2.4" transform="rotate(${r})"/>`).join('')}
-        ${[-20, 20, 0].map(r => `<ellipse cy="-14" rx="6" ry="14" transform="rotate(${r * 1.6})" fill="#8a6fd6"/>`).join('')}</g>`;
-    const blades = [[44, 170, -6], [64, 120, 4], [90, 150, -3], [112, 98, 5], [142, 128, -4], [164, 150, 6], [190, 112, -5], [206, 170, 3]]
-      .map(([x, top, lean]) => `<path d="M${x} 300Q${x + lean} ${(300 + top) / 2} ${x + lean * 2} ${top}" stroke="#4f8f3a" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('');
-    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9ee"/><stop offset="1" stop-color="#cfe3b4"/></linearGradient></defs>
+  workshop: () => {
+    // a pastel workshop: a pile of screws, bolts and nuts, and a round wind-up bot
+    const rnd = rng(77);
+    const part = (x, y, s, r, k) => {
+      const fill = '#fde6f0', line = '#e39abb';
+      const shapes = [
+        // screw head with a cross slot
+        `<circle r="9" fill="${fill}" stroke="${line}" stroke-width="1.6"/><path d="M-5 0H5M0 -5V5" stroke="${line}" stroke-width="2.2" stroke-linecap="round"/>`,
+        // hex nut
+        `<path d="M9 0L4.5 7.8H-4.5L-9 0L-4.5 -7.8H4.5Z" fill="${fill}" stroke="${line}" stroke-width="1.6"/><circle r="3.6" fill="#f7b3cf" stroke="${line}"/>`,
+        // bolt: head and threaded shank
+        `<rect x="-8" y="-12" width="16" height="7" rx="2" fill="${fill}" stroke="${line}" stroke-width="1.6"/><rect x="-3.5" y="-5" width="7" height="18" fill="${fill}" stroke="${line}" stroke-width="1.6"/><path d="M-3.5 -1L3.5 1M-3.5 4L3.5 6M-3.5 9L3.5 11" stroke="${line}"/>`,
+      ];
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)}) scale(${s.toFixed(2)})">${shapes[k % 3]}</g>`;
+    };
+    const pile = Array.from({ length: 30 }, (_, k) => part(22 + rnd() * 196, 246 + rnd() * 70, .9 + rnd() * .7, rnd() * 360, k)).join('');
+    const floating = [[48, 80, 1.3, 20, 0], [196, 72, 1.1, -30, 1], [38, 176, 1, 50, 2], [204, 168, 1.2, 10, 0], [160, 58, .8, 0, 1]]
+      .map(([x, y, s, r, k]) => part(x, y, s, r, k)).join('');
+    const spark = (x, y, s, col) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -10L2.5 -2.5L10 0L2.5 2.5L0 10L-2.5 2.5L-10 0L-2.5 -2.5Z" fill="${col}"/>`;
+    const burstPts = Array.from({ length: 24 }, (_, k) => {
+      const a = k / 24 * Math.PI * 2, r = k % 2 ? 46 : 96;
+      return `${(120 + Math.cos(a) * r).toFixed(1)} ${(166 + Math.sin(a) * r).toFixed(1)}`;
+    }).join('L');
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9e8"/><stop offset="1" stop-color="#f4a3c4"/></linearGradient></defs>
       <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
-      <rect x="22" y="268" width="196" height="46" fill="#9cc7e8"/>
-      <path d="M30 282Q70 274 110 282T210 280" fill="none" stroke="#e8f4ff" stroke-width="2"/>
-      ${blades}
-      ${flower(70, 140, 1)}${flower(124, 110, 1.15)}${flower(178, 150, .95)}
-      <path d="M22 262L118 238L126 252L22 280Z" fill="#7a4e2d"/><path d="M112 254L218 276V296L104 268Z" fill="#8c5c36"/>
-      <path d="M22 262L118 238M112 254L218 276" stroke="#5a3820" stroke-width="2"/>`;
+      <path d="M22 110Q80 70 140 104T218 92V150Q160 170 100 140T22 160Z" fill="#e3f59a" opacity=".45"/>
+      <path d="M${burstPts}Z" fill="#fff6c9" opacity=".9"/>
+      ${floating}
+      <g transform="translate(120 166)">
+        <path d="M0 -42V-54" stroke="#b8862a" stroke-width="3"/>
+        <ellipse cx="-9" cy="-60" rx="9" ry="6" fill="none" stroke="#d9a83a" stroke-width="3.4"/>
+        <ellipse cx="9" cy="-60" rx="9" ry="6" fill="none" stroke="#d9a83a" stroke-width="3.4"/>
+        <circle r="42" fill="#f6d34a"/>
+        <path d="M-42 6A42 42 0 0 0 42 6Z" fill="#e8b92e"/>
+        <rect x="-42" y="2" width="84" height="9" fill="#d9a12a"/>
+        ${[-30, -15, 0, 15, 30].map(x => `<circle cx="${x}" cy="6.5" r="2" fill="#fff1b8"/>`).join('')}
+        <circle cx="-15" cy="-14" r="9" fill="#5a3a2a"/><circle cx="15" cy="-14" r="9" fill="#5a3a2a"/>
+        <circle cx="-12" cy="-17" r="3" fill="#fff"/><circle cx="18" cy="-17" r="3" fill="#fff"/>
+        <ellipse cx="-27" cy="-2" rx="6" ry="3.5" fill="#f49ab8" opacity=".8"/><ellipse cx="27" cy="-2" rx="6" ry="3.5" fill="#f49ab8" opacity=".8"/>
+        <path d="M-26 -36A42 42 0 0 1 10 -41" stroke="#fff8d6" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+      </g>
+      ${spark(56, 120, 1, '#fff')}${spark(186, 118, .8, '#fff6c9')}${spark(70, 226, .6, '#fff')}${spark(176, 226, .7, '#fff')}${spark(150, 82, .5, '#fff6c9')}
+      ${pile}`;
+  },
+  teatime: () => {
+    // a porcelain teacup in a holographic workshop: glowing interface rings and see-through
+    // light-blue gears with a four-pointed star at their hearts
+    const rings = [[60, .4, ''], [84, .3, '40 14'], [108, .22, '2 7']].map(([r, o, dash]) =>
+      `<circle cx="120" cy="188" r="${r}" fill="none" stroke="#5fd0ff" stroke-opacity="${o}" stroke-width="1.4" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`).join('');
+    const nodes = [[60, 188], [180, 188], [120, 104], [146, 268], [66, 132]].map(([x, y]) =>
+      `<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="#7fe6ff" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="1.6" fill="#bff3ff"/>`).join('');
+    const dust = Array.from({ length: 16 }, (_, k) => `<circle cx="${(30 + (k * 53) % 180).toFixed(0)}" cy="${(56 + (k * 37) % 240).toFixed(0)}" r="${(k % 3) * .5 + .7}" fill="#bff3ff" opacity="${.4 + (k % 4) * .15}"/>`).join('');
+    return `<defs><radialGradient id="bg" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#123a78"/><stop offset="1" stop-color="#060f2c"/></radialGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset="1" stop-color="#c9a24a"/></linearGradient>
+      <radialGradient id="cyanGlow"><stop offset="0" stop-color="#5fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#5fd0ff" stop-opacity="0"/></radialGradient></defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      ${rings}${nodes}${dust}
+      <path d="M22 286H70L80 276H130M22 296H96L104 288H150" fill="none" stroke="#5fd0ff" stroke-opacity=".45" stroke-width="1.2"/>
+      <path d="M218 96H186L176 106H150" fill="none" stroke="#5fd0ff" stroke-opacity=".4" stroke-width="1.2"/>
+      ${holoGear(52, 82, 17, 10)}${holoGear(194, 66, 21, -8)}${holoGear(198, 236, 14, 20)}${holoGear(44, 244, 19, 0)}${holoGear(86, 290, 9, 30)}
+      <circle cx="120" cy="212" r="70" fill="url(#cyanGlow)"/>
+      <path d="M26 128C64 112 88 168 126 160S190 116 214 142" fill="none" stroke="#c8283a" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="120" cy="246" rx="48" ry="10" fill="#fdfdff" stroke="url(#gold)" stroke-width="2.4"/>
+      <path d="M154 196C176 194 176 222 152 220" fill="none" stroke="url(#gold)" stroke-width="5"/>
+      <path d="M82 184H158Q156 232 120 240Q84 232 82 184Z" fill="#fdfdff" stroke="url(#gold)" stroke-width="2.4"/>
+      <ellipse cx="120" cy="184" rx="38" ry="7" fill="#b4672a" stroke="url(#gold)" stroke-width="2.4"/>
+      ${[100, 120, 140].map(x => `<path d="M${x} 204l6 6 -6 6 -6 -6z" fill="url(#gold)"/>`).join('')}
+      <path d="M86 196Q120 206 154 196" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
+      `;
+  },
+  marionette: () => {
+    // a clockwork top hat on a little stage, held by marionette strings
+    const gear = (x, y, r, teeth, fill, stroke) => {
+      const pts = Array.from({ length: teeth * 4 }, (_, k) => {
+        const a = (k / (teeth * 4)) * Math.PI * 2, rr = (k % 4 === 1 || k % 4 === 2) ? r : r * .82;
+        return `${(x + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}`;
+      }).join('L');
+      return `<path d="M${pts}Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="${(r * .32).toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="1.4"/>`;
+    };
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8db0"/><stop offset="1" stop-color="#36405a"/></linearGradient>
+      <radialGradient id="eye"><stop offset="0" stop-color="#9ffff0"/><stop offset=".5" stop-color="#3fe0c5"/><stop offset="1" stop-color="#3fe0c5" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset="1" stop-color="#b8892e"/></linearGradient></defs>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <path d="M22 236L50 196L70 214L96 180L124 222L150 200L176 228L200 190L218 206V314H22Z" fill="#2c3448" opacity=".6"/>
+      <g opacity=".75">${gear(66, 132, 40, 10, '#2f3750', '#8b97b8')}${gear(178, 246, 30, 8, '#2f3750', '#8b97b8')}</g>
+      ${gear(170, 112, 18, 8, 'url(#gold)', '#8a6420')}
+      <rect x="66" y="58" width="108" height="9" rx="3" fill="#6b4a2e"/><rect x="115" y="50" width="10" height="26" rx="3" fill="#7d5838"/>
+      <g stroke="#efe6d2" stroke-width="1.1" opacity=".85"><path d="M70 66L92 168M170 66L148 168M120 76V150"/><path d="M92 214L84 300M148 214L156 300"/></g>
+      <path d="M90 140L150 140L146 202L94 202Z" fill="#1d1d26"/>
+      <ellipse cx="120" cy="140" rx="30" ry="6" fill="#2a2a36"/>
+      <path d="M94 186H146L146.6 202H93.4Z" fill="#a3262f"/>
+      <path d="M94 186H146M93.4 202H146.6" stroke="url(#gold)" stroke-width="2"/>
+      <path d="M100 160l4 -8 4 8zM132 160l4 -8 4 8z" fill="url(#gold)"/>
+      <ellipse cx="120" cy="206" rx="52" ry="10" fill="#15151c"/>
+      <path d="M68 206Q120 222 172 206" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
+      <circle cx="120" cy="194" r="20" fill="url(#eye)" opacity=".7"/>
+      ${gear(120, 194, 11, 8, 'url(#gold)', '#8a6420')}
+      <circle cx="120" cy="194" r="4.5" fill="#3fe0c5"/>
+      <path d="M22 262Q50 250 72 266T120 262T168 266T218 258V314H22Z" fill="#7a1c28"/>
+      <path d="M22 262Q50 250 72 266T120 262T168 266T218 258" fill="none" stroke="url(#gold)" stroke-width="2"/>
+      <path d="M48 262V314M96 266V314M144 264V314M192 262V314" stroke="#5e141e" stroke-width="3"/>`;
   },
 };
 
+// the epithet above a card's picture: one line when it fits, otherwise two smaller lines
+function epithetLabel(epithet) {
+  const text = epithet.toUpperCase();
+  const line = (s, y, size, ls) => `<text x="120" y="${y}" text-anchor="middle" font-family="${SANS}" font-size="${size}" letter-spacing="${ls}" fill="${C.gold2}">${esc(s)}</text>`;
+  if (text.length <= 28) return line(text, 31, 9, 2.5);
+  const lines = wrap(text, Math.ceil(text.length / 2) + 4);
+  return lines.slice(0, 2).map((s, k) => line(s, 24 + k * 11, 8, 1.2)).join('');
+}
+
 function card(p, f, i) {
   const rnd = rng(100 + i * 7);
-  const pt = petals(rnd, 4, 196, 272);
+  const fall = FALLS[f.fall || 'sakura'];
+  const pt = petals(rnd, fall.n, 196, 272, fall.cols, fall.opts);
   return `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="${esc(p.name)} — ${esc(f.epithet)}${WIP(p) ? ' (in progress)' : ''}">
-  <defs><clipPath id="sc"><rect x="22" y="42" width="196" height="272" rx="6"/></clipPath></defs>
+  <defs><clipPath id="sc"><rect x="22" y="42" width="196" height="272" rx="6"/></clipPath>
+    <clipPath id="cardClip"><rect x="1" y="1" width="238" height="398" rx="10"/></clipPath>
+    <linearGradient id="spk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
   <style>${pt.css}${SWAY_CSS}</style>
   <rect x="1" y="1" width="238" height="398" rx="10" fill="${C.lacquer}" stroke="${C.gold}" stroke-width="2"/>
   <rect x="9" y="9" width="222" height="382" rx="6" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
-  <text x="120" y="31" text-anchor="middle" font-family="${SANS}" font-size="9" letter-spacing="2.5" fill="${C.gold2}">${esc(f.epithet.toUpperCase())}</text>
-  <g clip-path="url(#sc)">${SCENES[f.scene]()}<g transform="translate(22 42)">${pt.els}</g>
-    ${WIP(p) ? `<g transform="translate(218 42) rotate(45)"><rect x="-90" y="44" width="180" height="18" fill="#3b4a8f"/><path d="M-90 46H90M-90 60H90" stroke="${C.gold2}" stroke-opacity=".7"/>
-      <text y="57" text-anchor="middle" font-family="${SANS}" font-size="8.5" font-weight="700" letter-spacing="1.5" fill="#fff"><tspan font-family="${JP}">未完</tspan> · IN PROGRESS</text></g>` : ''}</g>
+  ${epithetLabel(f.epithet)}
+  <g clip-path="url(#sc)">${SCENES[f.scene]()}<g transform="translate(22 42)">${pt.els}</g></g>
+  ${WIP(p) ? `<g clip-path="url(#cardClip)"><g transform="translate(240 400) rotate(-45)">
+    <rect x="-90" y="-61" width="180" height="17" fill="#3b4a8f"/><path d="M-90 -59H90M-90 -46H90" stroke="${C.gold2}" stroke-opacity=".7"/>
+    <text y="-49.5" text-anchor="middle" font-family="${SANS}" font-size="7.5" font-weight="700" letter-spacing="1" fill="#fff"><tspan font-family="${JP}">未完</tspan> · IN PROGRESS</text>
+  </g></g>` : ''}
   <rect x="22" y="42" width="196" height="272" rx="6" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
   <rect x="38" y="324" width="164" height="34" rx="3" fill="${f.col}"/>
   <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="${C.gold2}" stroke-opacity=".7"/>
-  <text x="120" y="346" text-anchor="middle" font-family="${SERIF}" font-size="15" font-weight="700" letter-spacing="3" fill="#fff">${esc(p.name.toUpperCase())}</text>
+  <text x="120" y="346" text-anchor="middle" font-family="${SERIF}" font-size="15" font-weight="700" letter-spacing="3" fill="${f.onCol || '#fff'}">${esc(p.name.toUpperCase())}</text>
   <text x="26" y="346" text-anchor="middle" font-family="${JP}" font-size="13" fill="${C.gold}">${KANJI[i] || ''}</text>
   <g class="sway" style="transform-origin:120px 358px">
     <path d="M120 358V366" stroke="${C.gold}" stroke-width="2"/><circle cx="120" cy="369" r="3.5" fill="${C.gold2}"/>
@@ -428,7 +629,7 @@ function row(p, f, i) {
   <!-- writing on the wood -->
   <text x="${tx}" y="${yf + 26}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#43260f">${esc(p.name)} <tspan font-family="${SANS}" font-weight="400" font-size="13" fill="#7a5530">· ${esc(f.epithet)}</tspan>${WIP(p) ? `<tspan font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="1.2" fill="#3b4a8f">  · IN PROGRESS</tspan>` : ''}</text>
   ${d.map((l, k) => `<text x="${tx}" y="${yf + 48 + k * 18}" font-family="${SANS}" font-size="13" fill="#3f2a17">${esc(l)}</text>`).join('')}
-  <text x="${tx}" y="${yf + 48 + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="700" fill="${f.col}">${esc(stack)}</text>
+  <text x="${tx}" y="${yf + 48 + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="700" fill="${f.ink || f.col}">${esc(stack)}</text>
 
   <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
   <g transform="translate(724 ${my}) rotate(-6)">
@@ -584,6 +785,69 @@ function stackPanel(content, icons) {
 </svg>`;
 }
 
+// ---------------------------------------------------------------- prologue (a makimono hand scroll)
+function scrollBack(W, H) {
+  const strip = y => `<rect x="96" y="${y}" width="608" height="16" fill="#1d2a5c"/>
+    <path d="M96 ${y + 3}H704M96 ${y + 13}H704" stroke="${C.gold}" stroke-opacity=".7"/>
+    ${Array.from({ length: 30 }, (_, k) => `<path d="M${110 + k * 20} ${y + 8}l3 -3 3 3 -3 3z" fill="${C.gold}" opacity=".8"/>`).join('')}`;
+  const roller = x => `<rect x="${x}" y="6" width="22" height="${H - 12}" rx="7" fill="url(#roll)"/>
+    <rect x="${x - 4}" y="0" width="30" height="11" rx="3" fill="${C.gold}"/><rect x="${x - 4}" y="${H - 11}" width="30" height="11" rx="3" fill="${C.gold}"/>
+    <path d="M${x + 6} 14V${H - 14}" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>`;
+  return `<defs>
+    <linearGradient id="roll" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a140c"/><stop offset=".45" stop-color="#7a4528"/><stop offset=".6" stop-color="#8f5532"/><stop offset="1" stop-color="#3a1f14"/></linearGradient>
+    <linearGradient id="washi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcf7ec"/><stop offset="1" stop-color="#f1e5cc"/></linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#sh)"><rect x="96" y="14" width="608" height="${H - 28}" fill="url(#washi)"/></g>
+  <g stroke="#d9c8a6" stroke-opacity=".55" fill="none">
+    <path d="M130 90C260 84 380 100 520 88S640 96 680 92"/>
+    <path d="M120 ${(H * .55).toFixed(0)}C250 ${(H * .55 - 8).toFixed(0)} 420 ${(H * .55 + 6).toFixed(0)} 560 ${(H * .55 - 4).toFixed(0)}"/>
+    <path d="M150 ${H - 70}C300 ${H - 76} 470 ${H - 64} 670 ${H - 72}"/></g>
+  ${strip(14)}${strip(H - 30)}
+  <rect x="112" y="38" width="576" height="${H - 76}" fill="none" stroke="#d8c49c"/>
+  ${roller(78)}${roller(700)}`;
+}
+
+// a kamon between two rules, with a red 花城 (Hanashiro) seal at the right end
+function scrollDivider(x, y) {
+  return `<path d="M${x - 200} ${y}H${x - 26}M${x + 26} ${y}H${x + 200}" stroke="#b8936a" stroke-width="1.2"/>
+  ${kamon(x, y, 14, '#a3263c')}
+  <g transform="translate(${x + 226} ${y}) rotate(-5)">
+    <rect x="-14" y="-21" width="28" height="42" rx="3" fill="#b8283e"/>
+    <rect x="-11" y="-18" width="22" height="36" rx="2" fill="none" stroke="#fde3e6" stroke-opacity=".75"/>
+    <text y="-3" text-anchor="middle" font-family="${JP}" font-size="13" font-weight="700" fill="#fff3f0">花</text>
+    <text y="13" text-anchor="middle" font-family="${JP}" font-size="13" font-weight="700" fill="#fff3f0">城</text>
+  </g>`;
+}
+
+const prologue = content => prologuePanel(content, {
+  serif: SERIF, sans: SANS, ink: '#2b2418', muted: '#8a6a3a', accent: '#a3263c',
+  emblem: { fg: C.gold2, bg: C.lacquer, ring: C.gold },
+  back: scrollBack, divider: scrollDivider, seal: () => '',
+});
+
+// ---------------------------------------------------------------- closing letter (washi note under the sakura)
+const closingLetter = content => letterPanel(content, {
+  greeting: 'Dear traveler,',
+  ps: 'Choose an envelope below to send me a letter.',
+  ink: '#2b2a4a', faint: '#9cc4e8',
+  paper: (W, H) => `<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter>
+    <linearGradient id="washi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfaf2"/><stop offset="1" stop-color="#f3ead6"/></linearGradient></defs>
+    <g filter="url(#sh)"><path d="M112 14L300 10L500 16L690 12L694 ${H * .5}L688 ${H - 12}L480 ${H - 8}L280 ${H - 14}L108 ${H - 10}L112 ${H * .5}Z" fill="url(#washi)"/></g>
+    <path d="M128 30V${H - 28}" stroke="#e4a9b8" stroke-opacity=".6"/>`,
+  deco: () => {
+    const bloom = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-6" rx="5" ry="7" transform="rotate(${a})" fill="#f4a0bd"/>`).join('')}<circle r="2.8" fill="#fff4c2"/></g>`;
+    return `<path d="M694 20C660 30 640 46 612 52M660 32C654 46 656 58 664 66" stroke="#5a3b33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      ${bloom(640, 46, 1)}${bloom(664, 30, .85)}${bloom(668, 66, .8)}${bloom(616, 54, .7)}
+      <path d="${PETAL}" transform="translate(590 84) rotate(30) scale(.8)" fill="#f9c9d9"/>
+      <path d="${PETAL}" transform="translate(674 108) rotate(-20) scale(.7)" fill="#f29bbb"/>`;
+  },
+  seal: (x, y) => `<g transform="translate(${x + 10} ${y}) rotate(-6)"><rect x="-14" y="-21" width="28" height="42" rx="3" fill="#b8283e"/>
+    <rect x="-11" y="-18" width="22" height="36" rx="2" fill="none" stroke="#fde3e6" stroke-opacity=".75"/>
+    <text y="-3" text-anchor="middle" font-family="${JP}" font-size="13" font-weight="700" fill="#fff3f0">花</text>
+    <text y="13" text-anchor="middle" font-family="${JP}" font-size="13" font-weight="700" fill="#fff3f0">城</text></g>`,
+});
+
 // ---------------------------------------------------------------- LinkedIn banner
 // A still (unanimated) 1584×396 cover image. LinkedIn puts the profile photo over the
 // bottom-left, so the text starts right of it.
@@ -643,7 +907,7 @@ function linkedinBanner(content, site) {
   ${kamon(492, 84, 15, C.gold)}
   <text x="516" y="90" font-family="${SERIF}" font-size="16" font-style="italic" letter-spacing="2" fill="${C.ice}">「 Frostflake Heron of the Backend 」</text>
   ${nameLines.map((l, i) => `<text x="478" y="${(nameLines.length > 1 ? 152 : 172) + i * 54}" font-family="${SERIF}" font-size="50" font-weight="700" fill="${C.frost}">${esc(l)}</text>`).join('\n  ')}
-  <text x="480" y="246" font-family="${SERIF}" font-size="20" font-style="italic" fill="${C.ice}">${esc(content.user)}</text>
+  <text x="480" y="246" font-family="${SERIF}" font-size="20" font-style="italic" fill="${C.ice}">${esc(content.user)}${kanjiTag(content, 18)}</text>
   <path d="M480 264H660" stroke="${C.gold}" stroke-opacity=".7"/><path d="M668 264l6 -6 6 6 -6 6z" fill="${C.crimson}"/>
   <text x="480" y="294" font-family="${SANS}" font-size="15" font-weight="600" letter-spacing="4" fill="${C.gold2}">${esc(content.role.toUpperCase())}</text>
   <g transform="translate(490 327)"><circle r="9" fill="none" stroke="${C.ice}" stroke-width="1.6"/><ellipse rx="4" ry="9" fill="none" stroke="${C.ice}" stroke-width="1.3"/><path d="M-9 0h18M-8 -4.5h16M-8 4.5h16" stroke="${C.ice}" stroke-width="1.1"/></g>
@@ -658,7 +922,7 @@ function linkedinBanner(content, site) {
 
 // ---------------------------------------------------------------- assets + README
 function assets(content, ctx = {}) {
-  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer(), 'stack.svg': stackPanel(content, ctx.icons || {}) };
+  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer(), 'stack.svg': stackPanel(content, ctx.icons || {}), 'prologue.svg': prologue(content), 'letter.svg': closingLetter(content) };
   HEADINGS.forEach((_, i) => { out[`ch-${i + 1}.svg`] = heading(i); });
   content.projects.forEach((p, i) => {
     out[`card-${p.key}.svg`] = card(p, flavorOf(p, i), i);
@@ -682,7 +946,7 @@ ${ch(0)}
 
 <br/><br/>
 
-${content.bio.map(md).join('<br/>\n')}
+<img src="${a('prologue.svg')}" width="85%" alt="${esc(prologueAlt(content))}"/>
 
 ${div}
 
@@ -722,7 +986,7 @@ ${ch(4)}
 
 <br/><br/>
 
-<i>${esc(content.closing)}</i>
+<img src="${a('letter.svg')}" width="85%" alt="${esc(content.closing)}"/>
 
 <br/><br/>
 

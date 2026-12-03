@@ -3,14 +3,25 @@
 
 module.exports = {
   user: 'HanashiroYuriku',
+  // the handle in kanji, shown beside it: 花城 (flower castle) 優 (graceful) 莉 (jasmine) 玖 (jewel)
+  userKanji: '花城優莉玖',
   name: 'Dionisius Geovanni Caesario',
   role: 'Backend & Golang Enthusiast',
 
   // one entry per line; **bold** works
   bio: [
-    'An Informatics graduate from **Universitas Atma Jaya Yogyakarta** specializing in backend development.',
+    'An Informatics graduate from **Universitas Atma Jaya Yogyakarta** specializing in backend development,',
+    'currently working as an **IT Specialist at Indomaret Group**.',
     'I am deeply passionate about building scalable, maintainable, and high-performance applications,',
     'with a strong focus on **Clean Architecture** and **Modular Structures**.',
+  ],
+
+  // quick facts shown under the bio; emblem: torii | academy | waypoint | knot
+  facts: [
+    { emblem: 'torii', label: 'Currently', title: 'IT Specialist', sub: 'Indomaret Group' },
+    { emblem: 'academy', label: 'Education', title: 'B.S. in Informatics', sub: 'Universitas Atma Jaya Yogyakarta' },
+    { emblem: 'waypoint', label: 'Based in', title: 'Bekasi', sub: 'West Java, Indonesia' },
+    { emblem: 'knot', label: 'Craft', title: 'Backend Engineering', sub: 'Go & .NET · Clean, Hexagonal & Vertical Slice Architecture · CQRS' },
   ],
 
   // logo = a Simple Icons slug (https://simpleicons.org), or leave it out
@@ -91,6 +102,8 @@ module.exports = {
   ],
 
   closing: "Let's discuss backend architecture, Go development, or potential opportunities!",
+  // how the closing letter is signed
+  signature: { name: 'Hanashiro Yuriku', kanji: '花城優莉玖' },
   contacts: {
     linkedin: 'https://www.linkedin.com/in/dionisius-geovanni-caesario-1a5419225/',
     email: 'dionisiuscaesario@gmail.com',

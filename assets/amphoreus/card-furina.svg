@@ -13,7 +13,10 @@
     <circle cx="92" cy="80" r="2" fill="#2f57a8"/><circle cx="148" cy="80" r="2" fill="#2f57a8"/>
     <circle cx="120" cy="205" r="70" fill="none" stroke="#2f57a8" stroke-opacity=".35" stroke-width="1.4"/>
     <circle cx="120" cy="205" r="58" fill="#f3eee2" stroke="#2f57a8" stroke-opacity=".6"/>
-    <g transform="translate(120 205) scale(1.7)"><path d="M0 -26C11 -10 18 -1 18 9A18 18 0 1 1 -18 9C-18 -1 -11 -10 0 -26Z" fill="#2f57a8"/></g>
+    <g transform="translate(120 205) scale(1.7)"><g fill="#2f57a8"><path d="M0 -30L4 -25L0 -20L-4 -25Z"/><rect x="-1.6" y="-21" width="3.2" height="6"/>
+         <path d="M-14 -14Q-8 -20 -3 -15H3Q8 -20 14 -14Q8 -12 4 -11H-4Q-8 -12 -14 -14Z"/>
+         <path d="M-3.4 -11H3.4L2 18L0 24L-2 18Z"/>
+         <path d="M-9 17Q-4 15 0 22Q4 15 9 17Q4 21 0 29Q-4 21 -9 17Z"/></g></g>
     <path d="M34 300Q80 284 120 296Q160 308 206 292V318H34Z" fill="#2f57a8" opacity=".85"/>
   </g>
   <g clip-path="url(#card)"><g transform="translate(239 1) rotate(45)"><rect x="-80" y="34" width="160" height="17" fill="#3a3530"/><path d="M-80 36H80M-80 49H80" stroke="#f3eee2" stroke-opacity=".5"/>

@@ -67,7 +67,7 @@
   <text x="516" y="90" font-family="Georgia,'Times New Roman',serif" font-size="16" font-style="italic" letter-spacing="2" fill="#a9d4ff">「 Frostflake Heron of the Backend 」</text>
   <text x="478" y="152" font-family="Georgia,'Times New Roman',serif" font-size="50" font-weight="700" fill="#f2f8ff">Dionisius Geovanni</text>
   <text x="478" y="206" font-family="Georgia,'Times New Roman',serif" font-size="50" font-weight="700" fill="#f2f8ff">Caesario</text>
-  <text x="480" y="246" font-family="Georgia,'Times New Roman',serif" font-size="20" font-style="italic" fill="#a9d4ff">HanashiroYuriku</text>
+  <text x="480" y="246" font-family="Georgia,'Times New Roman',serif" font-size="20" font-style="italic" fill="#a9d4ff">HanashiroYuriku<tspan font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-style="normal" font-size="18" fill-opacity=".85">  花城優莉玖</tspan></text>
   <path d="M480 264H660" stroke="#d6b25e" stroke-opacity=".7"/><path d="M668 264l6 -6 6 6 -6 6z" fill="#c8364f"/>
   <text x="480" y="294" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="4" fill="#f0d999">BACKEND &amp; GOLANG ENTHUSIAST</text>
   <g transform="translate(490 327)"><circle r="9" fill="none" stroke="#a9d4ff" stroke-width="1.6"/><ellipse rx="4" ry="9" fill="none" stroke="#a9d4ff" stroke-width="1.3"/><path d="M-9 0h18M-8 -4.5h16M-8 4.5h16" stroke="#a9d4ff" stroke-width="1.1"/></g>

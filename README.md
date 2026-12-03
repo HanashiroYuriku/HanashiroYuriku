@@ -9,9 +9,7 @@
 
 <br/><br/>
 
-An Informatics graduate from <b>Universitas Atma Jaya Yogyakarta</b> specializing in backend development.<br/>
-I am deeply passionate about building scalable, maintainable, and high-performance applications,<br/>
-with a strong focus on <b>Clean Architecture</b> and <b>Modular Structures</b>.
+<img src="./assets/ayaka/prologue.svg" width="85%" alt="An Informatics graduate from Universitas Atma Jaya Yogyakarta specializing in backend development, currently working as an IT Specialist at Indomaret Group. I am deeply passionate about building scalable, maintainable, and high-performance applications, with a strong focus on Clean Architecture and Modular Structures. Currently: IT Specialist, Indomaret Group. Education: B.S. in Informatics, Universitas Atma Jaya Yogyakarta. Based in: Bekasi, West Java, Indonesia. Craft: Backend Engineering, Go &amp; .NET · Clean, Hexagonal &amp; Vertical Slice Architecture · CQRS."/>
 
 <img src="./assets/ayaka/divider.svg" width="70%" alt=""/>
 <br/><br/>
@@ -29,13 +27,13 @@ with a strong focus on <b>Clean Architecture</b> and <b>Modular Structures</b>.
 
 <br/><br/>
 
-<a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/card-columbina.svg" width="190" alt="Columbina — Moon over Susuki"/></a>
-<a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/card-sandrone.svg" width="190" alt="Sandrone — Maples over the Stream"/></a>
-<a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="190" alt="Robin — Warbler in Bloom"/></a>
-<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="190" alt="Ayaka — Camellia in Snow"/></a>
-<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="190" alt="Furina — Waves of Seigaiha"/></a>
-<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="190" alt="Pulonia — Paulownia in Bloom"/></a>
-<a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="190" alt="Aino — Iris by the Bridge"/></a>
+<a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/card-columbina.svg" width="190" alt="Columbina — The Damselette - Kuutar"/></a>
+<a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/card-sandrone.svg" width="190" alt="Sandrone — Marionette Guillotin"/></a>
+<a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="190" alt="Robin — The Halovian Singer of Penacony"/></a>
+<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="190" alt="Ayaka — Shirasagi Himegimi"/></a>
+<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="190" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
+<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="190" alt="Pulonia — Clockwork Marionette"/></a>
+<a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="190" alt="Aino — Clink-Clank Krumkake"/></a>
 
 <br/><br/>
 
@@ -67,7 +65,7 @@ with a strong focus on <b>Clean Architecture</b> and <b>Modular Structures</b>.
 
 <br/><br/>
 
-<i>Let's discuss backend architecture, Go development, or potential opportunities!</i>
+<img src="./assets/ayaka/letter.svg" width="85%" alt="Let's discuss backend architecture, Go development, or potential opportunities!"/>
 
 <br/><br/>
 

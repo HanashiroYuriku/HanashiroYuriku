@@ -1,7 +1,9 @@
 // Theme: "As I've Written" — Amphoreus.
 // Cream storybook pages, art-nouveau oracle cards with one accent colour each,
 // chapter-list rows with orange arrow buttons, and an "Exomyth" navy desktop for contacts.
-const { esc, wrap, rng, badge, md } = require('../lib');
+const { esc, wrap, rng, badge } = require('../lib');
+const { prologuePanel, prologueAlt } = require('../prologue');
+const { letterPanel } = require('../letter');
 
 const SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif";
 const SERIF = "Georgia,'Times New Roman',serif";
@@ -9,19 +11,19 @@ const C = {
   cream: '#f3eee2', cream2: '#e9e1cf', line: '#cdbfa4', line2: '#b9aa8c',
   ink: '#3a3530', muted: '#8a8274', arrow: '#c0693a',
   purple: '#7e5fae', blue: '#2f57a8', gold: '#e0b12a', red: '#c4392c',
-  teal: '#2f8a7e', orange: '#d0702a', green: '#5f8f3a',
+  pink: '#b5397f', wine: '#a3262f', maroon: '#6e1f2a',
   navy: '#121c44', navy2: '#24357a',
 };
 
 // per-project flavour; projects not listed here take the next fallback in turn
 const FLAVOR = {
-  columbina: { epithet: 'Heir of Order', col: C.purple, glyph: 'moon' },
-  furina: { epithet: 'Heir of Tides', col: C.blue, glyph: 'drop' },
-  robin: { epithet: 'Heir of Song', col: C.gold, glyph: 'note' },
+  columbina: { epithet: 'Heir of Order', col: C.purple, glyph: 'moons' },
+  furina: { epithet: 'Heir of Tides', col: C.blue, glyph: 'stake' },
+  robin: { epithet: 'Heir of Song', col: C.gold, glyph: 'mic' },
   ayaka: { epithet: 'Heir of Blossom', col: C.red, glyph: 'flower' },
-  sandrone: { epithet: 'Heir of Craft', col: C.orange, glyph: 'gear' },
-  pulonia: { epithet: 'Heir of Echoes', col: C.teal, glyph: 'signal' },
-  aino: { epithet: 'Heir of Dawn', col: C.green, glyph: 'sun' },
+  sandrone: { epithet: 'Heir of Teatime', col: C.wine, glyph: 'cup' },
+  pulonia: { epithet: 'Heir of Clockwork', col: C.maroon, glyph: 'gear' },
+  aino: { epithet: 'Heir of Sparks', col: C.pink, glyph: 'bolt' },
 };
 const WIP = p => p.status === 'wip';
 const FALLBACK = [
@@ -71,10 +73,32 @@ const glyph = (kind, col, id = 'm') => ({
     const P = (ang, r) => `${(Math.cos(ang) * r).toFixed(1)} ${(Math.sin(ang) * r).toFixed(1)}`;
     return `${k ? 'L' : 'M'}${P(a - t * 1.6, 18)}L${P(a - t, 25)}L${P(a + t, 25)}L${P(a + t * 1.6, 18)}`;
   }).join('')}Z" fill="${col}"/><circle r="8" fill="${C.cream}"/>`,
-  signal: `<circle cy="12" r="5" fill="${col}"/>
-         ${[12, 21, 30].map(r => `<path d="M${-r * .78} ${12 - r * .62}A${r} ${r} 0 0 1 ${r * .78} ${12 - r * .62}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`).join('')}`,
-  sun: `<circle r="11" fill="${col}"/>
-         <g stroke="${col}" stroke-width="3.4" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map(r => `<path d="M0 -17V-25" transform="rotate(${r})"/>`).join('')}</g>`,
+  // a teacup on its saucer, with steam
+  cup: `<path d="M-17 -6H17Q16 14 0 17Q-16 14 -17 -6Z" fill="${col}"/>
+         <path d="M16 -2C27 -2 27 11 14 11" fill="none" stroke="${col}" stroke-width="3.4"/>
+         <ellipse cy="20" rx="24" ry="4.5" fill="${col}"/>
+         <path d="M-7 -12q-4 -6 0 -12M7 -12q-4 -6 0 -12" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`,
+  // a hex bolt seen from the side
+  bolt: `<path d="M-15 -24H15L19 -17L15 -10H-15L-19 -17Z" fill="${col}"/>
+         <rect x="-8" y="-10" width="16" height="34" fill="${col}"/>
+         <path d="M-8 -3L8 1M-8 5L8 9M-8 13L8 17" stroke="${C.cream}" stroke-width="2"/>`,
+  // four moons stacked, waxing from crescent to full (lit shapes only, so it works on any background)
+  moons: `<g fill="${col}">
+         <path d="M0 -28A7 7 0 0 1 0 -14A3.5 7 0 0 0 0 -28Z"/>
+         <path d="M0 -14A7 7 0 0 1 0 0Z"/>
+         <path d="M0 0A7 7 0 0 1 0 14A3.5 7 0 0 1 0 0Z"/>
+         <circle cy="21" r="7"/></g>
+         <g fill="none" stroke="${col}" stroke-width="1.2">${[-21, -7, 7, 21].map(y => `<circle cy="${y}" r="7"/>`).join('')}</g>`,
+  // a descending stake with an ornate guard
+  stake: `<g fill="${col}"><path d="M0 -30L4 -25L0 -20L-4 -25Z"/><rect x="-1.6" y="-21" width="3.2" height="6"/>
+         <path d="M-14 -14Q-8 -20 -3 -15H3Q8 -20 14 -14Q8 -12 4 -11H-4Q-8 -12 -14 -14Z"/>
+         <path d="M-3.4 -11H3.4L2 18L0 24L-2 18Z"/>
+         <path d="M-9 17Q-4 15 0 22Q4 15 9 17Q4 21 0 29Q-4 21 -9 17Z"/></g>`,
+  // a winged microphone on its stand
+  mic: `<g fill="${col}"><path d="M-8 -16C-16 -26 -26 -26 -30 -24C-24 -20 -18 -16 -8 -10Z"/><path d="M8 -16C16 -26 26 -26 30 -24C24 -20 18 -16 8 -10Z"/>
+         <rect x="-7" y="-28" width="14" height="22" rx="7"/></g>
+         <path d="M-5 -21H5M-5 -16H5M-5 -11H5" stroke="${C.cream}" stroke-width="1.4"/>
+         <path d="M0 -6V20M0 20L-10 28M0 20L10 28" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`,
 }[kind]);
 
 // ---------------------------------------------------------------- assets
@@ -120,7 +144,7 @@ function header(content) {
   <path d="${infinityPath(548, 108, 18, 8)}" fill="none" stroke="${C.cream}" stroke-width="1.6"/>
   <text x="372" y="134" text-anchor="middle" font-family="${SANS}" font-size="12" letter-spacing="5" fill="${C.muted}">PROLOGUE · THE CHRONICLER</text>
   ${nameLines.map((l, i) => `<text x="372" y="${nameLines.length > 1 ? 186 + i * 42 : 206}" text-anchor="middle" font-family="${SANS}" font-size="36" font-weight="700" fill="${C.ink}">${esc(l)}</text>`).join('\n  ')}
-  <text x="372" y="262" text-anchor="middle" font-family="${SERIF}" font-size="18" font-style="italic" fill="${C.muted}">${esc(content.user)}</text>
+  <text x="372" y="262" text-anchor="middle" font-family="${SERIF}" font-size="18" font-style="italic" fill="${C.muted}">${esc(content.user)}${content.userKanji ? `<tspan font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-style="normal" font-size="16">  ${esc(content.userKanji)}</tspan>` : ''}</text>
   <path d="M292 284h64M388 284h64" stroke="${C.line2}"/><path d="M372 277l7 7-7 7-7-7z" fill="${C.arrow}"/>
   <text x="372" y="316" text-anchor="middle" font-family="${SANS}" font-size="14" font-weight="600" letter-spacing="4" fill="${C.arrow}">${esc(content.role.toUpperCase())}</text>
   <text x="372" y="352" text-anchor="middle" font-family="${SERIF}" font-size="14" font-style="italic" fill="${C.muted}">“Every cycle the tale is written anew —</text>
@@ -269,8 +293,41 @@ const footer = () => `
   <text x="600" y="118" text-anchor="middle" font-family="${SANS}" font-size="12" letter-spacing="4" fill="${C.muted}">— AS I'VE WRITTEN · TO BE CONTINUED —</text>
 </svg>`;
 
+// ---------------------------------------------------------------- prologue (a page of the chronicle)
+const pageBack = (W, H) => `<rect x="40" y="6" width="720" height="${H - 12}" rx="10" fill="${C.cream}" stroke="${C.line}"/>
+  <rect x="52" y="18" width="696" height="${H - 36}" rx="6" fill="none" stroke="${C.line2}"/>
+  ${column(84, 40, H - 110, 24)}${column(716, 40, H - 110, 24)}`;
+
+const pageDivider = (x, y) => `<path d="M${x - 210} ${y}H${x - 64}M${x + 64} ${y}H${x + 210}" stroke="${C.line2}" stroke-width="1.2"/>
+  ${wing(x - 18, y - 8, -1)}${wing(x + 18, y - 8, 1)}
+  <path d="M${x} ${y - 9}l9 9-9 9-9-9z" fill="${C.arrow}"/><path d="M${x} ${y - 4}l4 4-4 4-4-4z" fill="${C.cream}"/>`;
+
+const prologue = content => prologuePanel(content, {
+  serif: SERIF, sans: SANS, ink: C.ink, muted: C.muted, accent: '#8a3b1d',
+  emblem: { fg: '#ecdfc2', bg: '#2c3656', ring: C.line2 },
+  back: pageBack, divider: pageDivider, seal: () => '',
+});
+
+// ---------------------------------------------------------------- closing letter (parchment with a wax seal)
+const closingLetter = content => letterPanel(content, {
+  greeting: 'Dear Trailblazer,',
+  ps: 'Open any file below to reach me.',
+  ink: '#3a2a1e', faint: C.line,
+  paper: (W, H) => `<defs><radialGradient id="parch" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#f7f0de"/><stop offset=".8" stop-color="#ecdfc0"/><stop offset="1" stop-color="#d9c59a"/></radialGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".4"/></filter></defs>
+    <g filter="url(#sh)"><path d="M110 16Q300 8 500 14T692 14Q698 ${H * .5} 690 ${H - 14}Q500 ${H - 6} 300 ${H - 12}T108 ${H - 12}Q102 ${H * .5} 110 16Z" fill="url(#parch)"/></g>
+    <rect x="124" y="30" width="552" height="${H - 60}" rx="4" fill="none" stroke="${C.line2}" stroke-opacity=".6"/>`,
+  deco: () => `<path d="M560 46H648" stroke="${C.line2}"/><path d="M656 40l6 6-6 6-6-6z" fill="${C.arrow}"/>`,
+  seal: (x, y) => `<g transform="translate(${x + 12} ${y})">
+    <path d="M0 -19C8 -21 16 -14 18 -6C22 2 16 12 8 16C0 21 -10 18 -15 11C-21 3 -18 -9 -10 -15C-6 -18 -3 -19 0 -19Z" fill="#a8263c"/>
+    <circle r="12" fill="#c43b4e" stroke="#7e1a2a"/>
+    <path d="${infinityPath(0, 0, 14, 7)}" fill="none" stroke="#f6d9dc" stroke-width="1.6"/></g>`,
+});
+
 function assets(content) {
   const out = {
+    'letter.svg': closingLetter(content),
+    'prologue.svg': prologue(content),
     'header.svg': header(content),
     'divider.svg': divider(),
     'footer.svg': footer(),
@@ -301,7 +358,7 @@ ${ch(0)}
 
 <br/><br/>
 
-${content.bio.map(md).join('<br/>\n')}
+<img src="${a('prologue.svg')}" width="85%" alt="${esc(prologueAlt(content))}"/>
 
 ${div}
 
@@ -342,7 +399,7 @@ ${ch(4)}
 
 <br/><br/>
 
-<i>${esc(content.closing)}</i>
+<img src="${a('letter.svg')}" width="85%" alt="${esc(content.closing)}"/>
 
 <br/><br/>
 

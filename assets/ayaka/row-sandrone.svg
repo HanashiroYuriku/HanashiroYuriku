@@ -31,9 +31,9 @@
   <text x="95" y="74" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第弐番</text>
 
   <!-- writing on the wood -->
-  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Sandrone <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#7a5530">· Maples over the Stream</tspan></text>
+  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Sandrone <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#7a5530">· Marionette Guillotin</tspan></text>
   <text x="194" y="64" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">A strictly typed, modular Next.js frontend template for multi-tenant SaaS, ERP,</text><text x="194" y="82" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">kiosk/POS with offline sales, and admin dashboards.</text>
-  <text x="194" y="104" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#c0532a">Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · TanStack Query</text>
+  <text x="194" y="104" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#a3262f">Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · TanStack Query</text>
 
   <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
   <g transform="translate(724 66) rotate(-6)">

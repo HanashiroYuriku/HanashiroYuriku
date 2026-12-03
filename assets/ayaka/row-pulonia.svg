@@ -31,9 +31,9 @@
   <text x="95" y="74" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第陸番</text>
 
   <!-- writing on the wood -->
-  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Pulonia <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#7a5530">· Paulownia in Bloom</tspan><tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#3b4a8f">  · IN PROGRESS</tspan></text>
+  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Pulonia <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="400" font-size="13" fill="#7a5530">· Clockwork Marionette</tspan><tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#3b4a8f">  · IN PROGRESS</tspan></text>
   <text x="194" y="64" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">A network pinger built on the Columbina template, with Clean Architecture, CQRS,</text><text x="194" y="82" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">JWT auth and health checks.</text>
-  <text x="194" y="104" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#2f7f6f">.NET · MySQL · EF Core · Cortex.Mediator · FluentValidation · Serilog</text>
+  <text x="194" y="104" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#6e1f2a">.NET · MySQL · EF Core · Cortex.Mediator · FluentValidation · Serilog</text>
 
   <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
   <g transform="translate(724 66) rotate(-6)">

@@ -39,7 +39,7 @@
   <text x="372" y="134" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" letter-spacing="5" fill="#8a8274">PROLOGUE · THE CHRONICLER</text>
   <text x="372" y="186" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="36" font-weight="700" fill="#3a3530">Dionisius Geovanni</text>
   <text x="372" y="228" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="36" font-weight="700" fill="#3a3530">Caesario</text>
-  <text x="372" y="262" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="18" font-style="italic" fill="#8a8274">HanashiroYuriku</text>
+  <text x="372" y="262" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="18" font-style="italic" fill="#8a8274">HanashiroYuriku<tspan font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-style="normal" font-size="16">  花城優莉玖</tspan></text>
   <path d="M292 284h64M388 284h64" stroke="#b9aa8c"/><path d="M372 277l7 7-7 7-7-7z" fill="#c0693a"/>
   <text x="372" y="316" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="4" fill="#c0693a">BACKEND &amp; GOLANG ENTHUSIAST</text>
   <text x="372" y="352" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="14" font-style="italic" fill="#8a8274">“Every cycle the tale is written anew —</text>
@@ -58,25 +58,32 @@
   
   <rect x="652" y="182" width="92" height="92" rx="4" fill="#7e5fae"/>
   <rect x="656" y="186" width="84" height="84" rx="2" fill="none" stroke="#f3eee2" stroke-opacity=".55"/>
-  <g transform="translate(698 228) scale(1.1)"><mask id="t0"><circle r="24" fill="#fff"/><circle cx="11" cy="-8" r="20" fill="#000"/></mask>
-         <circle r="24" fill="#f3eee2" mask="url(#t0)"/>
-         <path d="M14 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f3eee2"/></g>
+  <g transform="translate(698 228) scale(1.1)"><g fill="#f3eee2">
+         <path d="M0 -28A7 7 0 0 1 0 -14A3.5 7 0 0 0 0 -28Z"/>
+         <path d="M0 -14A7 7 0 0 1 0 0Z"/>
+         <path d="M0 0A7 7 0 0 1 0 14A3.5 7 0 0 1 0 0Z"/>
+         <circle cy="21" r="7"/></g>
+         <g fill="none" stroke="#f3eee2" stroke-width="1.2"><circle cy="-21" r="7"/><circle cy="-7" r="7"/><circle cy="7" r="7"/><circle cy="21" r="7"/></g></g>
   <g class="new"><rect x="710" y="176" width="40" height="16" rx="3" fill="#e58a2c"/><text x="730" y="188" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">New</text></g>
   <text x="652" y="296" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#8a8274">Chapter I</text>
   <text x="652" y="314" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#3a3530">Heir of Order</text>
   <text x="652" y="331" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8274">Columbina</text>
-  <rect x="762" y="182" width="92" height="92" rx="4" fill="#d0702a"/>
+  <rect x="762" y="182" width="92" height="92" rx="4" fill="#a3262f"/>
   <rect x="766" y="186" width="84" height="84" rx="2" fill="none" stroke="#f3eee2" stroke-opacity=".55"/>
-  <g transform="translate(808 228) scale(1.1)"><path d="M17.2 -5.4L24.5 -4.8L24.5 4.8L17.2 5.4L16.0 8.3L20.7 14.0L14.0 20.7L8.3 16.0L5.4 17.2L4.8 24.5L-4.8 24.5L-5.4 17.2L-8.3 16.0L-14.0 20.7L-20.7 14.0L-16.0 8.3L-17.2 5.4L-24.5 4.8L-24.5 -4.8L-17.2 -5.4L-16.0 -8.3L-20.7 -14.0L-14.0 -20.7L-8.3 -16.0L-5.4 -17.2L-4.8 -24.5L4.8 -24.5L5.4 -17.2L8.3 -16.0L14.0 -20.7L20.7 -14.0L16.0 -8.3Z" fill="#f3eee2"/><circle r="8" fill="#f3eee2"/></g>
+  <g transform="translate(808 228) scale(1.1)"><path d="M-17 -6H17Q16 14 0 17Q-16 14 -17 -6Z" fill="#f3eee2"/>
+         <path d="M16 -2C27 -2 27 11 14 11" fill="none" stroke="#f3eee2" stroke-width="3.4"/>
+         <ellipse cy="20" rx="24" ry="4.5" fill="#f3eee2"/>
+         <path d="M-7 -12q-4 -6 0 -12M7 -12q-4 -6 0 -12" fill="none" stroke="#f3eee2" stroke-width="2.6" stroke-linecap="round"/></g>
   
   <text x="762" y="296" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#8a8274">Chapter II</text>
-  <text x="762" y="314" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#3a3530">Heir of Craft</text>
+  <text x="762" y="314" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#3a3530">Heir of Teatime</text>
   <text x="762" y="331" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8274">Sandrone</text>
   <rect x="872" y="182" width="92" height="92" rx="4" fill="#e0b12a"/>
   <rect x="876" y="186" width="84" height="84" rx="2" fill="none" stroke="#f3eee2" stroke-opacity=".55"/>
-  <g transform="translate(918 228) scale(1.1)"><g fill="#f3eee2"><ellipse cx="-12" cy="16" rx="8" ry="6" transform="rotate(-20 -12 16)"/>
-         <ellipse cx="14" cy="10" rx="8" ry="6" transform="rotate(-20 14 10)"/></g>
-         <path d="M-5 14V-20L21 -26V8M-5 -12L21 -18" fill="none" stroke="#f3eee2" stroke-width="3"/></g>
+  <g transform="translate(918 228) scale(1.1)"><g fill="#f3eee2"><path d="M-8 -16C-16 -26 -26 -26 -30 -24C-24 -20 -18 -16 -8 -10Z"/><path d="M8 -16C16 -26 26 -26 30 -24C24 -20 18 -16 8 -10Z"/>
+         <rect x="-7" y="-28" width="14" height="22" rx="7"/></g>
+         <path d="M-5 -21H5M-5 -16H5M-5 -11H5" stroke="#f3eee2" stroke-width="1.4"/>
+         <path d="M0 -6V20M0 20L-10 28M0 20L10 28" fill="none" stroke="#f3eee2" stroke-width="3" stroke-linecap="round"/></g>
   
   <text x="872" y="296" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#8a8274">Chapter III</text>
   <text x="872" y="314" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#3a3530">Heir of Song</text>

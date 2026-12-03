@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 482" width="800" height="482" role="img" aria-label="An Informatics graduate from Universitas Atma Jaya Yogyakarta specializing in backend development, currently working as an IT Specialist at Indomaret Group. I am deeply passionate about building scalable, maintainable, and high-performance applications, with a strong focus on Clean Architecture and Modular Structures. Currently: IT Specialist, Indomaret Group. Education: B.S. in Informatics, Universitas Atma Jaya Yogyakarta. Based in: Bekasi, West Java, Indonesia. Craft: Backend Engineering, Go &amp; .NET · Clean, Hexagonal &amp; Vertical Slice Architecture · CQRS.">
+  <rect x="40" y="6" width="720" height="470" rx="10" fill="#f3eee2" stroke="#cdbfa4"/>
+  <rect x="52" y="18" width="696" height="446" rx="6" fill="none" stroke="#b9aa8c"/>
+  
+  <g fill="none" stroke="#b9aa8c" stroke-width="1.4">
+    <path d="M62 40h44M66 46h36"/>
+    <path d="M68 46q-6 6 0 12M100 46q6 6 0 12"/>
+    <rect x="72" y="58" width="24" height="372"/>
+    <path d="M76.8 64v360"/><path d="M81.6 64v360"/><path d="M86.4 64v360"/><path d="M91.2 64v360"/>
+    <path d="M66 430h36M60 438h48"/>
+  </g>
+  <g fill="none" stroke="#b9aa8c" stroke-width="1.4">
+    <path d="M694 40h44M698 46h36"/>
+    <path d="M700 46q-6 6 0 12M732 46q6 6 0 12"/>
+    <rect x="704" y="58" width="24" height="372"/>
+    <path d="M708.8 64v360"/><path d="M713.6 64v360"/><path d="M718.4 64v360"/><path d="M723.2 64v360"/>
+    <path d="M698 430h36M692 438h48"/>
+  </g>
+  <text x="400" y="66" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#3a3530"><tspan>An</tspan><tspan> Informatics</tspan><tspan> graduate</tspan><tspan> from</tspan><tspan font-weight="700" fill="#8a3b1d"> Universitas</tspan><tspan font-weight="700" fill="#8a3b1d"> Atma</tspan><tspan font-weight="700" fill="#8a3b1d"> Jaya</tspan><tspan font-weight="700" fill="#8a3b1d"> Yogyakarta</tspan></text>
+  <text x="400" y="92" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#3a3530"><tspan>specializing</tspan><tspan> in</tspan><tspan> backend</tspan><tspan> development,</tspan><tspan> currently</tspan><tspan> working</tspan><tspan> as</tspan><tspan> an</tspan><tspan font-weight="700" fill="#8a3b1d"> IT</tspan></text>
+  <text x="400" y="118" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#3a3530"><tspan font-weight="700" fill="#8a3b1d">Specialist</tspan><tspan font-weight="700" fill="#8a3b1d"> at</tspan><tspan font-weight="700" fill="#8a3b1d"> Indomaret</tspan><tspan font-weight="700" fill="#8a3b1d"> Group</tspan><tspan>.</tspan><tspan> I</tspan><tspan> am</tspan><tspan> deeply</tspan><tspan> passionate</tspan><tspan> about</tspan><tspan> building</tspan></text>
+  <text x="400" y="144" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#3a3530"><tspan>scalable,</tspan><tspan> maintainable,</tspan><tspan> and</tspan><tspan> high-performance</tspan><tspan> applications,</tspan><tspan> with</tspan><tspan> a</tspan><tspan> strong</tspan></text>
+  <text x="400" y="170" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15.5" fill="#3a3530"><tspan>focus</tspan><tspan> on</tspan><tspan font-weight="700" fill="#8a3b1d"> Clean</tspan><tspan font-weight="700" fill="#8a3b1d"> Architecture</tspan><tspan> and</tspan><tspan font-weight="700" fill="#8a3b1d"> Modular</tspan><tspan font-weight="700" fill="#8a3b1d"> Structures</tspan><tspan>.</tspan></text>
+  <path d="M190 204H336M464 204H610" stroke="#b9aa8c" stroke-width="1.2"/>
+  
+  <g fill="#f3eee2" stroke="#b9aa8c" stroke-width="1.2" transform="translate(382 196) scale(-1 1)">
+    <path d="M0 0C14 -10 34 -12 52 -6C38 -2 22 2 0 6Z"/>
+    <path d="M0 6C12 2 28 2 44 6C32 10 18 12 0 12Z"/>
+    <path d="M0 12C10 10 22 12 34 16C24 19 12 19 0 17Z"/>
+  </g>
+  <g fill="#f3eee2" stroke="#b9aa8c" stroke-width="1.2" transform="translate(418 196) scale(1 1)">
+    <path d="M0 0C14 -10 34 -12 52 -6C38 -2 22 2 0 6Z"/>
+    <path d="M0 6C12 2 28 2 44 6C32 10 18 12 0 12Z"/>
+    <path d="M0 12C10 10 22 12 34 16C24 19 12 19 0 17Z"/>
+  </g>
+  <path d="M400 195l9 9-9 9-9-9z" fill="#c0693a"/><path d="M400 200l4 4-4 4-4-4z" fill="#f3eee2"/>
+  
+  <g transform="translate(172 272)">
+    <circle r="36" fill="#2c3656"/>
+    <circle r="36" fill="none" stroke="#b9aa8c" stroke-width="1.6"/>
+    <circle r="32" fill="none" stroke="#b9aa8c" stroke-opacity=".45"/>
+    <g transform="scale(.86)">
+    <path d="M0 -30L30 0L0 30L-30 0Z" fill="none" stroke="#ecdfc2" stroke-width="1.4"/>
+    <path d="M-34 -2H-24M-32 3H-22M24 -2H34M22 3H32" stroke="#ecdfc2" stroke-width="1.8" stroke-linecap="round"/>
+    <g fill="#ecdfc2"><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(0)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(72)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(144)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(216)"/><circle cy="-2.6" r="2" transform="translate(0 -27) rotate(288)"/></g>
+    <circle cy="-27" r="1.2" fill="#2c3656"/>
+    <g transform="translate(0 8)">
+      <circle r="9.5" fill="none" stroke="#ecdfc2" stroke-width="1.4"/>
+      <g transform="rotate(0)"><circle cy="-4" r="2.6" fill="#ecdfc2"/><path d="M2.6 -4A5.5 5.5 0 0 1 -3.6 3.4" fill="none" stroke="#ecdfc2" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(120)"><circle cy="-4" r="2.6" fill="#ecdfc2"/><path d="M2.6 -4A5.5 5.5 0 0 1 -3.6 3.4" fill="none" stroke="#ecdfc2" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(240)"><circle cy="-4" r="2.6" fill="#ecdfc2"/><path d="M2.6 -4A5.5 5.5 0 0 1 -3.6 3.4" fill="none" stroke="#ecdfc2" stroke-width="1.8" stroke-linecap="round"/></g>
+    </g>
+    <g fill="#ecdfc2">
+      <path d="M-25 -17Q0 -22 25 -17L23 -12.5Q0 -16 -23 -12.5Z"/>
+      <rect x="-21" y="-7" width="42" height="3.4" rx="1"/>
+      <rect x="-17" y="-13" width="4.4" height="35" rx="1"/><rect x="12.6" y="-13" width="4.4" height="35" rx="1"/>
+      <rect x="-2" y="-13" width="4" height="6"/>
+      <rect x="-19" y="21" width="8.4" height="3" rx="1"/><rect x="10.6" y="21" width="8.4" height="3" rx="1"/>
+    </g></g>
+  </g>
+  <text x="220" y="256" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#8a8274">CURRENTLY</text>
+  <text x="220" y="277" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#3a3530">IT Specialist</text>
+  <text x="220" y="296" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">Indomaret Group</text>
+  <g transform="translate(442 272)">
+    <circle r="36" fill="#2c3656"/>
+    <circle r="36" fill="none" stroke="#b9aa8c" stroke-width="1.6"/>
+    <circle r="32" fill="none" stroke="#b9aa8c" stroke-opacity=".45"/>
+    <g transform="scale(.86)">
+    <path d="M25.5 0.0L28.8 3.2L28.3 6.5L24.1 8.4L23.0 11.1L24.6 15.4L22.7 18.1L18.0 18.0L15.9 19.9L15.4 24.6L12.6 26.1L8.4 24.1L5.7 24.9L3.2 28.8L0.0 29.0L-2.9 25.3L-5.7 24.9L-9.6 27.4L-12.6 26.1L-13.6 21.6L-15.9 19.9L-20.5 20.5L-22.7 18.1L-21.6 13.6L-23.0 11.1L-27.4 9.6L-28.3 6.5L-25.3 2.9L-25.5 0.0L-28.8 -3.2L-28.3 -6.5L-24.1 -8.4L-23.0 -11.1L-24.6 -15.4L-22.7 -18.1L-18.0 -18.0L-15.9 -19.9L-15.4 -24.6L-12.6 -26.1L-8.4 -24.1L-5.7 -24.9L-3.2 -28.8L-0.0 -29.0L2.9 -25.3L5.7 -24.9L9.6 -27.4L12.6 -26.1L13.6 -21.6L15.9 -19.9L20.5 -20.5L22.7 -18.1L21.6 -13.6L23.0 -11.1L27.4 -9.6L28.3 -6.5L25.3 -2.9Z" fill="none" stroke="#ecdfc2" stroke-width="1.6"/>
+    <circle r="22" fill="none" stroke="#ecdfc2" stroke-opacity=".5"/>
+    <g fill="#ecdfc2">
+      <rect x="2" y="-17" width="18" height="2.6" rx="1"/>
+      <circle cx="4" cy="-12" r="3"/><circle cx="18" cy="-12" r="3"/>
+      <rect x="6" y="-13" width="10" height="3"/>
+      <rect x="7" y="-9" width="8" height="25"/>
+      <rect x="4.5" y="16" width="13" height="3" rx="1"/>
+    </g>
+    <path d="M9.5 -7V14M11 -7V14M12.5 -7V14" stroke="#2c3656" stroke-width=".8"/>
+    <path d="M1 -16L-6 -19L-7 -12L-15 -15L-13 -8L-21 -7L-16 -2L-22 3L-15 5L-18 11L-10 10L-9 17L-3 12L1 16Z" fill="#ecdfc2"/>
+    <path d="M-5 -8L-15 -2L-13 3L-6 3L-4 8L1 6L1 -10Z" fill="#2c3656"/>
+    <path d="M-15 -2L-18 0L-14 2" fill="#ecdfc2"/>
+    <circle cx="-8" cy="-4" r="1.3" fill="#ecdfc2"/></g>
+  </g>
+  <text x="490" y="256" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#8a8274">EDUCATION</text>
+  <text x="490" y="277" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#3a3530">B.S. in Informatics</text>
+  <text x="490" y="296" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">Universitas Atma Jaya</text><text x="490" y="312" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">Yogyakarta</text>
+  <g transform="translate(172 376)">
+    <circle r="36" fill="#2c3656"/>
+    <circle r="36" fill="none" stroke="#b9aa8c" stroke-width="1.6"/>
+    <circle r="32" fill="none" stroke="#b9aa8c" stroke-opacity=".45"/>
+    <g transform="scale(.86)">
+    <path d="M0 30C-9 16 -19 4 -19 -9C-19 -22 -10 -29 0 -31C10 -29 19 -22 19 -9C19 4 9 16 0 30Z" fill="none" stroke="#ecdfc2" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-12 -5A12 12 0 0 1 12 -5Z" fill="#ecdfc2" fill-opacity=".55"/>
+    <path d="M0 -16L8 -6L0 5L-8 -6Z" fill="#3ec8f0" stroke="#9ff3ff" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0 -16L0 5" stroke="#bff6ff" stroke-opacity=".7"/>
+    <circle cy="13" r="2" fill="#ecdfc2"/></g>
+  </g>
+  <text x="220" y="360" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#8a8274">BASED IN</text>
+  <text x="220" y="381" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#3a3530">Bekasi</text>
+  <text x="220" y="400" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">West Java, Indonesia</text>
+  <g transform="translate(442 376)">
+    <circle r="36" fill="#2c3656"/>
+    <circle r="36" fill="none" stroke="#b9aa8c" stroke-width="1.6"/>
+    <circle r="32" fill="none" stroke="#b9aa8c" stroke-opacity=".45"/>
+    <g transform="scale(.86)">
+    <path d="M0 -31L31 0L0 31L-31 0Z" fill="none" stroke="#ecdfc2" stroke-width="1.4"/>
+    <path d="M0 -26L26 0L0 26L-26 0Z" fill="none" stroke="#ecdfc2" stroke-opacity=".4"/>
+    <circle r="13" fill="none" stroke="#ecdfc2" stroke-width="2.6"/>
+    <path transform="rotate(0)" d="M0 7C-15 -1 -12 -21 0 -25C12 -21 15 -1 0 7Z" fill="none" stroke="#ecdfc2" stroke-width="2.6" stroke-linejoin="round"/><path transform="rotate(120)" d="M0 7C-15 -1 -12 -21 0 -25C12 -21 15 -1 0 7Z" fill="none" stroke="#ecdfc2" stroke-width="2.6" stroke-linejoin="round"/><path transform="rotate(240)" d="M0 7C-15 -1 -12 -21 0 -25C12 -21 15 -1 0 7Z" fill="none" stroke="#ecdfc2" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle transform="rotate(60)" cy="-20" r="1.8" fill="#ecdfc2"/><circle transform="rotate(180)" cy="-20" r="1.8" fill="#ecdfc2"/><circle transform="rotate(300)" cy="-20" r="1.8" fill="#ecdfc2"/></g>
+  </g>
+  <text x="490" y="360" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#8a8274">CRAFT</text>
+  <text x="490" y="381" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#3a3530">Backend Engineering</text>
+  <text x="490" y="400" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">Go &amp; .NET · Clean, Hexagonal &amp;</text><text x="490" y="416" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">Vertical Slice Architecture ·</text><text x="490" y="432" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3a3530" fill-opacity=".78">CQRS</text>
+  
+</svg>
