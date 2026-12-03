@@ -39,29 +39,59 @@ module.exports = {
     {
       title: 'Frameworks & Libraries',
       items: [
+        // Go
         { label: 'Fiber', logo: 'go' },
         { label: 'GORM' },
+        { label: 'Bubble Tea' },
+        // .NET
         { label: '.NET', logo: 'dotnet' },
         { label: 'EF Core', logo: 'dotnet' },
-        { label: 'MediatR (CQRS)' },
+        { label: 'MediatR' },
+        { label: 'Cortex.Mediator' },
+        { label: 'FluentValidation' },
         { label: 'Serilog' },
+        { label: 'JWT', logo: 'jsonwebtokens' },
+        // web
         { label: 'Next.js', logo: 'nextdotjs' },
+        { label: 'React', logo: 'react' },
+        { label: 'Tailwind CSS', logo: 'tailwindcss' },
+        { label: 'shadcn/ui', logo: 'shadcnui' },
+        { label: 'TanStack Query', logo: 'reactquery' },
         { label: 'Laravel', logo: 'laravel' },
       ],
     },
     {
-      title: 'Databases, Caching & Paradigms',
+      title: 'Databases & Caching',
       items: [
         { label: 'PostgreSQL', logo: 'postgresql' },
         { label: 'MySQL', logo: 'mysql' },
         { label: 'MariaDB', logo: 'mariadb' },
         { label: 'Redis', logo: 'redis' },
+      ],
+    },
+    {
+      title: 'Architecture & Patterns',
+      items: [
         { label: 'Clean Architecture' },
+        { label: 'Hexagonal Architecture' },
+        { label: 'Vertical Slice Architecture' },
+        { label: 'CQRS' },
       ],
     },
   ],
 
+  // what a project's major version says about how it was made
+  versions: {
+    intro: [
+      'Every project here started as my own work. The original stays available as v1.x;',
+      'when a finished v1 is refined with AI assistance (Claude Code), it continues as v2.0.0+.',
+    ],
+    v1: { tag: 'v1 · Original', note: 'v1.x', text: 'The original, built by hand' },
+    v2: { tag: 'v2 · AI-Enhanced', note: 'v2.0.0+', text: 'The original, refined with AI assistance' },
+  },
+
   // key: a short id; themes look it up for each project's colour and emblem
+  // version: 'v1' (default) or 'v2'; status: 'wip' while still being built
   projects: [
     {
       key: 'columbina', name: 'Columbina', url: 'https://github.com/HanashiroYuriku/Columbina',
@@ -69,7 +99,7 @@ module.exports = {
       stack: ['.NET', 'MySQL', 'Cortex.Mediator', 'RFC 7807', 'EF Core', 'Fluent API Configuration'],
     },
     {
-      key: 'sandrone', name: 'Sandrone', url: 'https://github.com/HanashiroYuriku/sandrone',
+      key: 'sandrone', name: 'Sandrone', url: 'https://github.com/HanashiroYuriku/sandrone', version: 'v2',
       desc: 'A strictly typed, modular Next.js frontend template for multi-tenant SaaS, ERP, kiosk/POS with offline sales, and admin dashboards.',
       stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query'],
     },
@@ -79,7 +109,7 @@ module.exports = {
       stack: ['Go', 'Bubble Tea'],
     },
     {
-      key: 'ayaka', name: 'Ayaka', url: 'https://github.com/HanashiroYuriku/ayaka',
+      key: 'ayaka', name: 'Ayaka', url: 'https://github.com/HanashiroYuriku/ayaka', version: 'v2',
       desc: 'A backend service designed with strict adherence to Clean Architecture patterns.',
       stack: ['Go', 'GORM', 'PostgreSQL'],
     },

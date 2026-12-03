@@ -132,7 +132,7 @@ function activitySvg({ days, yearTotal }, t, user) {
   const [px, py] = pts[peakI];
   const peak = last[peakI].count ? `
   ${t.peakMark ? t.peakMark(px, py) : `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${t.peak}" stroke="${t.panel}" stroke-width="2"/>`}
-  <text x="${px.toFixed(1)}" y="${(py - 12).toFixed(1)}" text-anchor="middle" font-family="${F}" font-size="12" font-weight="700" fill="${t.ink}">${last[peakI].count}</text>` : '';
+  <text x="${px.toFixed(1)}" y="${(py - (t.peakLabelGap || 12)).toFixed(1)}" text-anchor="middle" font-family="${F}" font-size="12" font-weight="700" fill="${t.ink}">${last[peakI].count}</text>` : '';
 
   // the year as a heatmap (sequential: one hue)
   const weeks = [];

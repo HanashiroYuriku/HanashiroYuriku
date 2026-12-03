@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 158" width="800" height="158" role="img" aria-label="Every project here started as my own work. The original stays available as v1.x; when a finished v1 is refined with AI assistance (Claude Code), it continues as v2.0.0+. v1.x: The original, built by hand. v2.0.0+: The original, refined with AI assistance.">
+  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f1e8d4"/></linearGradient>
+    <filter id="sh" x="-5%" y="-20%" width="110%" height="160%"><feDropShadow dx="1" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".4"/></filter></defs>
+  <g transform="rotate(-.6 400 79)">
+    <path d="M92 14L111.3 14.6L130.5 14.2L149.8 14.9L169.0 14.1L188.3 13.1L207.5 14.9L226.8 13.4L246.0 12.9L265.3 13.8L284.5 13.5L303.8 14.7L323.0 14.9L342.3 13.0L361.5 14.6L380.8 14.5L400.0 12.9L419.3 13.6L438.5 13.5L457.8 14.3L477.0 15.1L496.3 13.0L515.5 13.1L534.8 13.0L554.0 14.0L573.3 13.0L592.5 13.0L611.8 15.0L631.0 14.9L650.3 13.7L669.5 14.7L688.8 15.0L708.0 13.8L711 146L694.0 146.0L680.0 146.4L666.0 146.3L652.0 146.0L638.0 145.6L624.0 145.3L610.0 145.0L596.0 146.6L582.0 147.7L568.0 144.3L554.0 147.3L540.0 144.4L526.0 145.4L512.0 145.6L498.0 147.5L484.0 146.4L470.0 146.5L456.0 144.3L442.0 145.1L428.0 144.6L414.0 146.8L400.0 146.5L386.0 144.6L372.0 146.1L358.0 145.1L344.0 144.7L330.0 147.0L316.0 145.8L302.0 146.2L288.0 147.5L274.0 146.6L260.0 147.1L246.0 145.5L232.0 145.5L218.0 145.3L204.0 146.1L190.0 147.3L176.0 145.9L162.0 147.1L148.0 146.7L134.0 146.8L120.0 146.6L106.0 144.9L92.0 145.9Z" fill="url(#paper)" filter="url(#sh)"/>
+    <rect x="104" y="22" width="592" height="116" fill="none" stroke="#2b4f9e" stroke-opacity=".55"/>
+    <text x="400" y="44" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="13" fill="#2b2418">Every project here started as my own work. The original stays available as v1.x;</text><text x="400" y="62" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="13" fill="#2b2418">when a finished v1 is refined with AI assistance (Claude Code), it continues as v2.0.0+.</text>
+    <path d="M170 74H384M416 74H630" stroke="#2b4f9e" stroke-opacity=".3" stroke-dasharray="2 4"/><g transform="translate(400 74)" opacity="1">
+    <path d="M0.0 -8.0L6.9 -4.0L6.9 4.0L0.0 8.0L-6.9 4.0L-6.9 -4.0Z" fill="none" stroke="#2b4f9e" stroke-width="1.0" stroke-linejoin="round"/>
+    <path d="M0.0 -5.9L5.1 -3.0L5.1 3.0L0.0 5.9L-5.1 3.0L-5.1 -3.0Z" fill="#2b4f9e" fill-opacity=".12" stroke="#2b4f9e" stroke-width="1.0"/>
+    <g fill="#2b4f9e"><circle cy="-2.4" r="1.6" transform="rotate(0)"/><circle cy="-2.4" r="1.6" transform="rotate(72)"/><circle cy="-2.4" r="1.6" transform="rotate(144)"/><circle cy="-2.4" r="1.6" transform="rotate(216)"/><circle cy="-2.4" r="1.6" transform="rotate(288)"/></g>
+    <g stroke="#0d1230" stroke-opacity=".55" stroke-width="0.8"><path d="M0 0V-4.0" transform="rotate(36)"/><path d="M0 0V-4.0" transform="rotate(108)"/><path d="M0 0V-4.0" transform="rotate(180)"/><path d="M0 0V-4.0" transform="rotate(252)"/><path d="M0 0V-4.0" transform="rotate(324)"/></g>
+    <circle r="1.4" fill="#0d1230" stroke="#2b4f9e" stroke-width="1.0"/>
+    <circle r="0.6" fill="#2b4f9e"/>
+  </g>
+    <g transform="translate(0 4)"><rect x="250" y="86" width="47.6" height="18" rx="9" fill="none" stroke="#2b4f9e" stroke-width="1.2"/>
+    <text x="273.8" y="99" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#2b4f9e">v1.x</text>
+    <text x="305.6" y="99.5" font-family="Georgia,'Times New Roman',serif" font-size="12.5" font-style="italic" fill="#2b2418">The original, built by hand</text></g>
+    <g transform="translate(0 30)"><rect x="250" y="86" width="69.80000000000001" height="18" rx="9" fill="#2b4f9e" stroke="#2b4f9e" stroke-width="1.2"/>
+    <text x="284.9" y="99" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#fffdf7">v2.0.0+</text>
+    <text x="327.8" y="99.5" font-family="Georgia,'Times New Roman',serif" font-size="12.5" font-style="italic" fill="#2b2418">The original, refined with AI assistance</text></g>
+  </g>
+</svg>

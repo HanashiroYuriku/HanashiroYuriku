@@ -18,12 +18,16 @@
 
 <br/><br/>
 
-<img src="./assets/ayaka/stack.svg" width="85%" alt="Tech stack — Languages: Go, C#, TypeScript, JavaScript, PHP; Frameworks &amp; Libraries: Fiber, GORM, .NET, EF Core, MediatR (CQRS), Serilog, Next.js, Laravel; Databases, Caching &amp; Paradigms: PostgreSQL, MySQL, MariaDB, Redis, Clean Architecture"/>
+<img src="./assets/ayaka/stack.svg" width="85%" alt="Tech stack — Languages: Go, C#, TypeScript, JavaScript, PHP; Frameworks &amp; Libraries: Fiber, GORM, Bubble Tea, .NET, EF Core, MediatR, Cortex.Mediator, FluentValidation, Serilog, JWT, Next.js, React, Tailwind CSS, shadcn/ui, TanStack Query, Laravel; Databases &amp; Caching: PostgreSQL, MySQL, MariaDB, Redis; Architecture &amp; Patterns: Clean Architecture, Hexagonal Architecture, Vertical Slice Architecture, CQRS"/>
 
 <img src="./assets/ayaka/divider.svg" width="70%" alt=""/>
 <br/><br/>
 
 <img src="./assets/ayaka/ch-3.svg" width="85%" alt="Chapter III — Hanafuda of the Commission"/>
+
+<br/><br/>
+
+<img src="./assets/ayaka/version-note.svg" width="85%" alt="Every project here started as my own work. The original stays available as v1.x; when a finished v1 is refined with AI assistance (Claude Code), it continues as v2.0.0+. v1.x: The original, built by hand. v2.0.0+: The original, refined with AI assistance."/>
 
 <br/><br/>
 
@@ -34,12 +38,10 @@
 <a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="22%" alt="Robin — The Halovian Singer of Penacony"/></a>
 &nbsp;
 <a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="22%" alt="Ayaka — Shirasagi Himegimi"/></a>
-
-<br/><br/>
-
+<br/>
 <a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="22%" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
 &nbsp;
-<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="22%" alt="Pulonia — Clockwork Marionette"/></a>
+<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="22%" alt="Pulonia — Prospective Undulation Localized Observing and Investigating Automaton"/></a>
 &nbsp;
 <a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="22%" alt="Aino — Clink-Clank Krumkake"/></a>
 

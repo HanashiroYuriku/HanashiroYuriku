@@ -29,10 +29,16 @@ const FLAVOR = {
   robin: { epithet: 'The Halovian Singer of Penacony', col: '#7a4fc0', light: '#cdb0ff', scene: 'halo', fall: 'sparkle' },
   ayaka: { epithet: 'Shirasagi Himegimi', col: '#9fd3f5', onCol: '#13306b', ink: '#2a6fb0', light: '#9fd3f5', scene: 'rain' },
   sandrone: { epithet: 'Marionette Guillotin', col: '#a3262f', light: '#ff9aa6', scene: 'teatime', fall: 'holo' },
-  pulonia: { epithet: 'Clockwork Marionette', col: '#6e1f2a', light: '#e0a0aa', scene: 'marionette', fall: 'hardware' },
+  pulonia: { epithet: 'Prospective Undulation Localized Observing and Investigating Automaton', col: '#6e1f2a', light: '#e0a0aa', scene: 'marionette', fall: 'hardware' },
   aino: { epithet: 'Clink-Clank Krumkake', col: '#b5397f', light: '#ffb3cf', scene: 'workshop', fall: 'macaron' },
 };
 const WIP = p => p.status === 'wip';
+
+// a project's status, in flowers: in full bloom when finished, budding while still being built.
+// sash/edge/text colour the card's corner sash; ink colours the label on the omikuji stick.
+const status = p => WIP(p)
+  ? { kanji: '蕾', label: 'BUDDING', sash: '#3b4a8f', edge: '#f0d999', text: '#fff', ink: '#3b4a8f' }
+  : { kanji: '満開', label: 'IN FULL BLOOM', sash: '#d6b25e', edge: '#fff3cf', text: '#2a1d08', ink: '#8a5d10' };
 const FALLBACK = Object.values(FLAVOR);
 const flavorOf = (p, i) => FLAVOR[p.key] || FALLBACK[i % FALLBACK.length];
 const KANJI = ['壱', '弐', '参', '肆', '伍', '陸', '漆', '捌', '玖', '拾'];
@@ -550,6 +556,15 @@ const SCENES = {
   },
 };
 
+// the status as a diagonal sash across the card's lower-right corner, laid over the nameplate
+function statusRibbon(p) {
+  const st = status(p);
+  return `<g clip-path="url(#cardClip)"><g transform="translate(240 400) rotate(-45)">
+    <rect x="-90" y="-61" width="180" height="17" fill="${st.sash}"/><path d="M-90 -59H90M-90 -46H90" stroke="${st.edge}" stroke-opacity=".75"/>
+    <text y="-49.5" text-anchor="middle" font-family="${SANS}" font-size="7" font-weight="700" letter-spacing=".7" fill="${st.text}"><tspan font-family="${JP}" font-size="7.5">${st.kanji}</tspan> · ${st.label}</text>
+  </g></g>`;
+}
+
 // the epithet above a card's picture: one line when it fits, otherwise two smaller lines
 function epithetLabel(epithet) {
   const text = epithet.toUpperCase();
@@ -562,8 +577,13 @@ function epithetLabel(epithet) {
   };
   // one line if it fits, or nearly does (then it is squeezed a little rather than broken)
   if (width(text, 12, 1.6) <= MAX * 1.15) return line(text, 35, 12, 1.6);
-  const lines = wrap(text, Math.ceil(text.length / 2) + 4);
-  return lines.slice(0, 2).map((s, k) => line(s, 25 + k * 14, 10.5, 1)).join('');
+  const two = wrap(text, Math.ceil(text.length / 2) + 4);
+  if (two.length <= 2 && Math.max(...two.map(s => width(s, 10.5, 1))) <= MAX * 1.15) {
+    return two.map((s, k) => line(s, 25 + k * 14, 10.5, 1)).join('');
+  }
+  // very long epithets take three smaller lines
+  const three = wrap(text, Math.ceil(text.length / 3) + 4).slice(0, 3);
+  return three.map((s, k) => line(s, 20 + k * 11, 8.6, .6)).join('');
 }
 
 function card(p, f, i) {
@@ -581,10 +601,6 @@ function card(p, f, i) {
   <rect x="9" y="9" width="222" height="382" rx="6" fill="none" stroke="${C.gold}" stroke-opacity=".45"/>
   ${epithetLabel(f.epithet)}
   <g clip-path="url(#sc)">${SCENES[f.scene]()}<g transform="translate(22 42)">${pt.els}</g></g>
-  ${WIP(p) ? `<g clip-path="url(#cardClip)"><g transform="translate(240 400) rotate(-45)">
-    <rect x="-90" y="-61" width="180" height="17" fill="#3b4a8f"/><path d="M-90 -59H90M-90 -46H90" stroke="${C.gold2}" stroke-opacity=".7"/>
-    <text y="-49.5" text-anchor="middle" font-family="${SANS}" font-size="7.5" font-weight="700" letter-spacing="1" fill="#fff"><tspan font-family="${JP}">未完</tspan> · IN PROGRESS</text>
-  </g></g>` : ''}
   <rect x="22" y="48" width="196" height="266" rx="6" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
   <rect x="38" y="324" width="164" height="34" rx="3" fill="${f.col}"/>
   <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="${C.gold2}" stroke-opacity=".7"/>
@@ -594,6 +610,7 @@ function card(p, f, i) {
     <path d="M120 358V366" stroke="${C.gold}" stroke-width="2"/><circle cx="120" cy="369" r="3.5" fill="${C.gold2}"/>
     <path d="M116 372L113 392H127L124 372Z" fill="${C.gold}"/>
   </g>
+  ${statusRibbon(p)}
 </svg>`;
 }
 
@@ -603,7 +620,10 @@ function row(p, f, i) {
   const rnd = rng(300 + i * 13);
   const stack = p.stack.join(' · ');
   const d = wrap(p.desc, 80);
-  const h = 92 + d.length * 18;
+  // the epithet always sits on its own line under the name, so every stick reads alike
+  const ownLine = true;
+  const off = 18;
+  const h = 92 + d.length * 18 + off;
   const x0 = 20, x1 = 786, bev = 8, yt = 8, yf = yt + bev, yb = h - 12, head = 150, hx = x0 + head;
   const tx = hx + 24, my = (yf + yb) / 2;
   const grain = Array.from({ length: 6 }, () => {
@@ -637,11 +657,13 @@ function row(p, f, i) {
   <path d="M${hx} ${yf}V${yb}" stroke="#6e2c25" stroke-width="2"/>
   <path d="M${x0} ${yf}V${yb}" stroke="#6e2c25" stroke-opacity=".6"/>
   <text x="${x0 + head / 2}" y="${my + 8}" text-anchor="middle" font-family="${JP}" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第${KANJI[i] || i + 1}番</text>
+  ${versionTag(p, x0 + head / 2, my + 26)}
 
   <!-- writing on the wood -->
-  <text x="${tx}" y="${yf + 26}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#43260f">${esc(p.name)} <tspan font-family="${SANS}" font-weight="400" font-size="13" fill="#7a5530">· ${esc(f.epithet)}</tspan>${WIP(p) ? `<tspan font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="1.2" fill="#3b4a8f">  · IN PROGRESS</tspan>` : ''}</text>
-  ${d.map((l, k) => `<text x="${tx}" y="${yf + 48 + k * 18}" font-family="${SANS}" font-size="13" fill="#3f2a17">${esc(l)}</text>`).join('')}
-  <text x="${tx}" y="${yf + 48 + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="700" fill="${f.ink || f.col}">${esc(stack)}</text>
+  <text x="${tx}" y="${yf + 26}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#43260f">${esc(p.name)} ${ownLine ? '' : `<tspan font-family="${SANS}" font-weight="400" font-size="13" fill="#7a5530">· ${esc(f.epithet)}</tspan>`}<tspan font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="1.2" fill="${status(p).ink}">  · <tspan font-family="${JP}" font-size="12">${status(p).kanji}</tspan> ${status(p).label}</tspan></text>
+  ${ownLine ? `<text x="${tx}" y="${yf + 45}" font-family="${SANS}" font-size="12.5" font-style="italic" fill="#7a5530">${esc(f.epithet)}</text>` : ''}
+  ${d.map((l, k) => `<text x="${tx}" y="${yf + 48 + off + k * 18}" font-family="${SANS}" font-size="13" fill="#3f2a17">${esc(l)}</text>`).join('')}
+  <text x="${tx}" y="${yf + 48 + off + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="700" fill="${f.ink || f.col}">${esc(stack)}</text>
 
   <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
   <g transform="translate(724 ${my}) rotate(-6)">
@@ -710,7 +732,7 @@ function letter(kind, seed) {
 // ---------------------------------------------------------------- tech stack panel
 // One image instead of loose badges, so the stack sits on a namecard-like night scene:
 // a crescent moon, curling clouds and waves, and a gold-to-indigo fan with a camellia.
-const STACK_COL = ['#a9d4ff', '#f29bbb', '#f0d999'];
+const STACK_COL = ['#a9d4ff', '#f29bbb', '#f0d999', '#c3a6ff'];
 
 function cloud(x, y, s, op) {
   return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}">
@@ -769,14 +791,14 @@ function stackPanel(content, icons) {
     let x = padX;
     for (const it of g.items) {
       const icon = it.logo && icons[it.logo];
-      const w = 12 + (icon ? 28 : 4) + textW(it.label) + 14;
+      const w = 12 + (icon ? 28 : 4) + textW(it.label) * 1.04 + 16;
       if (x + w > limit(y)) { x = padX; y += chipH + gapY; }
       // a lacquered plate: sheen on top, the category's motif woven faintly through it,
       // a coloured strip on the left, the logo in a gilded medallion, a double gold border
       const cx = x + 12 + 11, cy = y + chipH / 2, tx = x + 12 + (icon ? 28 : 4);
       body.push(`<g>
     <rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${chipH}" rx="5" fill="url(#chipBg)"/>
-    <rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${chipH}" rx="5" fill="url(#motif${gi % 3})" opacity=".22"/>
+    <rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${chipH}" rx="5" fill="url(#motif${gi % 4})" opacity=".22"/>
     <rect x="${x + 1}" y="${y + 1}" width="${(w - 2).toFixed(0)}" height="${chipH / 2 - 2}" rx="4" fill="#fff" opacity=".07"/>
     <path d="M${x + 5} ${y}H${x + 7}V${y + chipH}H${x + 5}Q${x} ${y + chipH} ${x} ${y + chipH - 5}V${y + 5}Q${x} ${y} ${x + 5} ${y}Z" fill="${col}"/>
     <rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${chipH}" rx="5" fill="none" stroke="${C.gold}" stroke-opacity=".85" stroke-width="1.1"/>
@@ -792,7 +814,7 @@ function stackPanel(content, icons) {
   return { body, H: Math.max(260, y + 4) };
   };
   // the fan sits in the bottom-right corner: rows keep clear of its arc
-  const fanR = H => Math.min(H - 24, 236);
+  const fanR = H => Math.min(H - 24, 190);
   const clearOfFan = H => top => {
     const cx = W - 22, cy = H - 12, r = fanR(H) + 14, bottom = top + chipH;
     const dy = cy - bottom;
@@ -818,6 +840,9 @@ function stackPanel(content, icons) {
     ${seigaiha('motif0', '#8fc4ff', '#1d2d72', 6, .8)}
     <pattern id="motif1" width="18" height="18" patternUnits="userSpaceOnUse">
       ${[[5, 5], [14, 13]].map(([px, py]) => `<g transform="translate(${px} ${py})">${[0, 72, 144, 216, 288].map(a => `<circle cy="-1.8" r="1.6" transform="rotate(${a})" fill="#f6a6c1"/>`).join('')}</g>`).join('')}
+    </pattern>
+    <pattern id="motif3" width="18" height="31.2" patternUnits="userSpaceOnUse">
+      <path d="M9 0L18 5.2V15.6L9 20.8L0 15.6V5.2ZM9 20.8V31.2M0 15.6L-9 20.8M18 15.6L27 20.8" fill="none" stroke="#c3a6ff" stroke-width=".8"/>
     </pattern>
     <pattern id="motif2" width="16" height="16" patternUnits="userSpaceOnUse">
       <path d="M8 0L8 16M0 8H16M0 0L16 16M16 0L0 16M8 0L0 8L8 16L16 8Z" fill="none" stroke="${C.gold2}" stroke-width=".7"/>
@@ -992,7 +1017,8 @@ function linkedinBanner(content, site) {
 
 // ---------------------------------------------------------------- assets + README
 function assets(content, ctx = {}) {
-  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer(), 'stack.svg': stackPanel(content, ctx.icons || {}), 'prologue.svg': prologue(content), 'letter.svg': closingLetter(content) };
+  VERSIONS = content.versions || {};
+  const out = { 'header.svg': header(content), 'divider.svg': divider(), 'footer.svg': footer(), 'stack.svg': stackPanel(content, ctx.icons || {}), 'prologue.svg': prologue(content), 'letter.svg': closingLetter(content), 'version-note.svg': versionNote(content) };
   HEADINGS.forEach((_, i) => { out[`ch-${i + 1}.svg`] = heading(i); });
   content.projects.forEach((p, i) => {
     out[`card-${p.key}.svg`] = card(p, flavorOf(p, i), i);
@@ -1002,10 +1028,49 @@ function assets(content, ctx = {}) {
   return out;
 }
 
+// the version labels from content.js; assets() sets them before anything is drawn
+let VERSIONS = {};
+
+// a project's version, as a small tag painted on the omikuji stick's head
+function versionTag(p, cx, cy) {
+  const v = (VERSIONS[p.version || 'v1'] || {}).tag;
+  if (!v) return '';
+  const ai = p.version === 'v2', w = v.length * 6.2 + 16;
+  return `<rect x="${(cx - w / 2).toFixed(1)}" y="${cy - 9}" width="${w.toFixed(1)}" height="15" rx="7.5" fill="${ai ? '#2b4f9e' : '#6e2c25'}" fill-opacity=".95" stroke="#fff3dc" stroke-opacity=".7"/>
+  <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-family="${SANS}" font-size="8.5" font-weight="700" letter-spacing=".8" fill="#fff3dc">${esc(v.toUpperCase())}</text>`;
+}
+
+// a small omikuji-paper strip explaining the version numbers
+function versionNote(content) {
+  const { v1, v2, intro = [] } = content.versions;
+  // the intro sits above the two entries; everything below it shifts down to make room
+  const top = intro.length ? 22 + intro.length * 18 : 0;
+  const W = 800, H = 100 + top, rnd = rng(13);
+  const wob = (n, amp) => Array.from({ length: n }, (_, k) => `L${(92 + (k + 1) * 616 / n).toFixed(1)} ${(14 + (rnd() - .5) * amp).toFixed(1)}`).join('');
+  const wobB = (n, amp) => Array.from({ length: n }, (_, k) => `L${(708 - (k + 1) * 616 / n).toFixed(1)} ${(H - 12 + (rnd() - .5) * amp).toFixed(1)}`).join('');
+  const ey = 28 + top;
+  const entry = (x, v, filled) => `<rect x="${x}" y="${ey}" width="${v.note.length * 7.4 + 18}" height="18" rx="9" fill="${filled ? INK : 'none'}" stroke="${INK}" stroke-width="1.2"/>
+    <text x="${x + (v.note.length * 7.4 + 18) / 2}" y="${ey + 13}" text-anchor="middle" font-family="${SANS}" font-size="11" font-weight="700" fill="${filled ? '#fffdf7' : INK}">${esc(v.note)}</text>
+    <text x="${x + v.note.length * 7.4 + 26}" y="${ey + 13.5}" font-family="${SERIF}" font-size="12.5" font-style="italic" fill="#2b2418">${esc(v.text)}</text>`;
+  const introSvg = intro.map((l, k) => `<text x="400" y="${44 + k * 18}" text-anchor="middle" font-family="${SERIF}" font-size="13" fill="#2b2418">${esc(l)}</text>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`${intro.join(' ')} ${v1.note}: ${v1.text}. ${v2.note}: ${v2.text}.`)}">
+  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f1e8d4"/></linearGradient>
+    <filter id="sh" x="-5%" y="-20%" width="110%" height="160%"><feDropShadow dx="1" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".4"/></filter></defs>
+  <g transform="rotate(-.6 400 ${H / 2})">
+    <path d="M92 14${wob(32, 2.4)}L711 ${H - 12}${wobB(44, 3.5)}Z" fill="url(#paper)" filter="url(#sh)"/>
+    <rect x="104" y="22" width="592" height="${H - 42}" fill="none" stroke="${INK}" stroke-opacity=".55"/>
+    ${introSvg}
+    ${top ? `<path d="M170 ${ey - 12}H384M416 ${ey - 12}H630" stroke="${INK}" stroke-opacity=".3" stroke-dasharray="2 4"/>${kamon(400, ey - 12, 8, INK)}` : ''}
+    <g transform="translate(0 4)">${entry(250, v1, false)}</g>
+    <g transform="translate(0 30)">${entry(250, v2, true)}</g>
+  </g>
+</svg>`;
+}
+
 // project cards four to a row. Widths are a share of the README column, so the row still
 // fits when the page is zoomed in; GitHub strips CSS, so a space keeps them apart.
 const cardRows = cards => Array.from({ length: Math.ceil(cards.length / 4) }, (_, r) =>
-  cards.slice(r * 4, r * 4 + 4).join('\n&nbsp;\n')).join('\n\n<br/><br/>\n\n');
+  cards.slice(r * 4, r * 4 + 4).join('\n&nbsp;\n')).join('\n<br/>\n');
 
 function readme(content, a) {
   const ch = i => `<img src="${a(`ch-${i + 1}.svg`)}" width="85%" alt="Chapter ${ROMAN[i]} — ${HEADINGS[i]}"/>`;
@@ -1034,6 +1099,10 @@ ${ch(1)}
 ${div}
 
 ${ch(2)}
+
+<br/><br/>
+
+<img src="${a('version-note.svg')}" width="85%" alt="${esc(`${(content.versions.intro || []).join(' ')} ${content.versions.v1.note}: ${content.versions.v1.text}. ${content.versions.v2.note}: ${content.versions.v2.text}.`)}"/>
 
 <br/><br/>
 
@@ -1100,10 +1169,16 @@ const records = {
   months: ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'],
   areaGradient: true,
   glint: true,
-  peakMark: (x, y) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-    <circle r="10" fill="${C.pink}" opacity=".25"/>
-    ${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-4.4" rx="3.4" ry="4.6" transform="rotate(${a})" fill="#f7b6cc" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/>`).join('')}
-    <circle r="1.8" fill="#fff4c2"/></g>`,
+  // the peak wears the glowing ice camellia from Ayaka's card, in miniature
+  peakLabelGap: 22,
+  peakMark: (x, y) => `<g transform="translate(${x.toFixed(1)} ${(y + 3).toFixed(1)})">
+    <defs><radialGradient id="peakGlow"><stop offset="0" stop-color="#dff2ff" stop-opacity=".75"/><stop offset="1" stop-color="#dff2ff" stop-opacity="0"/></radialGradient></defs>
+    <circle cy="-4" r="16" fill="url(#peakGlow)"/>
+    <g transform="scale(.34)">
+      ${[-70, -35, 0, 35, 70].map(a => `<ellipse cy="-20" rx="22" ry="28" transform="rotate(${a})" fill="#e8f4ff" fill-opacity=".6" stroke="#fff" stroke-opacity=".8" stroke-width="2.4"/>`).join('')}
+      ${[-50, -15, 20, 55].map(a => `<ellipse cy="-14" rx="15" ry="20" transform="rotate(${a})" fill="#f6fbff" fill-opacity=".75" stroke="#fff" stroke-opacity=".8" stroke-width="2.4"/>`).join('')}
+      <circle cy="-14" r="7" fill="#dff2ff"/>
+    </g></g>`,
   backdrop: (W, H) => {
     const rnd = rng(17);
     return `<g>${Array.from({ length: 40 }, () => `<circle cx="${(20 + rnd() * (W - 40)).toFixed(0)}" cy="${(20 + rnd() * (H - 40)).toFixed(0)}" r="${(rnd() * .9 + .3).toFixed(1)}" fill="${C.ice2}" opacity="${(.15 + rnd() * .35).toFixed(2)}"/>`).join('')}</g>
