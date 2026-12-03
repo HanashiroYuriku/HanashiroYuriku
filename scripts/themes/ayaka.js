@@ -168,13 +168,28 @@ function seigaiha(id, stroke, bg, r = 16, sw = 1.3) {
     ${wave(r, -r / 2)}${wave(0, 0)}${wave(2 * r, 0)}${wave(r, r / 2)}${wave(0, r)}${wave(2 * r, r)}</pattern>`;
 }
 
-// a firework burst that blooms and fades on a loop
+// a kiku (chrysanthemum) firework that blooms and fades on a loop: a soft glow at the heart,
+// a white inner ring, and coloured trails that droop under gravity and end in a glint
 function burst(x, y, r, col, delay) {
-  const rays = Array.from({ length: 18 }, (_, i) => {
-    const a = i / 18 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
-    return `<path d="M${(x + c * r * .3).toFixed(1)} ${(y + s * r * .3).toFixed(1)}L${(x + c * r).toFixed(1)} ${(y + s * r).toFixed(1)}"/><circle cx="${(x + c * r * 1.08).toFixed(1)}" cy="${(y + s * r * 1.08).toFixed(1)}" r="1.6"/>`;
+  const N = 22, f = v => v.toFixed(1);
+  const trails = Array.from({ length: N }, (_, i) => {
+    const a = (i + .5) / N * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+    const x0 = x + c * r * .22, y0 = y + s * r * .22;
+    const x1 = x + c * r, y1 = y + s * r + r * .16;            // ends a little lower: gravity
+    const qx = x + c * r * .65, qy = y + s * r * .65 - r * .04; // bows slightly before falling
+    const glint = `<path transform="translate(${f(x1)} ${f(y1)})" d="M0 -2.6L.7 -.7L2.6 0L.7 .7L0 2.6L-.7 .7L-2.6 0L-.7 -.7Z" fill="#fff"/>`;
+    // broken into sparks rather than drawn as one solid line
+    return `<path d="M${f(x0)} ${f(y0)}Q${f(qx)} ${f(qy)} ${f(x1)} ${f(y1)}" stroke-width="1.6" stroke-opacity=".9" stroke-dasharray="${f(r * .07 + 1.5)} ${f(r * .05 + 1.5)}"/>
+      <path d="M${f(x0)} ${f(y0)}Q${f(qx)} ${f(qy)} ${f(x1)} ${f(y1)}" stroke="#fff" stroke-width=".6" stroke-opacity=".5" stroke-dasharray="${f(r * .35)} ${f(r * 2)}"/>${glint}`;
   }).join('');
-  return `<g class="fw" style="transform-origin:${x}px ${y}px;animation-delay:${delay}s" stroke="${col}" fill="${col}" stroke-width="1.6" stroke-linecap="round">${rays}</g>`;
+  const inner = Array.from({ length: 12 }, (_, i) => {
+    const a = i / 12 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+    return `<circle cx="${f(x + c * r * .38)}" cy="${f(y + s * r * .38)}" r="1.4" fill="#fff"/>`;
+  }).join('');
+  return `<g class="fw" style="transform-origin:${x}px ${y}px;animation-delay:${delay}s" stroke="${col}" fill="none" stroke-linecap="round">
+    <circle cx="${x}" cy="${y}" r="${f(r * .55)}" fill="${col}" fill-opacity=".18" stroke="none"/>
+    <circle cx="${x}" cy="${y}" r="${f(r * .12)}" fill="#fff" fill-opacity=".8" stroke="none"/>
+    ${trails}<g stroke="none">${inner}</g></g>`;
 }
 const FW_CSS = '.fw{opacity:0;animation:fw 3.6s ease-out infinite}@keyframes fw{0%{transform:scale(.15);opacity:0}8%{opacity:1}65%{opacity:.75}100%{transform:scale(1);opacity:0}}';
 
@@ -741,6 +756,21 @@ function cloud(x, y, s, op) {
   </g>`;
 }
 
+// the glowing ice camellia from Ayaka's card, large and faint, set behind the badges in the
+// lower-left corner so it answers the fan's camellia on the right
+function iceCamellia(x, y, s, op) {
+  const petal = (a, rx, ry, cy, fill, fo) => `<ellipse cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${a})" fill="${fill}" fill-opacity="${fo}" stroke="#fff" stroke-opacity=".8" stroke-width="1.6"/>`;
+  return `<g opacity="${op}">
+    <circle cx="${x}" cy="${y - 14 * s}" r="${46 * s}" fill="url(#camGlow)"/>
+    <g transform="translate(${x} ${y}) scale(${s})">
+      ${[-70, -35, 0, 35, 70].map(a => petal(a, 22, 28, -20, '#e8f4ff', .55)).join('')}
+      ${[-50, -15, 20, 55].map(a => petal(a, 15, 20, -14, '#f6fbff', .7)).join('')}
+      <circle cy="-14" r="7" fill="#dff2ff"/>
+    </g>
+    ${[60, 90, 120].map(rr => `<ellipse cx="${x}" cy="${y + 6 * s}" rx="${rr * s * .7}" ry="${rr * s * .12}" fill="none" stroke="#cfe6ff" stroke-opacity=".5"/>`).join('')}
+  </g>`;
+}
+
 // the namecard fan: gold at the outer edge, deepening to indigo, with a white camellia
 function nameFan(cx, cy, r, a0, a1, ribs = 14) {
   const P = (a, rr) => [cx + rr * Math.cos(a * Math.PI / 180), cy + rr * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
@@ -846,6 +876,7 @@ function stackPanel(content, icons) {
       <stop offset="0" stop-color="#f3dc8e"/><stop offset=".22" stop-color="#ebcd7c"/><stop offset=".38" stop-color="#d4b05a"/><stop offset=".5" stop-color="#a99a6a"/><stop offset=".6" stop-color="#6f7590"/><stop offset=".72" stop-color="#3d4f98"/><stop offset=".86" stop-color="#25357a"/><stop offset="1" stop-color="#16205a"/>
     </linearGradient>
     <radialGradient id="moonGlow"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="camGlow"><stop offset="0" stop-color="#dff2ff" stop-opacity=".8"/><stop offset="1" stop-color="#dff2ff" stop-opacity="0"/></radialGradient>
     <mask id="cres"><circle cx="${W - 300}" cy="44" r="16" fill="#fff"/><circle cx="${W - 293}" cy="38" r="14" fill="#000"/></mask>
     <clipPath id="frame"><rect width="${W}" height="${H}" rx="14"/></clipPath>
     <linearGradient id="chipBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2d72"/><stop offset="1" stop-color="#0b1338"/></linearGradient>
@@ -853,8 +884,8 @@ function stackPanel(content, icons) {
     <pattern id="motif1" width="18" height="18" patternUnits="userSpaceOnUse">
       ${[[5, 5], [14, 13]].map(([px, py]) => `<g transform="translate(${px} ${py})">${[0, 72, 144, 216, 288].map(a => `<circle cy="-1.8" r="1.6" transform="rotate(${a})" fill="#f6a6c1"/>`).join('')}</g>`).join('')}
     </pattern>
-    <pattern id="motif3" width="18" height="31.2" patternUnits="userSpaceOnUse">
-      <path d="M9 0L18 5.2V15.6L9 20.8L0 15.6V5.2ZM9 20.8V31.2M0 15.6L-9 20.8M18 15.6L27 20.8" fill="none" stroke="#c3a6ff" stroke-width=".8"/>
+    <pattern id="motif3" width="42" height="30" patternUnits="userSpaceOnUse">
+      ${[[6, 7, 4.2, 0], [21, 14, 3, 15], [35, 5, 2.6, 30], [13, 24, 3.4, 10], [33, 23, 4, 25]].map(([fx, fy, fr, rot]) => `<g transform="translate(${fx} ${fy}) rotate(${rot})" stroke="#d9c8ff" stroke-width=".8" stroke-linecap="round">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0 -${fr}V${fr}M-${(fr * .35).toFixed(2)} -${(fr * .7).toFixed(2)}L0 -${(fr * .45).toFixed(2)}L${(fr * .35).toFixed(2)} -${(fr * .7).toFixed(2)}M-${(fr * .35).toFixed(2)} ${(fr * .7).toFixed(2)}L0 ${(fr * .45).toFixed(2)}L${(fr * .35).toFixed(2)} ${(fr * .7).toFixed(2)}"/>`).join('')}</g>`).join('')}
     </pattern>
     <pattern id="motif2" width="16" height="16" patternUnits="userSpaceOnUse">
       <path d="M8 0L8 16M0 8H16M0 0L16 16M16 0L0 16M8 0L0 8L8 16L16 8Z" fill="none" stroke="${C.gold2}" stroke-width=".7"/>
@@ -867,6 +898,8 @@ function stackPanel(content, icons) {
     <circle cx="${W - 300}" cy="44" r="46" fill="url(#moonGlow)"/>
     <circle cx="${W - 300}" cy="44" r="16" fill="#eef5ff" mask="url(#cres)"/>
     ${cloud(W - 150, 54, 1.1, .22)}${cloud(560, H - 70, 1.3, .2)}${cloud(120, H - 26, 1.6, .18)}
+    ${iceCamellia(44, H - 40, 2.4, .55)}
+    ${[[160, H - 150, 5], [210, H - 60, 4], [40, H - 190, 3.6], [250, H - 120, 3]].map(([sx, sy, sr]) => `<g transform="translate(${sx} ${sy})" stroke="#dff2ff" stroke-opacity=".45" stroke-width=".9" stroke-linecap="round">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0 -${sr}V${sr}"/>`).join('')}</g>`).join('')}
     <path d="M0 ${H - 40}Q120 ${H - 74} 240 ${H - 46}T480 ${H - 50}T${W} ${H - 60}V${H}H0Z" fill="#9cc6f5" opacity=".18"/>
     <path d="M0 ${H - 18}Q160 ${H - 44} 320 ${H - 22}T640 ${H - 26}T${W} ${H - 30}V${H}H0Z" fill="#c5e0ff" opacity=".16"/>
     ${nameFan(W - 22, H - 12, fr, -180, -90)}
