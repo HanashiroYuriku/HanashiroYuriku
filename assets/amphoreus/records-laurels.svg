@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 384" width="800" height="384" role="img" aria-label="Ranks for HanashiroYuriku: Commits 1431, Pull Requests 0, Reviews 0, Issues 0, Stars 0, Repositories 12, Followers 28, Experience 3">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 384" width="800" height="384" role="img" aria-label="Ranks for HanashiroYuriku: Commits 1510, Pull Requests 0, Reviews 0, Issues 0, Stars 0, Repositories 13, Followers 28, Experience 3">
   
   
   <rect x="1" y="1" width="798" height="382" rx="10" fill="#f3eee2" stroke="#cdbfa4"/>
@@ -12,9 +12,9 @@
     <circle cx="109" cy="80" r="20" fill="#f3eee2" stroke="#c4392c" stroke-width="2"/>
     <text x="109" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#3a3530">IV</text>
     <text x="109" y="134" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#3a3530">Commits</text>
-    <text x="109" y="152" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8274">1,431 · next at 2,000</text>
+    <text x="109" y="152" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8274">1,510 · next at 2,000</text>
     <rect x="38" y="164" width="142" height="5" rx="2.5" fill="#e9e1cf"/>
-    <rect x="38" y="164" width="61.2" height="5" rx="2.5" fill="#c4392c"/>
+    <rect x="38" y="164" width="72.4" height="5" rx="2.5" fill="#c4392c"/>
   </g>
   <g>
     <rect x="212" y="18" width="182" height="168" rx="6" fill="#f3eee2" stroke="#cdbfa4"/>
@@ -77,9 +77,9 @@
     <circle cx="303" cy="260" r="20" fill="#f3eee2" stroke="#2f57a8" stroke-width="2"/>
     <text x="303" y="266" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#3a3530">II</text>
     <text x="303" y="314" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#3a3530">Repositories</text>
-    <text x="303" y="332" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8274">12 · next at 20</text>
+    <text x="303" y="332" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8274">13 · next at 20</text>
     <rect x="232" y="344" width="142" height="5" rx="2.5" fill="#e9e1cf"/>
-    <rect x="232" y="344" width="28.4" height="5" rx="2.5" fill="#2f57a8"/>
+    <rect x="232" y="344" width="42.6" height="5" rx="2.5" fill="#2f57a8"/>
   </g>
   <g>
     <rect x="406" y="198" width="182" height="168" rx="6" fill="#f3eee2" stroke="#cdbfa4"/>
