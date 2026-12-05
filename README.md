@@ -24,7 +24,7 @@
 &nbsp;
 <a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/card-sandrone.svg" width="22%" alt="Sandrone — Marionette Guillotin"/></a>
 &nbsp;
-<a href="https://github.com/HanashiroYuriku/Nicole"><img src="./assets/ayaka/card-nicole.svg" width="22%" alt="Nicole — Witch of the Hexenzirkel"/></a>
+<a href="https://github.com/HanashiroYuriku/Nicole"><img src="./assets/ayaka/card-nicole.svg" width="22%" alt="Nicole — The Silent &quot;Mage,&quot; the Voiceless &quot;Angel.&quot;"/></a>
 &nbsp;
 <a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="22%" alt="Robin — The Halovian Singer of Penacony"/></a>
 <br/>

@@ -31,7 +31,7 @@ const FLAVOR = {
   sandrone: { epithet: 'Marionette Guillotin', col: '#a3262f', light: '#ff9aa6', scene: 'teatime', fall: 'holo' },
   pulonia: { epithet: 'Prospective Undulation Localized Observing and Investigating Automaton', col: '#6e1f2a', light: '#e0a0aa', scene: 'marionette', fall: 'hardware' },
   aino: { epithet: 'Clink-Clank Krumkake', col: '#b5397f', light: '#ffb3cf', scene: 'workshop', fall: 'macaron' },
-  nicole: { epithet: 'Witch of the Hexenzirkel', col: '#2f7d6d', light: '#9fe3d2', scene: 'moons', fall: 'sparkle' },
+  nicole: { epithet: 'The Silent "Mage," the Voiceless "Angel."', col: '#b8562e', light: '#ffc796', scene: 'hexstair', fall: 'ember' },
 };
 const WIP = p => p.status === 'wip';
 
@@ -57,9 +57,11 @@ const PETAL = 'M0 -5L2 -10C6 -9 9 -4 7 2C5 7 2 10 0 10C-2 10 -5 7 -7 2C-9 -4 -6 
 // already mid-air on load. opts: shape(col) draws one item around 0,0; spin turns it as it
 // falls; drift is the sideways travel; slow/fast is the range of seconds per fall.
 function petals(rnd, n, w, h, cols = [C.sakura, C.pink, '#ffe1ea'], opts = {}) {
-  const { shape = col => `<path d="${PETAL}" fill="${col}" opacity=".9"/>`, spin = true, drift = -140, slow = 18, fast = 9 } = opts;
-  const name = spin ? 'fall' : 'drip';
-  const css = `.${name}{animation:${name} linear infinite}@keyframes ${name}{from{transform:translate(0,-24px)${spin ? ' rotate(0)' : ''}}to{transform:translate(${drift}px,${h + 24}px)${spin ? ' rotate(560deg)' : ''}}}`;
+  const { shape = col => `<path d="${PETAL}" fill="${col}" opacity=".9"/>`, spin = true, drift = -140, slow = 18, fast = 9, rise = false } = opts;
+  const name = rise ? 'rise' : spin ? 'fall' : 'drip';
+  // rise: drifts up from below instead of falling (embers, bubbles)
+  const [y0, y1] = rise ? [h + 24, -24] : [-24, h + 24];
+  const css = `.${name}{animation:${name} linear infinite}@keyframes ${name}{from{transform:translate(0,${y0}px)${spin ? ' rotate(0)' : ''}}to{transform:translate(${drift}px,${y1}px)${spin ? ' rotate(560deg)' : ''}}}`;
   const els = Array.from({ length: n }, () => {
     const x = (rnd() * (w - drift)).toFixed(0), dur = (fast + rnd() * (slow - fast)).toFixed(1), del = (-rnd() * slow).toFixed(1);
     const s = (.55 + rnd() * .6).toFixed(2), col = cols[Math.floor(rnd() * cols.length)];
@@ -74,7 +76,7 @@ const HARDWARE = [
   col => `<circle r="7.5" fill="${col}" stroke="#6f7892" stroke-width="1"/><path d="M-4 0H4M0 -4V4" stroke="#6f7892" stroke-width="1.8" stroke-linecap="round"/>`,
   col => `<path d="${Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2, r = (k % 3 === 0) ? 6 : 8; return `${k ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join('')}Z" fill="${col}" stroke="#6f7892" stroke-width="1"/><circle r="2.6" fill="#6f7892" opacity=".6"/>`,
 ];
-let hwPick = 0;
+let hwPick = 0, emberPick = 0;
 
 // a see-through, glowing light-blue gear: a toothed ring with a four-pointed star at its heart
 function holoGear(x, y, r, rot = 0, glow = true) {
@@ -98,6 +100,11 @@ const FALLS = {
   hardware: { n: 5, cols: ['#d4dae6', '#e2c98a', '#b8c0d0'], opts: { shape: col => HARDWARE[hwPick++ % HARDWARE.length](col), drift: -60 } },
   water: { n: 7, cols: ['#cfeeff', '#a9dcff'], opts: { shape: col => `<path d="M0 -8C4 -2 6 1 6 4A6 6 0 1 1 -6 4C-6 1 -4 -2 0 -8Z" fill="${col}" opacity=".85"/>`, spin: false, drift: 0, slow: 6, fast: 3 } },
   holo: { n: 5, cols: ['#5fd0ff'], opts: { shape: () => holoGear(0, 0, 7, 0, false), drift: -50 } },
+  ember: { n: 8, cols: ['#ff8a3d', '#ffb347', '#ffd27a'], opts: { shape: col => (emberPick++ % 2
+    // a small curling tongue of flame with a bright heart
+    ? `<path d="M0 -11C1 -7 5 -5 4.5 0C4.5 4 2 6 0 6C-3 6 -5 3.5 -5 .5C-5 -2.5 -2.5 -3.5 -1.5 -7C-1 -4.5 0 -4 1 -4C1.5 -6 .5 -8.5 0 -11Z" fill="${col}"/><path d="M0 -2C1.5 0 2 1.5 1.8 3C1.6 4.4 .8 5 0 5C-1 5 -1.8 4.2 -1.8 3C-1.8 1.5 -.8 .5 0 -2Z" fill="#fff4d6"/>`
+    // a glowing spark
+    : `<circle r="5" fill="${col}" opacity=".3"/><path d="M0 -5L1 -1L5 0L1 1L0 5L-1 1L-5 0L-1 -1Z" fill="#fff4d6"/>`), spin: false, drift: 30, slow: 12, fast: 6, rise: true } },
   macaron: { n: 5, cols: ['#9ad0ff', '#f6a6c1'], opts: { shape: col => `<ellipse cy="-3.5" rx="8" ry="3.8" fill="${col}"/><rect x="-7.4" y="-1.6" width="14.8" height="3.2" fill="#fff4e0"/><ellipse cy="3.5" rx="8" ry="3.8" fill="${col}"/>`, drift: -80 } },
 };
 
@@ -591,6 +598,112 @@ const SCENES = {
       <path d="M86 196Q120 206 154 196" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
       `;
   },
+  hexstair: () => {
+    // a witch's floating staircase climbing into a dusk sky: a rose window of the Hexenzirkel
+    // behind it, ribbons of golden flame curling around the steps, two fire seelies, two chibi
+    // figurines and a teacup on the steps, and a white beret with a gold crown band and a blue butterfly
+    // left on the topmost step
+    const f = v => v.toFixed(1);
+    const star4 = (x, y, s, col = '#fff', op = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -8L1.8 -1.8L8 0L1.8 1.8L0 8L-1.8 1.8L-8 0L-1.8 -1.8Z" fill="${col}" opacity="${op}"/>`;
+    // the rose window: two rings, eight lozenge medallions and a lotus flame crowning it
+    const RX = 120, RY = 150, RR = 66;
+    const medallions = Array.from({ length: 8 }, (_, k) => {
+      const a = (k / 8) * Math.PI * 2 + Math.PI / 8, x = RX + Math.cos(a) * RR * .86, y = RY + Math.sin(a) * RR * .86;
+      return `<circle cx="${f(x)}" cy="${f(y)}" r="8" fill="#ffe7c2" fill-opacity=".08"/>${star4(f(x), f(y), .7, '#ffe7c2', .55)}`;
+    }).join('');
+    const rose = `<g fill="none" stroke="#ffe0b0" stroke-opacity=".35">
+        <circle cx="${RX}" cy="${RY}" r="${RR}" stroke-width="2"/><circle cx="${RX}" cy="${RY}" r="${RR * .72}"/>
+        <circle cx="${RX}" cy="${RY}" r="${RR * 1.12}" stroke-dasharray="2 5"/></g>${medallions}
+      <g transform="translate(${RX} ${RY - RR - 2})" fill="#ffe0b0" fill-opacity=".4">
+        <path d="M0 -20C6 -12 8 -6 0 2C-8 -6 -6 -12 0 -20Z"/><path d="M-4 0C-14 -2 -20 -10 -20 -16C-12 -12 -6 -8 -4 0Z"/><path d="M4 0C14 -2 20 -10 20 -16C12 -12 6 -8 4 0Z"/>
+        <path d="M0 -12C3 -8 3 -4 0 -1C-3 -4 -3 -8 0 -12Z" fill="#ff9a4a" fill-opacity=".8"/></g>`;
+    // floating stone steps, climbing from the lower left to the upper right
+    const steps = Array.from({ length: 6 }, (_, k) => {
+      const cx = 54 + k * 23, y = 290 - k * 34, w = 22, d = 6, t = 7;
+      return `<g opacity="${f(.7 + k * .06)}">
+        <ellipse cx="${cx + 3}" cy="${y + t + 9}" rx="${w * .8}" ry="2.2" fill="#ffd59a" opacity=".22"/>
+        <path d="M${cx - w} ${y}L${cx - w + d} ${y - d}H${cx + w + d}L${cx + w} ${y}Z" fill="#f4ecff"/>
+        <rect x="${cx - w}" y="${y}" width="${2 * w}" height="${t}" fill="#a99bd6"/>
+        <path d="M${cx + w} ${y}L${cx + w + d} ${y - d}V${y - d + t}L${cx + w} ${y + t}Z" fill="#7e6fbd"/>
+        <path d="M${cx - w} ${y}H${cx + w}" stroke="#ffd59a" stroke-opacity=".7"/></g>`;
+    }).join('');
+    // a fire seelie: a glowing pearl of light wrapped in curling tongues of flame, trailing long
+    // ribbons of fire behind it as it glides; dir -1 flies left
+    const seelie = (x, y, s, dir, delay) => `<g transform="translate(${x} ${y}) scale(${s * dir} ${s})"><g class="bob" style="animation-delay:${delay}s">
+        <circle r="24" fill="url(#emberGlow)"/>
+        <path d="M-2 -3C-22 -14 -40 6 -70 -8C-46 10 -22 2 -2 4Z" fill="url(#flame)"/>
+        <path d="M-2 2C-18 10 -34 22 -62 18C-38 30 -16 16 0 6Z" fill="url(#flame)" opacity=".85"/>
+        <path d="M-4 -5C-16 -24 -34 -26 -52 -36C-30 -20 -20 -14 -4 0Z" fill="url(#flame)" opacity=".7"/>
+        <path d="M-6 1C-30 2 -48 -2 -78 4" stroke="#ffd9a0" stroke-width="1" stroke-opacity=".7" fill="none"/>
+        <path d="M2 -6C-4 -18 4 -26 14 -24C6 -20 8 -12 10 -6Z" fill="#ff9a45"/>
+        <path d="M-3 -6C-12 -14 -8 -24 0 -26C-4 -18 0 -12 3 -7Z" fill="#ff7a3a" opacity=".9"/>
+        <path d="M8 -2C16 -6 20 2 16 8C14 2 10 2 8 2Z" fill="#ffb35a"/>
+        <path d="M-2 6C2 14 10 14 12 8C6 10 2 8 0 4Z" fill="#ff8a3d" opacity=".9"/>
+        <circle r="7.5" fill="url(#pearl)"/><circle cx="-1.5" cy="-1.5" r="2.6" fill="#fff"/></g></g>`;
+    // two little chibi figurines on carved drum pedestals, pale as porcelain, set out on the steps
+    // like game pieces, with a teacup between them (original figures, not any real character)
+    const LV = '#ece7fb', LS = '#8f85c8', LD = '#c9c0ee';
+    const pedestal = `<path d="M-10 -9V0A10 3 0 0 0 10 0V-9Z" fill="${LD}" stroke="${LS}" stroke-width=".8"/>
+        <path d="M-10 -6L-7.5 -3L-5 -6L-2.5 -3L0 -6L2.5 -3L5 -6L7.5 -3L10 -6" fill="none" stroke="${LS}" stroke-width=".7"/>
+        <path d="M-10 -1.5A10 3 0 0 0 10 -1.5" fill="none" stroke="${LS}" stroke-width=".6"/>
+        <ellipse cy="-9" rx="10" ry="3" fill="${LV}" stroke="${LS}" stroke-width=".8"/>`;
+    // body and face shared by both figures; hat: 'witch' (a pointed brim hat) or 'bow' (a ribbon bow)
+    const chibi = hat => `<g>
+        <path d="M-5 0L-3 -9H3L5 0Z" fill="${LV}" stroke="${LS}" stroke-width=".8"/>
+        <path d="M-3 -8L-6 -4M3 -8L6 -4" stroke="${LS}" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M-3 -8L-6 -4M3 -8L6 -4" stroke="${LV}" stroke-width=".8" stroke-linecap="round"/>
+        <circle cy="-15" r="7" fill="${LV}" stroke="${LS}" stroke-width=".8"/>
+        <path d="M-7 -15Q-7 -22 0 -22Q7 -22 7 -15Q4 -18 1 -16Q-2 -19 -4 -16Q-6 -17 -7 -15Z" fill="${LD}" stroke="${LS}" stroke-width=".7"/>
+        <circle cx="-2.4" cy="-13.5" r=".9" fill="#4a3f86"/><circle cx="2.4" cy="-13.5" r=".9" fill="#4a3f86"/>
+        <path d="M-1 -11Q0 -10.4 1 -11" stroke="#4a3f86" stroke-width=".6" fill="none"/>
+        ${hat === 'witch'
+          ? `<ellipse cy="-21" rx="10" ry="2.4" fill="${LD}" stroke="${LS}" stroke-width=".8"/><path d="M-5 -21.5L3 -33L5 -29L5 -21.5Z" fill="${LD}" stroke="${LS}" stroke-width=".8"/><path d="M-5 -23.5H5" stroke="url(#goldBand)" stroke-width="1.4"/>`
+          : `<path d="M4 -20L10 -24L10 -17ZM4 -20L-1 -25L-1 -17Z" fill="#e88a6a" stroke="${LS}" stroke-width=".6" transform="translate(2 0)"/><circle cx="6" cy="-20" r="1.4" fill="#e88a6a"/>`}</g>`;
+    const figurine = (x, y, hat, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot})">
+        <ellipse cy="0" rx="13" ry="3.5" fill="#fff0c8" opacity=".35"/>${pedestal}<g transform="translate(0 -9)">${chibi(hat)}</g></g>`;
+    const teacup = (x, y) => `<g transform="translate(${x} ${y})">
+        <ellipse cy="0" rx="13" ry="3" fill="#fbf8ff" stroke="url(#goldBand)" stroke-width="1.2"/>
+        <path d="M7 -8C13 -9 13 -2 6 -3" fill="none" stroke="url(#goldBand)" stroke-width="1.8"/>
+        <path d="M-9 -11H9Q8 -2 0 -1Q-8 -2 -9 -11Z" fill="#fbf8ff" stroke="url(#goldBand)" stroke-width="1.2"/>
+        <ellipse cy="-11" rx="9" ry="2" fill="#c8743a" stroke="url(#goldBand)" stroke-width="1"/>
+        <path d="M0 -8C1.6 -6.5 1.6 -5 0 -3.6C-1.6 -5 -1.6 -6.5 0 -8Z" fill="#ff7a3a"/>
+        <g class="steam" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"><path d="M-3 -15C-6 -19 0 -21 -3 -26"/><path d="M3 -15C0 -19 6 -21 3 -26"/></g></g>`;
+    // the beret: a white dome, a gold crown band and a blue butterfly at the front
+    const beret = `<g transform="translate(170 96) rotate(-8) scale(1.3)">
+        <ellipse cy="10" rx="24" ry="4" fill="#2a1d55" opacity=".3"/>
+        <path d="M-21 4Q-24 -16 0 -19Q24 -16 21 4Z" fill="#fbf8ff" stroke="#c9bfe8"/>
+        <path d="M-12 -12Q0 -16 12 -12" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+        <path d="M-21 0H21L20 7H-20Z" fill="url(#goldBand)"/>
+        <path d="M-18 0L-14 -6L-10 0L-6 -7L-2 0L2 -8L6 0L10 -7L14 0L18 -6" fill="url(#goldBand)" stroke="#a9772a" stroke-width=".6"/>
+        <circle cx="2" cy="-4" r="1.6" fill="#ff7a4a"/>
+        <g transform="translate(-9 -6) rotate(-12)">
+          <path d="M0 0C-4 -10 -14 -12 -14 -4C-14 1 -6 2 0 0Z" fill="#6f8fe8" stroke="#eaf0ff" stroke-width=".8"/>
+          <path d="M0 0C4 -10 14 -12 14 -4C14 1 6 2 0 0Z" fill="#6f8fe8" stroke="#eaf0ff" stroke-width=".8"/>
+          <path d="M0 0C-3 4 -9 8 -10 4C-10 1 -4 0 0 0ZM0 0C3 4 9 8 10 4C10 1 4 0 0 0Z" fill="#8aa6f2" stroke="#eaf0ff" stroke-width=".6"/>
+          <path d="M-2 -1C-5 -6 -9 -6 -9 -3M2 -1C5 -6 9 -6 9 -3" stroke="#f3a08a" stroke-width="1.6" fill="none"/>
+          <path d="M0 -3L1.6 0L0 3L-1.6 0Z" fill="#ff8a5a"/></g></g>`;
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1a52"/><stop offset=".45" stop-color="#5b4ba0"/><stop offset=".8" stop-color="#d98f86"/><stop offset="1" stop-color="#f6c48e"/></linearGradient>
+      <linearGradient id="flame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a2a" stop-opacity=".2"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+      <linearGradient id="ribbon" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff7a3a" stop-opacity="0"/><stop offset=".35" stop-color="#ffa64d"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>
+      <linearGradient id="goldBand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#d1993a"/></linearGradient>
+      <radialGradient id="emberGlow"><stop offset="0" stop-color="#ffb860" stop-opacity=".55"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient>
+      <radialGradient id="pearl"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffb347"/></radialGradient>
+      <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff0c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient></defs>
+      <style>.flow{animation:flow 6s linear infinite}@keyframes flow{to{stroke-dashoffset:-108}}.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translate(3px,-5px)}}.steam{animation:steam 2.4s ease-in-out infinite alternate}@keyframes steam{from{opacity:.3}to{opacity:1}}</style>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <ellipse cx="120" cy="300" rx="130" ry="60" fill="url(#sunGlow)"/>
+      ${[[40, 70, .5], [200, 62, .6], [72, 96, .35], [206, 160, .4], [36, 182, .45], [150, 74, .3]].map(([x, y, sc]) => star4(x, y, sc, '#fff', .85)).join('')}
+      ${rose}
+      <path d="M22 300Q70 286 118 296T218 290V314H22Z" fill="#fff1d6" opacity=".35"/>
+      <path d="M30 312C84 262 26 214 92 186S214 150 186 60" fill="none" stroke="#ffb35a" stroke-width="10" stroke-opacity=".16" stroke-linecap="round"/>
+      ${steps}
+      ${figurine(78, 254, 'witch')}${teacup(124, 185)}${figurine(148, 152, 'bow')}
+      <path class="flow" d="M30 312C84 262 26 214 92 186S214 150 186 60" fill="none" stroke="url(#ribbon)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="80 28"/>
+      <path class="flow" style="animation-duration:9s" d="M214 300C168 270 210 222 150 206S42 178 60 70" fill="none" stroke="url(#ribbon)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="54 54" opacity=".8"/>
+      ${beret}
+      ${seelie(66, 134, .9, 1, 0)}${seelie(188, 238, .8, -1, -1.5)}
+      ${star4(160, 92, .9)}${star4(98, 244, .6, '#fff4d6')}`;
+  },
   marionette: () => {
     // a clockwork top hat on a little stage, held by marionette strings
     const gear = (x, y, r, teeth, fill, stroke) => {
@@ -684,6 +797,15 @@ const FRAME_ART = {
     return `${cake(24, 34, 1.1, -14)}${macaron(216, 30, 1, 12)}${pudding(14, 140, 1, 8)}${cup(226, 120, 1, -6)}
       ${macaron(12, 250, .9, -20)}${cake(228, 230, 1, 18)}${cup(16, 330, .9, 6)}${pudding(224, 330, .9, -8)}`;
   },
+  // the Hexenzirkel's rose window ringing the picture, its lozenge medallions showing in the margins
+  hexstair: () => {
+    const med = Array.from({ length: 10 }, (_, k) => {
+      const a = k / 10 * Math.PI * 2 + Math.PI / 10, x = 120 + Math.cos(a) * 140, y = 186 + Math.sin(a) * 140;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill-opacity=".35"/><path transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" d="M0 -8L2 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill-opacity=".9" stroke="none"/>`;
+    }).join('');
+    return `<circle cx="120" cy="186" r="152" fill="none" stroke-width="5"/><circle cx="120" cy="186" r="128" fill="none" stroke-width="1.6"/>
+      ${med}`;
+  },
   // a marionette control bar above, its strings falling down both sides
   // machinery: big gears at the corners, riveted pipes down the sides, a piston below
   marionette: () => {
@@ -722,7 +844,11 @@ function epithetLabel(epithet) {
   };
   // one line if it fits, or nearly does (then it is squeezed a little rather than broken)
   if (width(text, 12, 1.6) <= MAX * 1.15) return line(text, 35, 12, 1.6);
-  const two = wrap(text, Math.ceil(text.length / 2) + 4);
+  // two lines: break at a comma near the middle when there is one, so each phrase stays whole
+  const cut = [...text.matchAll(/,["”]? /g)].find(m => m.index > text.length / 3 && m.index < text.length * 2 / 3);
+  const two = cut
+    ? [text.slice(0, cut.index + cut[0].length - 1), text.slice(cut.index + cut[0].length)]
+    : wrap(text, Math.ceil(text.length / 2) + 4);
   if (two.length <= 2 && Math.max(...two.map(s => width(s, 10.5, 1))) <= MAX * 1.15) {
     return two.map((s, k) => line(s, 25 + k * 14, 10.5, 1)).join('');
   }
