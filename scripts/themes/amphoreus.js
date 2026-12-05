@@ -24,6 +24,7 @@ const FLAVOR = {
   sandrone: { epithet: 'Heir of Teatime', col: C.wine, glyph: 'cup' },
   pulonia: { epithet: 'Heir of Clockwork', col: C.maroon, glyph: 'gear' },
   aino: { epithet: 'Heir of Sparks', col: C.pink, glyph: 'bolt' },
+  nicole: { epithet: 'Heir of Hexes', col: C.navy2, glyph: 'moon' },
 };
 const WIP = p => p.status === 'wip';
 const FALLBACK = [

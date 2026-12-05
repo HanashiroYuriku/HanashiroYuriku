@@ -24,10 +24,12 @@
 &nbsp;
 <a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/card-sandrone.svg" width="22%" alt="Sandrone — Marionette Guillotin"/></a>
 &nbsp;
-<a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="22%" alt="Robin — The Halovian Singer of Penacony"/></a>
+<a href="https://github.com/HanashiroYuriku/Nicole"><img src="./assets/ayaka/card-nicole.svg" width="22%" alt="Nicole — Witch of the Hexenzirkel"/></a>
 &nbsp;
-<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="22%" alt="Ayaka — Shirasagi Himegimi"/></a>
+<a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/card-robin.svg" width="22%" alt="Robin — The Halovian Singer of Penacony"/></a>
 <br/>
+<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="22%" alt="Ayaka — Shirasagi Himegimi"/></a>
+&nbsp;
 <a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="22%" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
 &nbsp;
 <a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="22%" alt="Pulonia — Prospective Undulation Localized Observing and Investigating Automaton"/></a>
@@ -37,6 +39,8 @@
 <a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/row-columbina.svg" width="100%" alt="Columbina: A backend service designed with Clean Architecture, Vertical Slice Architecture, and the CQRS pattern. .NET, MySQL, Cortex.Mediator, RFC 7807, EF Core, Fluent API Configuration"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/sandrone"><img src="./assets/ayaka/row-sandrone.svg" width="100%" alt="Sandrone: A strictly typed, modular Next.js frontend template for multi-tenant SaaS, ERP, kiosk/POS with offline sales, and admin dashboards. Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query"/></a>
+<br/>
+<a href="https://github.com/HanashiroYuriku/Nicole"><img src="./assets/ayaka/row-nicole.svg" width="100%" alt="Nicole: A Laravel and Inertia.js starter for admin, POS and kiosk apps on plain cPanel hosting: PHP and MySQL only, no Node.js on the server. Ships a kiosk ordering example with a stock ledger. Laravel, Inertia.js, React, TypeScript, MySQL, Tailwind CSS"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/row-robin.svg" width="100%" alt="Robin: A sleek Terminal User Interface (TUI) lyrics player built for the command line. Go, Bubble Tea"/></a>
 <br/>

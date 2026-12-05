@@ -104,6 +104,11 @@ module.exports = {
       stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query'],
     },
     {
+      key: 'nicole', name: 'Nicole', url: 'https://github.com/HanashiroYuriku/Nicole', version: 'v2',
+      desc: 'A Laravel and Inertia.js starter for admin, POS and kiosk apps on plain cPanel hosting: PHP and MySQL only, no Node.js on the server. Ships a kiosk ordering example with a stock ledger.',
+      stack: ['Laravel', 'Inertia.js', 'React', 'TypeScript', 'MySQL', 'Tailwind CSS'],
+    },
+    {
       key: 'robin', name: 'Robin', url: 'https://github.com/HanashiroYuriku/robin',
       desc: 'A sleek Terminal User Interface (TUI) lyrics player built for the command line.',
       stack: ['Go', 'Bubble Tea'],

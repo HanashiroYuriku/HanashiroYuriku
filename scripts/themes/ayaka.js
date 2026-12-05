@@ -31,6 +31,7 @@ const FLAVOR = {
   sandrone: { epithet: 'Marionette Guillotin', col: '#a3262f', light: '#ff9aa6', scene: 'teatime', fall: 'holo' },
   pulonia: { epithet: 'Prospective Undulation Localized Observing and Investigating Automaton', col: '#6e1f2a', light: '#e0a0aa', scene: 'marionette', fall: 'hardware' },
   aino: { epithet: 'Clink-Clank Krumkake', col: '#b5397f', light: '#ffb3cf', scene: 'workshop', fall: 'macaron' },
+  nicole: { epithet: 'Witch of the Hexenzirkel', col: '#2f7d6d', light: '#9fe3d2', scene: 'moons', fall: 'sparkle' },
 };
 const WIP = p => p.status === 'wip';
 
