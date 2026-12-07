@@ -4,7 +4,8 @@ name: Build README
 # Switch theme by editing theme.json; this workflow runs on that push.
 on:
   schedule:
-    - cron: "0 0 * * *" # every day at 00:00 UTC (07:00 WIB)
+    # dua kali sehari, menit :23 biar ga ikut antrean padat di :00
+    - cron: "23 0,12 * * *" # 00:23 & 12:23 UTC (07:23 & 19:23 WIB)
   workflow_dispatch:
   push:
     branches: [main]
