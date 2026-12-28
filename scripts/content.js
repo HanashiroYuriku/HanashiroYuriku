@@ -92,7 +92,8 @@ module.exports = {
 
   // key: a short id; themes look it up for each project's colour and emblem
   // version: 'v1' (default) or 'v2'; status: 'wip' while still being built;
-  // private: true for a private repo (no url); fullName: a longer name for the omikuji stick
+  // private: true for a private repo (no url); fullName: a longer name for the omikuji stick;
+  // base: the templates a project stands on, by role, e.g. { be: 'ayaka', fe: 'sandrone' }
   projects: [
     {
       key: 'columbina', name: 'Columbina', url: 'https://github.com/HanashiroYuriku/Columbina',
@@ -124,15 +125,20 @@ module.exports = {
       desc: 'The home of Hanashiro Yuriku.',
       stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     },
+    {
+      key: 'asta', name: 'Asta', private: true, version: 'v2', base: { be: 'ayaka', fe: 'sandrone' },
+      desc: 'A custom web-based personal finance tracker with a Go backend and a Next.js frontend, integrated with Akiha as a personal finance assistant. The mobile app is still in development.',
+      stack: ['Go', 'Next.js'],
+    },
     // status: 'wip' marks a project that is still being built
     {
-      key: 'furina', name: 'Furina', url: 'https://github.com/HanashiroYuriku/furina', status: 'wip',
+      key: 'furina', name: 'Furina', url: 'https://github.com/HanashiroYuriku/furina', status: 'wip', base: { be: 'ayaka' },
       desc: 'A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules.',
       stack: ['Go', 'Fiber', 'GORM', 'PostgreSQL'],
     },
     {
-      key: 'pulonia', name: 'Pulonia', url: 'https://github.com/HanashiroYuriku/Pulonia', status: 'wip',
-      desc: 'A network pinger built on the Columbina template, with Clean Architecture, CQRS, JWT auth and health checks.',
+      key: 'pulonia', name: 'Pulonia', url: 'https://github.com/HanashiroYuriku/Pulonia', status: 'wip', base: { be: 'columbina', fe: 'sandrone' },
+      desc: 'A network pinger with Clean Architecture, CQRS, JWT auth and health checks.',
       stack: ['.NET', 'MySQL', 'EF Core', 'Cortex.Mediator', 'FluentValidation', 'Serilog'],
     },
     {

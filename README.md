@@ -32,10 +32,12 @@
 &nbsp;
 <a href="https://github.com/HanashiroYuriku/Yuriku"><img src="./assets/ayaka/card-yuriku.svg" width="22%" alt="Yuriku — Flower Castle at Dusk"/></a>
 &nbsp;
-<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="22%" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
+<img src="./assets/ayaka/card-asta.svg" width="22%" alt="Asta — Lead Researcher of the Herta Space Station"/>
 &nbsp;
-<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="22%" alt="Pulonia — Prospective Undulation Localized Observing and Investigating Automaton"/></a>
+<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="22%" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
 <br/>
+<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="22%" alt="Pulonia — Prospective Undulation Localized Observing and Investigating Automaton"/></a>
+&nbsp;
 <a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="22%" alt="Aino — Clink-Clank Krumkake"/></a>
 &nbsp;
 <img src="./assets/ayaka/card-project-yuriku.svg" width="22%" alt="Project: Yuriku — The Jewel of the Flower Castle"/>
@@ -54,9 +56,11 @@
 <br/>
 <a href="https://github.com/HanashiroYuriku/Yuriku"><img src="./assets/ayaka/row-yuriku.svg" width="100%" alt="Yuriku: The home of Hanashiro Yuriku. Next.js, TypeScript, Tailwind CSS, Vercel"/></a>
 <br/>
-<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/row-furina.svg" width="100%" alt="Furina: A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules. Go, Fiber, GORM, PostgreSQL"/></a>
+<img src="./assets/ayaka/row-asta.svg" width="100%" alt="Asta: A custom web-based personal finance tracker with a Go backend and a Next.js frontend, integrated with Akiha as a personal finance assistant. The mobile app is still in development. Stands on Ayaka (BE) and Sandrone (FE). Go, Next.js"/>
 <br/>
-<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/row-pulonia.svg" width="100%" alt="Pulonia: A network pinger built on the Columbina template, with Clean Architecture, CQRS, JWT auth and health checks. .NET, MySQL, EF Core, Cortex.Mediator, FluentValidation, Serilog"/></a>
+<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/row-furina.svg" width="100%" alt="Furina: A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules. Stands on Ayaka (BE). Go, Fiber, GORM, PostgreSQL"/></a>
+<br/>
+<a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/row-pulonia.svg" width="100%" alt="Pulonia: A network pinger with Clean Architecture, CQRS, JWT auth and health checks. Stands on Columbina (BE) and Sandrone (FE). .NET, MySQL, EF Core, Cortex.Mediator, FluentValidation, Serilog"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/row-aino.svg" width="100%" alt="Aino: An ASP.NET Core MVC web application layered into Core, Infrastructure and Web with Clean Architecture. .NET, ASP.NET Core MVC, EF Core"/></a>
 <br/>

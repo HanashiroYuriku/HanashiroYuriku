@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 182" width="800" height="182" role="img" aria-label="Asta (private): A custom web-based personal finance tracker with a Go backend and a Next.js frontend, integrated with Akiha as a personal finance assistant. The mobile app is still in development. (Go · Next.js)">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c690"/><stop offset=".6" stop-color="#d4af72"/><stop offset="1" stop-color="#bf9558"/></linearGradient>
+    <linearGradient id="lacq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65a4e"/><stop offset="1" stop-color="#8a3a32"/></linearGradient>
+    <clipPath id="headClip"><rect x="20" y="16" width="150" height="154"/></clipPath>
+    <filter id="sh" x="-2%" y="-10%" width="104%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#sh)">
+    <path d="M20 16L28 8H786L778 16V170L786 162V8" fill="#b88d50"/>
+    <rect x="20" y="16" width="758" height="154" fill="url(#wood)"/>
+  </g>
+  <path d="M20 16L28 8H786L778 16Z" fill="#f0dcb0"/>
+  <path d="M778 16L786 8V162L778 170Z" fill="#a98048"/>
+  <g stroke="#9b733a" stroke-opacity=".28" stroke-width="1" fill="none"><path d="M191 62.1C371 63.2 551 61.0 778 62.6"/><path d="M249 24.6C429 24.6 609 24.6 778 24.6"/><path d="M217 73.5C397 74.9 577 72.1 778 74.2"/><path d="M211 126.1C391 127.9 571 124.3 778 127.0"/><path d="M181 99.4C361 97.1 541 101.7 778 98.2"/><path d="M243 52.7C423 50.2 603 55.2 778 51.4"/></g>
+
+  <!-- lacquered head -->
+  <rect x="20" y="16" width="150" height="154" fill="url(#lacq)"/>
+  <path d="M20 16L28 8H178L170 16Z" fill="#cf7466"/>
+  <g clip-path="url(#headClip)"><path d="M20 160C60 140 100 46 160 22M80 146C100 156 120 158 140 168" fill="none" stroke="#f6e2bd" stroke-opacity=".45" stroke-width="1.6"/><g transform="translate(44.4 37.9) rotate(50) scale(0.87)" opacity="0.77">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(100.0 100.5) rotate(59) scale(0.82)" opacity="0.54">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(164.8 123.6) rotate(29) scale(0.73)" opacity="0.66">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(111.5 50.6) rotate(37) scale(1.22)" opacity="0.83">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(40.6 93.1) rotate(47) scale(1.27)" opacity="0.45">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(97.0 131.8) rotate(58) scale(1.28)" opacity="0.47">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(86.6 144.3) rotate(20) scale(1.11)" opacity="0.82">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(93.4 119.6) rotate(8) scale(1.27)" opacity="0.83">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(145.5 75.5) rotate(15) scale(1.17)" opacity="0.76">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g></g>
+  <path d="M170 16V170" stroke="#6e2c25" stroke-width="2"/>
+  <path d="M20 16V170" stroke="#6e2c25" stroke-opacity=".6"/>
+  <text x="95" y="101" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第漆番</text>
+  <rect x="37.4" y="110" width="115.2" height="15" rx="7.5" fill="#2b4f9e" fill-opacity=".95" stroke="#fff3dc" stroke-opacity=".7"/>
+  <text x="95" y="121" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing=".8" fill="#fff3dc">V2 · AI-ENHANCED</text>
+
+  <!-- writing on the wood -->
+  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Asta <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#8a5d10">  · <tspan font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="12">満開</tspan> IN FULL BLOOM</tspan><tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#c8364f">  · <tspan font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="12">秘</tspan> PRIVATE</tspan></text>
+  <text x="194" y="61" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" font-style="italic" fill="#7a5530">Lead Researcher of the Herta Space Station</text>
+  <text x="194" y="82" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">A custom web-based personal finance tracker with a Go backend and a Next.js</text><text x="194" y="100" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">frontend, integrated with Akiha as a personal finance assistant. The mobile app</text><text x="194" y="118" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">is still in development.</text>
+  <text x="194" y="140" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#7a5530"><tspan font-weight="700" font-size="10.5" letter-spacing="1.2">STANDS ON</tspan>  <tspan font-weight="700" fill="#2a6fb0">Ayaka</tspan> (BE) · <tspan font-weight="700" fill="#a3262f">Sandrone</tspan> (FE)</text>
+  <text x="194" y="158" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#c0507a">Go · Next.js</text>
+
+  <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
+  <g transform="translate(724 93) rotate(-6)">
+    <rect x="-23" y="-27" width="46" height="54" rx="5" fill="#c8364f" fill-opacity=".92"/>
+    <rect x="-19" y="-23" width="38" height="46" rx="3" fill="none" stroke="#fbe3df" stroke-opacity=".8" stroke-width="1.4"/>
+    <text y="-3" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">大</text>
+    <text y="18" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">吉</text>
+  </g>
+</svg>

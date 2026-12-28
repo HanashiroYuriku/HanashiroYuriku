@@ -34,6 +34,7 @@ const FLAVOR = {
   nicole: { epithet: 'The Silent "Mage," the Voiceless "Angel."', col: '#b8562e', light: '#ffc796', scene: 'hexstair', fall: 'ember' },
   yuriku: { epithet: 'Flower Castle at Dusk', col: '#7d4a8e', light: '#ffd2a8', scene: 'dusk', fall: 'jasmineGold' },
   'project-yuriku': { epithet: 'The Jewel of the Flower Castle', col: '#1f6f68', light: '#a8f0df', scene: 'jewelcastle', fall: 'jasmine' },
+  asta: { epithet: 'Lead Researcher of the Herta Space Station', col: '#c0507a', light: '#ffc2d8', scene: 'observatory', fall: 'twinkle' },
   anastasya: { epithet: 'The Goddess of Love', col: '#3d6494', light: '#d6ecff', scene: 'icepalace', fall: 'snow' },
 };
 const WIP = p => p.status === 'wip';
@@ -113,6 +114,7 @@ const FALLS = {
   sakura: { n: 4 },
   jasmine: { n: 5, cols: ['#ffffff', '#f2fff9'], opts: { shape: col => jasmine(0, 0, .8, 0, col), drift: -70 } },
   jasmineGold: { n: 5, cols: ['#fff6dc', '#ffe2a8'], opts: { shape: col => jasmine(0, 0, .8, 0, col, '#f0a85a'), drift: -70 } },
+  twinkle: { n: 6, cols: ['#ffffff', '#ffd6e6'], opts: { shape: col => `<path d="M0 -7L1.6 -1.6L7 0L1.6 1.6L0 7L-1.6 1.6L-7 0L-1.6 -1.6Z" fill="${col}"/>`, spin: false, drift: -20, slow: 14, fast: 8 } },
   snow: { n: 7, cols: ['#ffffff', '#dff0ff'], opts: { shape: col => snowflake(col), drift: -40, slow: 16, fast: 9 } },
   white: { n: 5, cols: ['#ffffff', '#eef3ff', '#dfe8ff'] },
   sparkle: { n: 6, cols: ['url(#spk)'], opts: { shape: col => `<path d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="${col}"/>`, drift: -40 } },
@@ -826,6 +828,55 @@ const SCENES = {
       <path d="M22 280Q70 266 120 280T218 274V314H22Z" fill="#3a2560"/>
       ${vine}${blooms}`;
   },
+  observatory: () => {
+    // Asta. a big white telescope on an equatorial mount aimed at a violet night sky full of constellations,
+    // a soft pink nebula, twinkling stars, a shooting star and an observatory dome on the hill
+    const rnd = rng(47);
+    const dust = Array.from({ length: 26 }, () => `<circle cx="${(24 + rnd() * 192).toFixed(0)}" cy="${(46 + rnd() * 200).toFixed(0)}" r="${(.4 + rnd() * .8).toFixed(1)}" fill="#fff" opacity="${(.3 + rnd() * .5).toFixed(2)}"/>`).join('');
+    // a constellation: its stars joined by thin lines; the first star of each twinkles
+    const constellation = (pts, links) => `<path d="${links.map(([a, b]) => `M${pts[a][0]} ${pts[a][1]}L${pts[b][0]} ${pts[b][1]}`).join('')}" stroke="#ffd6e6" stroke-opacity=".5" stroke-width="1"/>
+      ${pts.map(([x, y, r = 2], k) => `<circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="url(#starGlow)"/><circle ${k ? '' : 'class="tw" '}cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}`;
+    // a big white refractor laid across the picture: dark eyepiece and focuser at the back,
+    // a tapered white tube with dark bands, a finder scope on top and a wide dew shield in front
+    const DK = '#3a3f52';
+    const tube = `<g transform="translate(112 212) rotate(-35)">
+        <rect x="-104" y="-5" width="12" height="10" rx="1.5" fill="${DK}"/>
+        <rect x="-92" y="-11" width="16" height="22" rx="2" fill="${DK}"/><circle cx="-84" cy="14" r="4" fill="#5a6078"/>
+        <path d="M-76 -13L86 -15V15L-76 13Z" fill="url(#steel)" stroke="#8a93a6" stroke-width=".8"/>
+        ${[-44, 40].map(x => `<rect x="${x}" y="-14.5" width="6" height="29" fill="${DK}"/>`).join('')}
+        <rect x="-12" y="-14" width="3" height="28" fill="#c0507a"/>
+        ${[-6, 20].map(x => `<rect x="${x}" y="-16" width="5" height="32" rx="1" fill="#5a6078"/>`).join('')}
+        <rect x="-26" y="-20" width="4" height="6" fill="${DK}"/><rect x="4" y="-20" width="4" height="6" fill="${DK}"/>
+        <rect x="-32" y="-28" width="46" height="9" rx="2" fill="url(#steel)" stroke="#8a93a6" stroke-width=".6"/>
+        <rect x="86" y="-19" width="26" height="38" rx="3" fill="url(#steel)" stroke="#8a93a6" stroke-width=".8"/>
+        <rect x="86" y="-19" width="4" height="38" fill="${DK}"/>
+        <rect x="110" y="-17" width="3" height="34" fill="#1a1440"/>
+        <path d="M-74 -8H84M90 -13H108" stroke="#fff" stroke-opacity=".85" stroke-width="2"/></g>`;
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a2e"/><stop offset=".6" stop-color="#2a1650"/><stop offset="1" stop-color="#5a2a6e"/></linearGradient>
+      <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dde2ec"/><stop offset="1" stop-color="#9aa3b8"/></linearGradient>
+      <radialGradient id="neb"><stop offset="0" stop-color="#ff8fc0" stop-opacity=".45"/><stop offset="1" stop-color="#7a4fc0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="starGlow"><stop offset="0" stop-color="#ffd6e6" stop-opacity=".6"/><stop offset="1" stop-color="#ffd6e6" stop-opacity="0"/></radialGradient>
+      <linearGradient id="shoot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+      <style>.tw{animation:tw 2.2s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}</style>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      <ellipse cx="150" cy="120" rx="80" ry="46" transform="rotate(-20 150 120)" fill="url(#neb)"/>
+      <ellipse cx="60" cy="190" rx="50" ry="30" fill="url(#neb)" opacity=".6"/>
+      ${dust}
+      ${constellation([[40, 70, 2.2], [58, 80], [74, 74], [90, 86, 1.8], [94, 106], [114, 110, 2], [110, 90]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]])}
+      ${constellation([[148, 64, 2.4], [164, 80], [150, 98], [174, 112, 1.8], [194, 120, 2]], [[0, 1], [1, 2], [1, 3], [3, 4]])}
+      ${constellation([[36, 150, 1.8], [56, 140, 2], [66, 164], [48, 178, 1.6]], [[0, 1], [1, 2], [2, 3], [3, 0]])}
+      <path d="M120 136L166 120" stroke="url(#shoot)" stroke-width="1.6" stroke-linecap="round"/><circle cx="166" cy="120" r="1.8" fill="#fff"/>
+      <path d="M22 288Q70 272 120 286T218 280V314H22Z" fill="#1a0e36"/>
+      <g transform="translate(186 288)"><path d="M-22 0A22 22 0 0 1 22 0Z" fill="#2c1a4e" stroke="#c0507a" stroke-opacity=".7"/>
+        <path d="M-3 -21.5L3 -21.5L4 0H-4Z" fill="#0a0a2e"/><rect x="-24" y="0" width="48" height="12" fill="#22143e"/></g>
+      <g stroke="#4a5068" stroke-width="5" stroke-linecap="round"><path d="M112 232L78 304M112 232L112 306M112 232L146 304"/></g>
+      <path d="M92 272H132" stroke="#6a7088" stroke-width="2"/>
+      <rect x="102" y="216" width="20" height="20" rx="3" fill="${DK}"/>
+      <path d="M112 212L140 254" stroke="#9aa3b8" stroke-width="3"/>
+      <rect x="-9" y="-6" width="18" height="12" rx="2" transform="translate(140 254) rotate(55)" fill="${DK}" stroke="#6a7088"/>
+      ${tube}
+      <circle cx="112" cy="212" r="6" fill="${DK}" stroke="#9aa3b8"/><circle cx="112" cy="212" r="2.2" fill="#c0507a"/>`;
+  },
   icepalace: () => {
     // Anastasya. an ice palace on the far horizon under an aurora, an ice crown in front with
     // two ice arrows crossed behind it, and snow on the ground
@@ -999,6 +1050,18 @@ const FRAME_ART = {
   dusk: () => `<path d="M-2 400V118Q56 112 90 64Q108 36 120 30Q132 36 150 64Q184 112 242 118V400" fill="none" stroke-width="6"/>
     <path d="M12 400V130Q64 124 96 78Q112 52 120 46Q128 52 144 78Q176 124 228 130V400" fill="none" stroke-width="1.6"/>
     ${[[20, 330, 1.6], [220, 330, 1.6], [24, 92, 1.2], [216, 92, 1.2]].map(([x, y, s], k) => `<g transform="translate(${x} ${y}) rotate(${k * 30}) scale(${s})">${[0, 72, 144, 216, 288].map(a => `<path d="M0 0C-3.4 -4 -3.4 -10 0 -13C3.4 -10 3.4 -4 0 0Z" transform="rotate(${a})"/>`).join('')}</g>`).join('')}`,
+  // a great astrolabe ringing the picture: a graduated rim, its degree ticks and four
+  // starry points showing in the margins
+  observatory: () => {
+    const ticks = Array.from({ length: 72 }, (_, k) => {
+      const a = k * 5 * Math.PI / 180, r1 = 140, r2 = k % 18 === 0 ? 162 : k % 2 ? 147 : 153;
+      return `M${(120 + Math.cos(a) * r1).toFixed(1)} ${(186 + Math.sin(a) * r1).toFixed(1)}L${(120 + Math.cos(a) * r2).toFixed(1)} ${(186 + Math.sin(a) * r2).toFixed(1)}`;
+    }).join('');
+    return `<circle cx="120" cy="186" r="164" fill="none" stroke-width="5"/><circle cx="120" cy="186" r="138" fill="none" stroke-width="1.6"/>
+      <path d="${ticks}" fill="none" stroke-width="1.4"/>
+      ${[[120, 14], [120, 358], [-36, 186], [276, 186]].map(([x, y]) => `<path transform="translate(${x} ${y})" d="M0 -14L3 -3L14 0L3 3L0 14L-3 3L-14 0L-3 -3Z" fill-opacity=".9"/>`).join('')}
+      ${[[22, 40, 3], [214, 300, 2.6], [18, 300, 2.4], [222, 52, 2.8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill-opacity=".9"/>`).join('')}`;
+  },
   // a great snowflake behind the picture, its branching arms reaching into the margins
   icepalace: () => {
     const arm = 'M0 0V-170M0 -60L-30 -90M0 -60L30 -90M0 -110L-24 -134M0 -110L24 -134M0 -150L-14 -164M0 -150L14 -164';
@@ -1106,7 +1169,10 @@ function row(p, f, i) {
   // the epithet always sits on its own line under the name, so every stick reads alike
   const ownLine = true;
   const off = 18;
-  const h = 92 + d.length * 18 + off;
+  // template yang jadi pondasi project ini (p.base), ditulis satu baris di atas stack
+  const base = Object.entries(p.base || {}).map(([role, key]) => ({ name: key[0].toUpperCase() + key.slice(1), role: role.toUpperCase(), col: FLAVOR[key] ? FLAVOR[key].ink || FLAVOR[key].col : '#43260f' }));
+  const baseH = base.length ? 18 : 0;
+  const h = 92 + d.length * 18 + off + baseH;
   const x0 = 20, x1 = 786, bev = 8, yt = 8, yf = yt + bev, yb = h - 12, head = 150, hx = x0 + head;
   const tx = hx + 24, my = (yf + yb) / 2;
   const grain = Array.from({ length: 6 }, () => {
@@ -1146,7 +1212,8 @@ function row(p, f, i) {
   <text x="${tx}" y="${yf + 26}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#43260f">${esc(p.fullName || p.name)} ${ownLine ? '' : `<tspan font-family="${SANS}" font-weight="400" font-size="13" fill="#7a5530">· ${esc(f.epithet)}</tspan>`}<tspan font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="1.2" fill="${status(p).ink}">  · <tspan font-family="${JP}" font-size="12">${status(p).kanji}</tspan> ${status(p).label}</tspan>${p.private ? `<tspan font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="1.2" fill="${C.crimson}">  · <tspan font-family="${JP}" font-size="12">秘</tspan> PRIVATE</tspan>` : ''}</text>
   ${ownLine ? `<text x="${tx}" y="${yf + 45}" font-family="${SANS}" font-size="12.5" font-style="italic" fill="#7a5530">${esc(f.epithet)}</text>` : ''}
   ${d.map((l, k) => `<text x="${tx}" y="${yf + 48 + off + k * 18}" font-family="${SANS}" font-size="13" fill="#3f2a17">${esc(l)}</text>`).join('')}
-  <text x="${tx}" y="${yf + 48 + off + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="700" fill="${f.ink || f.col}">${esc(stack)}</text>
+  ${base.length ? `<text x="${tx}" y="${yf + 48 + off + d.length * 18 + 4}" font-family="${SANS}" font-size="12" fill="#7a5530"><tspan font-weight="700" font-size="10.5" letter-spacing="1.2">STANDS ON</tspan>  ${base.map(b => `<tspan font-weight="700" fill="${b.col}">${esc(b.name)}</tspan> (${b.role})`).join(' · ')}</text>` : ''}
+  <text x="${tx}" y="${yf + 48 + off + d.length * 18 + 4 + baseH}" font-family="${SANS}" font-size="11.5" font-weight="700" fill="${f.ink || f.col}">${esc(stack)}</text>
 
   <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
   <g transform="translate(724 ${my}) rotate(-6)">
@@ -1651,7 +1718,7 @@ function readme(content, a) {
     ch(2),
     img('version-note.svg', (v.intro || []).join(' ') + ' ' + v.v1.note + ': ' + v.v1.text + '. ' + v.v2.note + ': ' + v.v2.text + '.'),
     cardRows(content.projects.map((p, i) => linked(p, img('card-' + p.key + '.svg', p.name + ' — ' + flavorOf(p, i).epithet, '22%')))),
-    ...content.projects.map(p => linked(p, img('row-' + p.key + '.svg', (p.fullName || p.name) + ': ' + p.desc + ' ' + p.stack.join(', ')))),
+    ...content.projects.map(p => linked(p, img('row-' + p.key + '.svg', (p.fullName || p.name) + ': ' + p.desc + (p.base ? ' Stands on ' + Object.entries(p.base).map(([r, k]) => k[0].toUpperCase() + k.slice(1) + ' (' + r.toUpperCase() + ')').join(' and ') + '.' : '') + ' ' + p.stack.join(', ')))),
     lanterns(),
     ch(3),
     img('records-activity.svg', 'Contribution ledger: last 31 days and the past year'),
