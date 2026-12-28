@@ -34,14 +34,16 @@
 &nbsp;
 <img src="./assets/ayaka/card-asta.svg" width="22%" alt="Asta — Lead Researcher of the Herta Space Station"/>
 &nbsp;
-<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="22%" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
+<a href="https://github.com/HanashiroYuriku/as-i-have-written"><img src="./assets/ayaka/card-as-i-have-written.svg" width="22%" alt="As I've Written — The Chronicle of Amphoreus"/></a>
 <br/>
+<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="22%" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
+&nbsp;
 <a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="22%" alt="Pulonia — Prospective Undulation Localized Observing and Investigating Automaton"/></a>
 &nbsp;
 <a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="22%" alt="Aino — Clink-Clank Krumkake"/></a>
 &nbsp;
 <img src="./assets/ayaka/card-project-yuriku.svg" width="22%" alt="Project: Yuriku — The Jewel of the Flower Castle"/>
-&nbsp;
+<br/>
 <a href="https://github.com/HanashiroYuriku/Anastasya-Feodorovna-Snezhnaya"><img src="./assets/ayaka/card-anastasya.svg" width="22%" alt="Anastasya — The Goddess of Love"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/row-columbina.svg" width="100%" alt="Columbina: A backend service designed with Clean Architecture, Vertical Slice Architecture, and the CQRS pattern. .NET, MySQL, Cortex.Mediator, RFC 7807, EF Core, Fluent API Configuration"/></a>
@@ -57,6 +59,8 @@
 <a href="https://github.com/HanashiroYuriku/Yuriku"><img src="./assets/ayaka/row-yuriku.svg" width="100%" alt="Yuriku: The home of Hanashiro Yuriku. Next.js, TypeScript, Tailwind CSS, Vercel"/></a>
 <br/>
 <img src="./assets/ayaka/row-asta.svg" width="100%" alt="Asta: A custom web-based personal finance tracker with a Go backend and a Next.js frontend, integrated with Akiha as a personal finance assistant. The mobile app is still in development. Stands on Ayaka (BE) and Sandrone (FE). Go, Next.js"/>
+<br/>
+<a href="https://github.com/HanashiroYuriku/as-i-have-written"><img src="./assets/ayaka/row-as-i-have-written.svg" width="100%" alt="As I've Written: An interactive personal portfolio styled after the As I've Written interface in Honkai: Star Rail, inspired by the lore of Amphoreus. Next.js, TypeScript, Tailwind CSS, Framer Motion, Vercel"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/row-furina.svg" width="100%" alt="Furina: A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules. Stands on Ayaka (BE). Go, Fiber, GORM, PostgreSQL"/></a>
 <br/>

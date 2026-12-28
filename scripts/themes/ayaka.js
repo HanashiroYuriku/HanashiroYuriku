@@ -35,6 +35,7 @@ const FLAVOR = {
   yuriku: { epithet: 'Flower Castle at Dusk', col: '#7d4a8e', light: '#ffd2a8', scene: 'dusk', fall: 'jasmineGold' },
   'project-yuriku': { epithet: 'The Jewel of the Flower Castle', col: '#1f6f68', light: '#a8f0df', scene: 'jewelcastle', fall: 'jasmine' },
   asta: { epithet: 'Lead Researcher of the Herta Space Station', col: '#c0507a', light: '#ffc2d8', scene: 'observatory', fall: 'twinkle' },
+  'as-i-have-written': { epithet: 'The Chronicle of Amphoreus', col: '#a8742a', light: '#ffe0a0', scene: 'chronicle', fall: 'goldDust' },
   anastasya: { epithet: 'The Goddess of Love', col: '#3d6494', light: '#d6ecff', scene: 'icepalace', fall: 'snow' },
 };
 const WIP = p => p.status === 'wip';
@@ -115,6 +116,7 @@ const FALLS = {
   jasmine: { n: 5, cols: ['#ffffff', '#f2fff9'], opts: { shape: col => jasmine(0, 0, .8, 0, col), drift: -70 } },
   jasmineGold: { n: 5, cols: ['#fff6dc', '#ffe2a8'], opts: { shape: col => jasmine(0, 0, .8, 0, col, '#f0a85a'), drift: -70 } },
   twinkle: { n: 6, cols: ['#ffffff', '#ffd6e6'], opts: { shape: col => `<path d="M0 -7L1.6 -1.6L7 0L1.6 1.6L0 7L-1.6 1.6L-7 0L-1.6 -1.6Z" fill="${col}"/>`, spin: false, drift: -20, slow: 14, fast: 8 } },
+  goldDust: { n: 7, cols: ['#ffe9a8', '#f6d27a', '#fff6dc'], opts: { shape: col => `<circle r="3.5" fill="${col}" opacity=".3"/><path d="M0 -5L1.2 -1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2 -1.2Z" fill="${col}"/>`, spin: false, drift: -30, slow: 15, fast: 8 } },
   snow: { n: 7, cols: ['#ffffff', '#dff0ff'], opts: { shape: col => snowflake(col), drift: -40, slow: 16, fast: 9 } },
   white: { n: 5, cols: ['#ffffff', '#eef3ff', '#dfe8ff'] },
   sparkle: { n: 6, cols: ['url(#spk)'], opts: { shape: col => `<path d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="${col}"/>`, drift: -40 } },
@@ -877,6 +879,68 @@ const SCENES = {
       ${tube}
       <circle cx="112" cy="212" r="6" fill="${DK}" stroke="#9aa3b8"/><circle cx="112" cy="212" r="2.2" fill="#c0507a"/>`;
   },
+  chronicle: () => {
+    // As I've Written. a cosmic night between two golden Greek columns: an open book of light
+    // with a golden quill writing on it, and below it the website's ∞ knot of ribbons
+    const rnd = rng(29);
+    const dust = Array.from({ length: 24 }, () => `<circle cx="${(24 + rnd() * 192).toFixed(0)}" cy="${(46 + rnd() * 160).toFixed(0)}" r="${(.4 + rnd() * .8).toFixed(1)}" fill="#fff4d6" opacity="${(.3 + rnd() * .5).toFixed(2)}"/>`).join('');
+    // a fluted Doric column standing on (x, base)
+    const column = x => `<g>
+        <rect x="${x - 13}" y="112" width="26" height="6" rx="1" fill="url(#gold)"/><rect x="${x - 10}" y="118" width="20" height="4" fill="#b8892e"/>
+        <rect x="${x - 9}" y="122" width="18" height="164" fill="url(#goldV)"/>
+        <path d="M${x - 4.5} 124V284M${x} 124V284M${x + 4.5} 124V284" stroke="#8a6420" stroke-opacity=".55" stroke-width="1"/>
+        <rect x="${x - 12}" y="286" width="24" height="5" fill="#b8892e"/><rect x="${x - 14}" y="291" width="28" height="5" rx="1" fill="url(#gold)"/></g>`;
+    // the lines of writing on each page
+    const lines = side => Array.from({ length: 6 }, (_, k) => {
+      const y = 158 + k * 7, x0 = side < 0 ? 72 : 126, x1 = side < 0 ? 114 : 168 - (k === 5 ? 18 : 0);
+      return `M${x0} ${y + (side < 0 ? (k * .3) : -(k * .3))}H${x1}`;
+    }).join('');
+    // the ∞ knot of the website: a few ribbon strands tracing nearly the same lemniscate, so
+    // they read as one tied ribbon that only now and then crosses itself
+    const lemniscate = (a, ys, tilt, w, col, op) => {
+      const pts = Array.from({ length: 73 }, (_, k) => {
+        const t = k / 72 * Math.PI * 2, d = 1 + Math.sin(t) ** 2;
+        return `${k ? 'L' : 'M'}${(120 + a * Math.cos(t) / d).toFixed(1)} ${(252 + ys * a * Math.sin(t) * Math.cos(t) / d).toFixed(1)}`;
+      }).join('');
+      return `<path d="${pts}Z" transform="rotate(${tilt} 120 252)" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round"/>`;
+    };
+    const ribbons = [
+      lemniscate(54, 1.3, 0, 7, '#d6ac52', .55),
+      lemniscate(56, 1.2, 2, 4, '#f3dcae', .5),
+      lemniscate(52, 1.4, -2, 4, '#8fa6ff', .55),
+      lemniscate(53, 1.34, -1, 3.5, '#f4a7c8', .55),
+      lemniscate(54, 1.3, 0, 1.4, '#fff4d6', .9),
+    ].join('');
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0820"/><stop offset=".6" stop-color="#2a1a4a"/><stop offset="1" stop-color="#4a2c5a"/></linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab0"/><stop offset=".5" stop-color="#d6ac52"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+      <linearGradient id="goldV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6420"/><stop offset=".4" stop-color="#f6e3a1"/><stop offset="1" stop-color="#9a7228"/></linearGradient>
+      <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d6" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity=".2"/></linearGradient>
+      <radialGradient id="bookGlow"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient></defs>
+      <style>.quill{animation:quill 2.6s ease-in-out infinite alternate}@keyframes quill{to{transform:translate(-14px,4px)}}.lift{animation:lift 3s ease-in-out infinite alternate}@keyframes lift{to{transform:translateY(-6px)}}.rock{animation:rock 6s ease-in-out infinite alternate}@keyframes rock{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}</style>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      ${dust}
+      <circle cx="120" cy="92" r="34" fill="url(#bookGlow)" opacity=".7"/>
+      <circle cx="120" cy="92" r="26" fill="none" stroke="#ffe0a0" stroke-opacity=".35" stroke-dasharray="2 5"/><circle cx="120" cy="92" r="40" fill="none" stroke="#ffe0a0" stroke-opacity=".15"/>
+      <path transform="translate(120 92)" d="M0 -14L3 -3L14 0L3 3L0 14L-3 3L-14 0L-3 -3Z" fill="#fff4d6"/>
+      <path transform="translate(120 92) rotate(45) scale(.55)" d="M0 -14L3 -3L14 0L3 3L0 14L-3 3L-14 0L-3 -3Z" fill="#ffe0a0"/>
+      <path d="M22 290H218V314H22Z" fill="#1a1230"/><path d="M22 290H218" stroke="#d6ac52" stroke-opacity=".6"/>
+      <path d="M22 300H218" stroke="#d6ac52" stroke-opacity=".2"/>
+      ${column(40)}${column(200)}
+      <ellipse cx="120" cy="180" rx="74" ry="44" fill="url(#bookGlow)"/>
+      <g class="lift">
+        <path d="M120 152Q96 142 66 148V204Q96 198 120 208Z" fill="url(#page)" stroke="#ffe0a0" stroke-width="1.2"/>
+        <path d="M120 152Q144 142 174 148V204Q144 198 120 208Z" fill="url(#page)" stroke="#ffe0a0" stroke-width="1.2"/>
+        <path d="M120 152V208" stroke="#fff4d6" stroke-width="1.4"/>
+        <path d="${lines(-1)}${lines(1)}" stroke="#fff4d6" stroke-opacity=".65" stroke-width="1"/>
+        <g class="quill"><g transform="translate(152 186) rotate(-38)">
+          <path d="M0 0C6 -10 10 -34 6 -66C-2 -46 -6 -24 0 0Z" fill="#fff8e6" stroke="#d6ac52" stroke-width=".8"/>
+          <path d="M1 -4C3 -24 4 -44 6 -64" stroke="#d6ac52" stroke-width="1.1" fill="none"/>
+          ${[-14, -24, -34, -44, -54].map(y => `<path d="M${(1 + (-y) * .07).toFixed(1)} ${y}l5 -6M${(1 + (-y) * .07).toFixed(1)} ${y}l-4 -4" stroke="#d6ac52" stroke-opacity=".6" stroke-width=".7"/>`).join('')}
+          <path d="M-1 0L0 8L1.5 0Z" fill="#f0c64a"/></g></g>
+      </g>
+      <ellipse cx="120" cy="252" rx="70" ry="26" fill="url(#bookGlow)" opacity=".6"/>
+      <g class="rock" style="transform-origin:120px 252px">${ribbons}</g>`;
+  },
   icepalace: () => {
     // Anastasya. an ice palace on the far horizon under an aurora, an ice crown in front with
     // two ice arrows crossed behind it, and snow on the ground
@@ -1061,6 +1125,20 @@ const FRAME_ART = {
       <path d="${ticks}" fill="none" stroke-width="1.4"/>
       ${[[120, 14], [120, 358], [-36, 186], [276, 186]].map(([x, y]) => `<path transform="translate(${x} ${y})" d="M0 -14L3 -3L14 0L3 3L0 14L-3 3L-14 0L-3 -3Z" fill-opacity=".9"/>`).join('')}
       ${[[22, 40, 3], [214, 300, 2.6], [18, 300, 2.4], [222, 52, 2.8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill-opacity=".9"/>`).join('')}`;
+  },
+  // a golden laurel wreath ringing the picture: two leafy branches rising from the foot to meet
+  // at the top
+  chronicle: () => {
+    // pointed laurel leaves in pairs along each branch, angled up the stem toward the top
+    const LEAF = 'M0 0C5 -6 15 -6 22 0C15 6 5 6 0 0Z';
+    const leaves = side => Array.from({ length: 12 }, (_, k) => {
+      const deg = 90 + side * (16 + k * 12.5), a = deg * Math.PI / 180;
+      const x = (120 + Math.cos(a) * 154).toFixed(1), y = (186 + Math.sin(a) * 154).toFixed(1);
+      const along = deg + side * 90; // the way the branch grows, toward the top
+      return [-38, 38].map(o => `<path d="${LEAF}" transform="translate(${x} ${y}) rotate(${(along + o).toFixed(1)})" fill-opacity=".55"/>`).join('');
+    }).join('');
+    return `<path d="M108 342A154 154 0 0 1 55 46M132 342A154 154 0 0 0 185 46" fill="none" stroke-width="3"/>${leaves(1)}${leaves(-1)}
+      <circle cx="120" cy="342" r="6" fill-opacity=".9"/>`;
   },
   // a great snowflake behind the picture, its branching arms reaching into the margins
   icepalace: () => {

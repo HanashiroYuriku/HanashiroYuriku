@@ -130,6 +130,11 @@ module.exports = {
       desc: 'A custom web-based personal finance tracker with a Go backend and a Next.js frontend, integrated with Akiha as a personal finance assistant. The mobile app is still in development.',
       stack: ['Go', 'Next.js'],
     },
+    {
+      key: 'as-i-have-written', name: "As I've Written", url: 'https://github.com/HanashiroYuriku/as-i-have-written', version: 'v2',
+      desc: "An interactive personal portfolio styled after the As I've Written interface in Honkai: Star Rail, inspired by the lore of Amphoreus.",
+      stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
+    },
     // status: 'wip' marks a project that is still being built
     {
       key: 'furina', name: 'Furina', url: 'https://github.com/HanashiroYuriku/furina', status: 'wip', base: { be: 'ayaka' },
