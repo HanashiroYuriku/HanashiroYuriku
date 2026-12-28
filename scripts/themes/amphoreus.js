@@ -376,11 +376,11 @@ ${ch(2)}
 
 <br/><br/>
 
-${content.projects.map((p, i) => `<a href="${p.url}"><img src="${a(`card-${p.key}.svg`)}" width="190" alt="${esc(p.name)} — ${esc(flavorOf(p, i).epithet)}"/></a>`).join('\n')}
+${content.projects.map((p, i) => `${p.url ? `<a href="${p.url}">` : ''}<img src="${a(`card-${p.key}.svg`)}" width="190" alt="${esc(p.name)} — ${esc(flavorOf(p, i).epithet)}"/>${p.url ? '</a>' : ''}`).join('\n')}
 
 <br/><br/>
 
-${content.projects.map(p => `<a href="${p.url}"><img src="${a(`row-${p.key}.svg`)}" width="85%" alt="${esc(p.name)}: ${esc(p.desc)} ${esc(p.stack.join(', '))}"/></a>`).join('\n')}
+${content.projects.map(p => `${p.url ? `<a href="${p.url}">` : ''}<img src="${a(`row-${p.key}.svg`)}" width="85%" alt="${esc(p.name)}: ${esc(p.desc)} ${esc(p.stack.join(', '))}"/>${p.url ? '</a>' : ''}`).join('\n')}
 
 ${div}
 

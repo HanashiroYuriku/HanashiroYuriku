@@ -30,11 +30,17 @@
 <br/>
 <a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/card-ayaka.svg" width="22%" alt="Ayaka — Shirasagi Himegimi"/></a>
 &nbsp;
+<a href="https://github.com/HanashiroYuriku/Yuriku"><img src="./assets/ayaka/card-yuriku.svg" width="22%" alt="Yuriku — Flower Castle at Dusk"/></a>
+&nbsp;
 <a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/card-furina.svg" width="22%" alt="Furina — Regina of All Waters, Kindreds, Peoples and Laws"/></a>
 &nbsp;
 <a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/card-pulonia.svg" width="22%" alt="Pulonia — Prospective Undulation Localized Observing and Investigating Automaton"/></a>
-&nbsp;
+<br/>
 <a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/card-aino.svg" width="22%" alt="Aino — Clink-Clank Krumkake"/></a>
+&nbsp;
+<img src="./assets/ayaka/card-project-yuriku.svg" width="22%" alt="Project: Yuriku — The Jewel of the Flower Castle"/>
+&nbsp;
+<a href="https://github.com/HanashiroYuriku/Anastasya-Feodorovna-Snezhnaya"><img src="./assets/ayaka/card-anastasya.svg" width="22%" alt="Anastasya — The Goddess of Love"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/Columbina"><img src="./assets/ayaka/row-columbina.svg" width="100%" alt="Columbina: A backend service designed with Clean Architecture, Vertical Slice Architecture, and the CQRS pattern. .NET, MySQL, Cortex.Mediator, RFC 7807, EF Core, Fluent API Configuration"/></a>
 <br/>
@@ -46,11 +52,17 @@
 <br/>
 <a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/row-ayaka.svg" width="100%" alt="Ayaka: A backend service designed with strict adherence to Clean Architecture patterns. Go, GORM, PostgreSQL"/></a>
 <br/>
+<a href="https://github.com/HanashiroYuriku/Yuriku"><img src="./assets/ayaka/row-yuriku.svg" width="100%" alt="Yuriku: The home of Hanashiro Yuriku. Next.js, TypeScript, Tailwind CSS, Vercel"/></a>
+<br/>
 <a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/row-furina.svg" width="100%" alt="Furina: A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules. Go, Fiber, GORM, PostgreSQL"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/row-pulonia.svg" width="100%" alt="Pulonia: A network pinger built on the Columbina template, with Clean Architecture, CQRS, JWT auth and health checks. .NET, MySQL, EF Core, Cortex.Mediator, FluentValidation, Serilog"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/row-aino.svg" width="100%" alt="Aino: An ASP.NET Core MVC web application layered into Core, Infrastructure and Web with Clean Architecture. .NET, ASP.NET Core MVC, EF Core"/></a>
+<br/>
+<img src="./assets/ayaka/row-project-yuriku.svg" width="100%" alt="Project: Yuriku: A personal AI companion that lives as a local desktop app and leads other agents. "/>
+<br/>
+<a href="https://github.com/HanashiroYuriku/Anastasya-Feodorovna-Snezhnaya"><img src="./assets/ayaka/row-anastasya.svg" width="100%" alt="Anastasya Feodorovna Snezhnaya: A .NET backend template built on Domain-Driven Design. .NET, PostgreSQL, Cortex.Mediator"/></a>
 <br/>
 <img src="./assets/ayaka/lanterns-4.svg" width="100%" alt=""/>
 <br/>

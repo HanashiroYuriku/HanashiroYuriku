@@ -32,6 +32,9 @@ const FLAVOR = {
   pulonia: { epithet: 'Prospective Undulation Localized Observing and Investigating Automaton', col: '#6e1f2a', light: '#e0a0aa', scene: 'marionette', fall: 'hardware' },
   aino: { epithet: 'Clink-Clank Krumkake', col: '#b5397f', light: '#ffb3cf', scene: 'workshop', fall: 'macaron' },
   nicole: { epithet: 'The Silent "Mage," the Voiceless "Angel."', col: '#b8562e', light: '#ffc796', scene: 'hexstair', fall: 'ember' },
+  yuriku: { epithet: 'Flower Castle at Dusk', col: '#7d4a8e', light: '#ffd2a8', scene: 'dusk', fall: 'jasmineGold' },
+  'project-yuriku': { epithet: 'The Jewel of the Flower Castle', col: '#1f6f68', light: '#a8f0df', scene: 'jewelcastle', fall: 'jasmine' },
+  anastasya: { epithet: 'The Goddess of Love', col: '#3d6494', light: '#d6ecff', scene: 'icepalace', fall: 'snow' },
 };
 const WIP = p => p.status === 'wip';
 
@@ -42,7 +45,7 @@ const status = p => WIP(p)
   : { kanji: '満開', label: 'IN FULL BLOOM', sash: '#d6b25e', edge: '#fff3cf', text: '#2a1d08', ink: '#8a5d10' };
 const FALLBACK = Object.values(FLAVOR);
 const flavorOf = (p, i) => FLAVOR[p.key] || FALLBACK[i % FALLBACK.length];
-const KANJI = ['壱', '弐', '参', '肆', '伍', '陸', '漆', '捌', '玖', '拾'];
+const KANJI = ['壱', '弐', '参', '肆', '伍', '陸', '漆', '捌', '玖', '拾', '拾壱', '拾弐', '拾参', '拾肆'];
 const CHAPTER = ['第一章', '第二章', '第三章', '第四章', '第五章'];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 
@@ -93,8 +96,24 @@ function holoGear(x, y, r, rot = 0, glow = true) {
     <circle r="${r * .14}" fill="#e6fbff"/>
   </g>`;
 }
+// a jasmine blossom: five slender pointed petals around a small yellow heart
+function jasmine(x, y, s, rot = 0, col = '#fffdf6', heart = '#f3d36b') {
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+    ${[0, 72, 144, 216, 288].map(a => `<path d="M0 0C-3.4 -4 -3.4 -10 0 -13C3.4 -10 3.4 -4 0 0Z" transform="rotate(${a})" fill="${col}"/>`).join('')}
+    <circle r="1.8" fill="${heart}"/></g>`;
+}
+
+// a six-armed snowflake, each arm with a pair of little branches
+function snowflake(col, r = 8, w = 1.6) {
+  const arm = `M0 0V${-r}M0 ${-r * .55}L${-r * .3} ${-r * .8}M0 ${-r * .55}L${r * .3} ${-r * .8}`;
+  return `<g stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="none">${[0, 60, 120, 180, 240, 300].map(a => `<path d="${arm}" transform="rotate(${a})"/>`).join('')}</g>`;
+}
+
 const FALLS = {
   sakura: { n: 4 },
+  jasmine: { n: 5, cols: ['#ffffff', '#f2fff9'], opts: { shape: col => jasmine(0, 0, .8, 0, col), drift: -70 } },
+  jasmineGold: { n: 5, cols: ['#fff6dc', '#ffe2a8'], opts: { shape: col => jasmine(0, 0, .8, 0, col, '#f0a85a'), drift: -70 } },
+  snow: { n: 7, cols: ['#ffffff', '#dff0ff'], opts: { shape: col => snowflake(col), drift: -40, slow: 16, fast: 9 } },
   white: { n: 5, cols: ['#ffffff', '#eef3ff', '#dfe8ff'] },
   sparkle: { n: 6, cols: ['url(#spk)'], opts: { shape: col => `<path d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="${col}"/>`, drift: -40 } },
   hardware: { n: 5, cols: ['#d4dae6', '#e2c98a', '#b8c0d0'], opts: { shape: col => HARDWARE[hwPick++ % HARDWARE.length](col), drift: -60 } },
@@ -392,6 +411,44 @@ function footer() {
     ${pt.els}
   </g>
 </svg>`;
+}
+
+// a Japanese castle keep (天守) standing on (cx, base): a curved ishigaki stone base, three
+// white storeys under flared tiled roofs with upturned eaves, chidori gables on the lower
+// roofs, and golden shachihoko at the ends of the top ridge. About 100 wide and 114 tall at s = 1.
+// c: wall (fill), roof, edge (roof trim), stone, stoneLine, win (window light), winLine (lattice)
+function tenshu(cx, base, s, c) {
+  const f = v => +v.toFixed(1);
+  const roof = (y, ew, rh) => `<path d="M${f(-ew / 2)} ${y - 4}Q${f(-ew / 2 + 5)} ${y + 1} ${f(-ew / 2 + 13)} ${y}H${f(ew / 2 - 13)}Q${f(ew / 2 - 5)} ${y + 1} ${f(ew / 2)} ${y - 4}Q${f(ew * .4)} ${f(y - rh * .45)} ${f(ew * .33)} ${y - rh}H${f(-ew * .33)}Q${f(-ew * .4)} ${f(y - rh * .45)} ${f(-ew / 2)} ${y - 4}Z" fill="${c.roof}" stroke="${c.edge}" stroke-width=".9"/>
+    <path d="M${f(-ew / 2 + 10)} ${y}H${f(ew / 2 - 10)}" stroke="${c.edge}" stroke-width="1.4"/>`;
+  // a triangular chidori gable set on a roof's slope, white inside a tiled frame
+  const gable = (y, w, h) => `<path d="M${-w} ${y}L0 ${y - h}L${w} ${y}Z" fill="${c.roof}" stroke="${c.edge}" stroke-width=".9"/><path d="M${f(-w * .6)} ${y - 1.5}L0 ${f(y - h * .6)}L${f(w * .6)} ${y - 1.5}Z" fill="${c.wall}"/>`;
+  const wins = (y, n, gap) => Array.from({ length: n }, (_, k) => {
+    const x = f((k - (n - 1) / 2) * gap);
+    return `<rect x="${f(x - 2.4)}" y="${y}" width="4.8" height="6" fill="${c.win}"/><path d="M${x} ${y}V${y + 6}" stroke="${c.winLine}" stroke-width=".6"/>`;
+  }).join('');
+  const shachi = side => `<path transform="translate(${side * 16} -106) scale(${side} 1)" d="M0 0C-1.5 -4 .5 -8 4 -8C2 -6 2 -3.5 3 -1Z" fill="#f0c64a"/>`;
+  const joints = [[-6, -12, 7], [-12, -17, 5], [-17, -22, 9]].map(([y0, y1, off]) =>
+    Array.from({ length: 6 }, (_, k) => `M${-36 + off + k * 13} ${y0}V${y1}`).join('')).join('');
+  return `<g transform="translate(${cx} ${base}) scale(${s})">
+    <path d="M-50 0Q-41 -8 -38 -22H38Q41 -8 50 0Z" fill="${c.stone}"/>
+    <path d="M-47 -6H47M-42 -12H42M-39 -17H39${joints}" stroke="${c.stoneLine}" stroke-width=".6" fill="none"/>
+    <rect x="-34" y="-48" width="68" height="26" fill="${c.wall}"/>
+    <rect x="-34" y="-30" width="68" height="8" fill="${c.roof}" opacity=".85"/>
+    ${wins(-42, 5, 12)}
+    ${roof(-46, 94, 10)}
+    <rect x="-25" y="-76" width="50" height="22" fill="${c.wall}"/>
+    ${wins(-70, 3, 13)}
+    ${gable(-52, 13, 12)}
+    ${roof(-74, 72, 9)}
+    <rect x="-18" y="-98" width="36" height="20" fill="${c.wall}"/>
+    ${wins(-92, 3, 10)}
+    ${gable(-79, 9, 9)}
+    ${roof(-96, 56, 10)}
+    <path d="M-17 -106H17" stroke="${c.edge}" stroke-width="2"/>
+    ${gable(-104, 10, 9)}
+    ${shachi(-1)}${shachi(1)}
+  </g>`;
 }
 
 // ---------------------------------------------------------------- hanafuda cards
@@ -704,6 +761,113 @@ const SCENES = {
       ${seelie(66, 134, .9, 1, 0)}${seelie(188, 238, .8, -1, -1.5)}
       ${star4(160, 92, .9)}${star4(98, 244, .6, '#fff4d6')}`;
   },
+  jewelcastle: () => {
+    // Project: Yuriku. a Japanese castle (shiro) with pale jade walls and green copper roofs
+    // under a night sky, jasmine climbing its stone base, a glowing jewel (玖) floating over the
+    // top ridge, and a white heron flying past the moon
+    const rnd = rng(91);
+    const stars = Array.from({ length: 16 }, () => `<circle cx="${(26 + rnd() * 188).toFixed(0)}" cy="${(48 + rnd() * 110).toFixed(0)}" r="${(.5 + rnd() * .9).toFixed(1)}" fill="#e6fff6" opacity="${(.4 + rnd() * .5).toFixed(2)}"/>`).join('');
+    // the jasmine vines climbing the stone base, dotted with blossoms, a few on the eaves
+    const vines = `<g fill="none" stroke="#3f8f6a" stroke-width="1.6" stroke-linecap="round">
+        <path d="M62 292C66 280 60 272 70 262S78 250 76 240"/><path d="M178 292C174 280 180 272 170 262S162 250 164 240"/>
+        <path d="M100 292C104 282 98 276 104 268"/><path d="M140 292C136 282 142 276 136 268"/></g>`;
+    const blooms = [[66, 280, .7], [70, 262, .6], [76, 244, .55], [174, 280, .7], [170, 262, .6], [164, 244, .55],
+      [102, 282, .55], [104, 268, .5], [138, 282, .55], [136, 268, .5], [62, 232, .5], [178, 232, .5], [92, 207, .42], [148, 207, .42]]
+      .map(([x, y, s], k) => jasmine(x, y, s, k * 23)).join('');
+    // the heron in flight, neck folded back as herons fly, legs trailing
+    const heronFly = (x, y, s, dir) => `<g transform="translate(${x} ${y}) scale(${s * dir} ${s})">
+        <path d="M-2 -2C-10 -22 -30 -30 -46 -28C-34 -20 -22 -10 -8 2Z" fill="#cfe8df"/>
+        <path d="M-12 2L-42 8M-12 3L-42 12" stroke="#cfe8df" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse rx="15" ry="6" fill="#fff"/>
+        <path d="M10 -2C16 -6 17 -12 22 -12C26 -12 28 -10 30 -8L29 -5C26 -4 22 -3 17 0Z" fill="#fff"/>
+        <path d="M29 -9L42 -6.5L29 -5.5Z" fill="#f2c84b"/><circle cx="25" cy="-9" r="1" fill="#0b2e38"/>
+        <path d="M0 -1C4 -20 18 -32 34 -36C24 -22 16 -10 8 2Z" fill="#fff"/></g>`;
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061a28"/><stop offset=".6" stop-color="#0f4250"/><stop offset="1" stop-color="#2a7a76"/></linearGradient>
+      <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcf2ea"/><stop offset="1" stop-color="#8fc4b6"/></linearGradient>
+      <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8fffa"/><stop offset=".5" stop-color="#5fe0c8"/><stop offset="1" stop-color="#1f8f86"/></linearGradient>
+      <radialGradient id="gemGlow"><stop offset="0" stop-color="#9ff8e6" stop-opacity=".8"/><stop offset="1" stop-color="#9ff8e6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="moonGlow"><stop offset="0" stop-color="#f4fff6" stop-opacity=".45"/><stop offset="1" stop-color="#f4fff6" stop-opacity="0"/></radialGradient>
+      <mask id="pyMoon"><circle cx="52" cy="72" r="15" fill="#fff"/><circle cx="59" cy="67" r="13" fill="#000"/></mask></defs>
+      <style>.gem{animation:gem 3s ease-in-out infinite alternate}@keyframes gem{from{opacity:.55}to{opacity:1}}</style>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      ${stars}
+      <circle cx="52" cy="72" r="30" fill="url(#moonGlow)"/><circle cx="52" cy="72" r="15" fill="#f4fff2" mask="url(#pyMoon)"/>
+      <path d="M22 250Q70 232 120 244T218 236V314H22Z" fill="#0d3a44" opacity=".7"/>
+      ${tenshu(120, 292, 1.3, { wall: 'url(#stone)', roof: '#2c6f6a', edge: '#bff0e2', stone: '#56736f', stoneLine: '#2f4744', win: '#ffd98a', winLine: '#b8862a' })}
+      ${vines}${blooms}
+      <circle class="gem" cx="120" cy="122" r="22" fill="url(#gemGlow)"/>
+      <g transform="translate(120 122)"><path d="M0 -12L10.4 -6V6L0 12L-10.4 6V-6Z" fill="url(#gem)" stroke="#e8fffa" stroke-width="1"/>
+        <path d="M0 -6L5.2 -3V3L0 6L-5.2 3V-3Z" fill="#e8fffa" fill-opacity=".25" stroke="#e8fffa" stroke-opacity=".8" stroke-width=".8"/>
+        <path d="M0 -12V-6M10.4 -6L5.2 -3M10.4 6L5.2 3M0 12V6M-10.4 6L-5.2 3M-10.4 -6L-5.2 -3" stroke="#e8fffa" stroke-opacity=".7" stroke-width=".8"/></g>
+      ${heronFly(64, 116, .85, 1)}
+      <path d="M22 290Q60 278 100 290T170 286T218 284V314H22Z" fill="#082a30"/>
+      ${[[34, 296, .8], [58, 288, .7], [190, 292, .8], [210, 300, .7], [160, 300, .6], [88, 302, .6]].map(([x, y, s], k) => jasmine(x, y, s, k * 41)).join('')}`;
+  },
+  dusk: () => {
+    // Yuriku's website, 花城の夕暮れ: a white Japanese castle (shiro) under a dusk sky, its
+    // windows aglow, a crescent moon rising and a jasmine vine curling in from the corner
+    const vine = `<path d="M22 300C40 272 30 240 46 214S40 166 62 150S100 124 96 96" fill="none" stroke="#5b7a4a" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M46 214C56 208 62 210 66 202M40 168C30 160 28 150 32 142M84 128C94 128 100 120 102 112" fill="none" stroke="#5b7a4a" stroke-width="1.2" stroke-linecap="round"/>`;
+    const blooms = [[44, 262, .75], [40, 230, .65], [50, 200, .7], [66, 202, .55], [36, 168, .6], [32, 142, .5], [62, 150, .65], [84, 128, .55], [96, 98, .6], [102, 112, .5]]
+      .map(([x, y, s], k) => jasmine(x, y, s, k * 29)).join('');
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f5c"/><stop offset=".38" stop-color="#6b4a9a"/><stop offset=".72" stop-color="#d98a8a"/><stop offset="1" stop-color="#ffd09a"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#e2d4c6"/></linearGradient>
+      <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff0c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="winGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <mask id="duskMoon"><circle cx="182" cy="84" r="16" fill="#fff"/><circle cx="189" cy="79" r="14" fill="#000"/></mask></defs>
+      <style>.glow{animation:glow 4s ease-in-out infinite alternate}@keyframes glow{from{opacity:.6}to{opacity:1}}</style>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      ${[[40, 60, .9], [80, 74, .7], [150, 58, .8], [206, 120, .6], [120, 66, .5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}
+      <circle cx="182" cy="84" r="16" fill="#fff6e0" mask="url(#duskMoon)"/>
+      <ellipse cx="120" cy="300" rx="140" ry="70" fill="url(#sunGlow)"/>
+      <path d="M22 248Q64 226 104 242T170 236T218 230V314H22Z" fill="#8a5a9c" opacity=".5"/>
+      <circle class="glow" cx="132" cy="214" r="58" fill="url(#winGlow)"/>
+      ${tenshu(132, 286, 1.25, { wall: 'url(#wall)', roof: '#3d3558', edge: '#f3d38a', stone: '#8a8096', stoneLine: '#5a5068', win: '#ffcf7a', winLine: '#c98a3a' })}
+      <path d="M22 280Q70 266 120 280T218 274V314H22Z" fill="#3a2560"/>
+      ${vine}${blooms}`;
+  },
+  icepalace: () => {
+    // Anastasya. an ice palace on the far horizon under an aurora, an ice crown in front with
+    // two ice arrows crossed behind it, and snow on the ground
+    const rnd = rng(63);
+    const stars = Array.from({ length: 14 }, () => `<circle cx="${(26 + rnd() * 188).toFixed(0)}" cy="${(48 + rnd() * 100).toFixed(0)}" r="${(.5 + rnd() * .8).toFixed(1)}" fill="#e6f2ff" opacity="${(.4 + rnd() * .5).toFixed(2)}"/>`).join('');
+    // an onion-domed spire of the palace
+    const spire = (x, w, top, base) => `<rect x="${x - w / 2}" y="${top + 14}" width="${w}" height="${base - top - 14}"/>
+      <path d="M${x - w / 2 - 2} ${top + 15}C${x - w / 2 - 4} ${top + 6} ${x - 2} ${top + 4} ${x} ${top - 4}C${x + 2} ${top + 4} ${x + w / 2 + 4} ${top + 6} ${x + w / 2 + 2} ${top + 15}Z"/>
+      <path d="M${x} ${top - 4}V${top - 12}" stroke-width="1.2"/>`;
+    // an ice arrow from (x0, y0) pointing at (x1, y1): a crystal head and crystal fletching
+    const arrow = (x0, y0, x1, y1) => {
+      const a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+      return `<g transform="translate(${x1} ${y1}) rotate(${a.toFixed(1)})">
+        <path d="M${-Math.hypot(x1 - x0, y1 - y0).toFixed(1)} 0H-10" stroke="#d6ecff" stroke-width="2.6"/>
+        <path d="M6 0L-12 -6L-8 0L-12 6Z" fill="url(#ice)" stroke="#fff" stroke-width=".8"/>
+        <g transform="translate(${-Math.hypot(x1 - x0, y1 - y0).toFixed(1)} 0)" fill="url(#ice)" stroke="#fff" stroke-width=".6">
+          <path d="M0 0L14 -2L6 -9Z"/><path d="M0 0L14 2L6 9Z"/><path d="M8 0L20 -2L13 -8Z"/><path d="M8 0L20 2L13 8Z"/></g></g>`;
+    };
+    // the crown: a band with seven crystal spikes and a blue jewel at its heart
+    const spikes = [[-30, 22], [-20, 32], [-10, 42], [0, 54], [10, 42], [20, 32], [30, 22]]
+      .map(([x, h]) => `<path d="M${x - 6} 0L${x} ${-h}L${x + 6} 0Z" fill="url(#ice)" stroke="#fff" stroke-width="1"/><path d="M${x} ${-h}V0" stroke="#fff" stroke-opacity=".6" stroke-width=".7"/>`).join('');
+    return `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060c26"/><stop offset=".55" stop-color="#142f66"/><stop offset="1" stop-color="#4f7fbf"/></linearGradient>
+      <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#a9d8ff"/><stop offset="1" stop-color="#4a8fd8"/></linearGradient>
+      <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fffd4" stop-opacity="0"/><stop offset=".5" stop-color="#7fffd4" stop-opacity=".35"/><stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="crownGlow"><stop offset="0" stop-color="#dff2ff" stop-opacity=".65"/><stop offset="1" stop-color="#dff2ff" stop-opacity="0"/></radialGradient></defs>
+      <style>.aur{animation:aur 7s ease-in-out infinite alternate}@keyframes aur{from{opacity:.5;transform:translateX(-6px)}to{opacity:1;transform:translateX(6px)}}</style>
+      <rect x="22" y="42" width="196" height="272" fill="url(#bg)"/>
+      ${stars}
+      <path class="aur" d="M10 112C60 84 100 132 150 100S220 88 240 104V124C200 110 170 132 130 126S50 104 10 132Z" fill="url(#aurora)"/>
+      ${[[44, 70], [196, 64], [60, 150], [202, 140]].map(([x, y]) => `<g transform="translate(${x} ${y})">${snowflake('#dff0ff', 5, 1)}</g>`).join('')}
+      <g fill="#cfe6ff" fill-opacity=".35" stroke="#e6f4ff" stroke-opacity=".55">
+        ${spire(46, 10, 196, 262)}${spire(70, 14, 170, 262)}${spire(96, 12, 186, 262)}${spire(144, 12, 186, 262)}${spire(170, 14, 170, 262)}${spire(194, 10, 196, 262)}
+        <rect x="40" y="226" width="160" height="36"/></g>
+      <circle cx="120" cy="196" r="70" fill="url(#crownGlow)"/>
+      ${arrow(58, 276, 176, 118)}${arrow(182, 276, 64, 118)}
+      <g transform="translate(120 222)">${spikes}
+        <rect x="-38" y="0" width="76" height="12" rx="3" fill="url(#ice)" stroke="#fff" stroke-width="1"/>
+        ${[-26, -13, 13, 26].map(x => `<circle cx="${x}" cy="6" r="2" fill="#eaf6ff"/>`).join('')}
+        <path d="M0 -1L6 6L0 13L-6 6Z" fill="#3f7fe8" stroke="#eaf6ff" stroke-width="1"/></g>
+      <path d="M22 262Q70 248 120 262T218 256V314H22Z" fill="#e8f3ff"/>
+      <path d="M22 282Q80 270 130 284T218 278V314H22Z" fill="#cfe4fb"/>`;
+  },
   marionette: () => {
     // a clockwork top hat on a little stage, held by marionette strings
     const gear = (x, y, r, teeth, fill, stroke) => {
@@ -822,6 +986,25 @@ const FRAME_ART = {
       ${rivets(15.5)}${rivets(224.5)}
       <rect x="206" y="318" width="22" height="10" rx="2"/><rect x="212" y="328" width="10" height="26"/><rect x="204" y="352" width="26" height="6" rx="2"/>`;
   },
+  // a great six-sided jewel behind the picture: an outer hexagon, an inner table and the
+  // facet lines between them, its points showing in the margins
+  jewelcastle: () => {
+    const pt = (r, k) => { const a = (-90 + 60 * k) * Math.PI / 180; return [120 + r * Math.cos(a), 186 + r * Math.sin(a)].map(v => v.toFixed(1)); };
+    const hex = r => 'M' + [0, 1, 2, 3, 4, 5].map(k => pt(r, k).join(' ')).join('L') + 'Z';
+    const facets = [0, 1, 2, 3, 4, 5].map(k => `M${pt(176, k).join(' ')}L${pt(112, k).join(' ')}M${pt(112, k).join(' ')}L${pt(152.4, k + .5).join(' ')}`).join('');
+    return `<path d="${hex(176)}" fill-opacity=".18" stroke-width="6"/><path d="${hex(112)}" fill="none" stroke-width="2"/>
+      <path d="${facets}" fill="none" stroke-width="1.6"/>`;
+  },
+  // a kara-hafu (the cusped, wave-like gable of a castle gate) ringing the picture, jasmine in the corners
+  dusk: () => `<path d="M-2 400V118Q56 112 90 64Q108 36 120 30Q132 36 150 64Q184 112 242 118V400" fill="none" stroke-width="6"/>
+    <path d="M12 400V130Q64 124 96 78Q112 52 120 46Q128 52 144 78Q176 124 228 130V400" fill="none" stroke-width="1.6"/>
+    ${[[20, 330, 1.6], [220, 330, 1.6], [24, 92, 1.2], [216, 92, 1.2]].map(([x, y, s], k) => `<g transform="translate(${x} ${y}) rotate(${k * 30}) scale(${s})">${[0, 72, 144, 216, 288].map(a => `<path d="M0 0C-3.4 -4 -3.4 -10 0 -13C3.4 -10 3.4 -4 0 0Z" transform="rotate(${a})"/>`).join('')}</g>`).join('')}`,
+  // a great snowflake behind the picture, its branching arms reaching into the margins
+  icepalace: () => {
+    const arm = 'M0 0V-170M0 -60L-30 -90M0 -60L30 -90M0 -110L-24 -134M0 -110L24 -134M0 -150L-14 -164M0 -150L14 -164';
+    return `<g transform="translate(120 186)" fill="none" stroke-width="6" stroke-linecap="round">${[0, 60, 120, 180, 240, 300].map(a => `<path d="${arm}" transform="rotate(${a})"/>`).join('')}</g>
+      <path d="M120 156L146 171V201L120 216L94 201V171Z" transform="rotate(30 120 186)" fill="none" stroke-width="2"/>`;
+  },
   // a wind-up key above, bolts on either side
   workshop: () => `<ellipse cx="96" cy="22" rx="22" ry="14" fill="none" stroke-width="7"/><ellipse cx="144" cy="22" rx="22" ry="14" fill="none" stroke-width="7"/>
     <rect x="114" y="18" width="12" height="44"/>
@@ -857,6 +1040,29 @@ function epithetLabel(epithet) {
   return three.map((s, k) => line(s, 20 + k * 11, 8.6, .6)).join('');
 }
 
+// the name on the plaque; a long name (Project: Yuriku) is set smaller so it stays inside
+// repo private ga punya url, jadi gambarnya ga dibungkus link (biar ga 404)
+const linked = (p, html) => p.url ? '<a href="' + p.url + '">' + html + '</a>' : html;
+
+function plaqueName(p, f) {
+  const name = p.name.toUpperCase(), long = name.length > 11;
+  return `<text x="120" y="346" text-anchor="middle" font-family="${SERIF}" font-size="${long ? 12 : 15}" font-weight="700" letter-spacing="${long ? 1.4 : 3}" fill="${f.onCol || '#fff'}"${long ? ' textLength="146" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(name)}</text>`;
+}
+
+// a private repo gets a red 秘 (secret) seal stamped on the picture's upper-right corner,
+// with a little gold padlock and PRIVATE under it
+function privateSeal(p) {
+  if (!p.private) return '';
+  return `<g transform="translate(194 76) rotate(8)">
+    <rect x="-15" y="-15" width="30" height="30" rx="4" fill="${C.crimson}" fill-opacity=".94" stroke="#fbe3df" stroke-opacity=".5"/>
+    <rect x="-12" y="-12" width="24" height="24" rx="2" fill="none" stroke="#fbe3df" stroke-opacity=".85"/>
+    <text y="6" text-anchor="middle" font-family="${JP}" font-size="17" font-weight="700" fill="#fff3ef">秘</text>
+    <g transform="translate(13 13)"><circle r="7" fill="${C.gold}" stroke="#fff3cf"/>
+      <path d="M-2.2 -1V-2.6A2.2 2.2 0 0 1 2.2 -2.6V-1" fill="none" stroke="#3a2a10" stroke-width="1.2"/><rect x="-3.2" y="-1" width="6.4" height="4.6" rx="1" fill="#3a2a10"/></g>
+    <text y="27" text-anchor="middle" font-family="${SANS}" font-size="6.5" font-weight="700" letter-spacing="1" fill="#fff3ef" stroke="#4a0f1c" stroke-width="2" paint-order="stroke">PRIVATE</text>
+  </g>`;
+}
+
 function card(p, f, i) {
   const rnd = rng(100 + i * 7);
   const fall = FALLS[f.fall || 'sakura'];
@@ -880,8 +1086,9 @@ function card(p, f, i) {
   <rect x="22" y="48" width="196" height="266" rx="6" fill="none" stroke="${C.gold}" stroke-width="1.4"/>
   <rect x="38" y="324" width="164" height="34" rx="3" fill="${f.col}"/>
   <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="${C.gold2}" stroke-opacity=".7"/>
-  <text x="120" y="346" text-anchor="middle" font-family="${SERIF}" font-size="15" font-weight="700" letter-spacing="3" fill="${f.onCol || '#fff'}">${esc(p.name.toUpperCase())}</text>
-  <text x="26" y="346" text-anchor="middle" font-family="${JP}" font-size="13" fill="${C.gold}">${KANJI[i] || ''}</text>
+  ${plaqueName(p, f)}
+  <text x="26" y="346" text-anchor="middle" font-family="${JP}" font-size="${(KANJI[i] || '').length > 1 ? 9.5 : 13}" fill="${C.gold}">${KANJI[i] || ''}</text>
+  ${privateSeal(p)}
   <g class="sway" style="transform-origin:120px 358px">
     <path d="M120 358V366" stroke="${C.gold}" stroke-width="2"/><circle cx="120" cy="369" r="3.5" fill="${C.gold2}"/>
     <path d="M116 372L113 392H127L124 372Z" fill="${C.gold}"/>
@@ -911,7 +1118,7 @@ function row(p, f, i) {
   const blossoms = Array.from({ length: 9 }, () => plum(x0 + rnd() * head, yf + rnd() * (yb - yf), .7 + rnd() * .7, (.45 + rnd() * .4).toFixed(2))).join('');
   const twigs = `<path d="M${x0} ${yb - 10}C${x0 + 40} ${yb - 30} ${x0 + 80} ${yf + 30} ${hx - 10} ${yf + 6}M${x0 + 60} ${yb - 24}C${x0 + 80} ${yb - 14} ${x0 + 100} ${yb - 12} ${x0 + 120} ${yb - 2}" fill="none" stroke="#f6e2bd" stroke-opacity=".45" stroke-width="1.6"/>`;
   return `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="800" height="${h}" role="img" aria-label="${esc(p.name)}${p.status === 'wip' ? ' (in progress)' : ''}: ${esc(p.desc)} (${esc(stack)})">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="800" height="${h}" role="img" aria-label="${esc(p.fullName || p.name)}${p.status === 'wip' ? ' (in progress)' : ''}${p.private ? ' (private)' : ''}: ${esc(p.desc)}${stack ? ` (${esc(stack)})` : ''}">
   <defs>
     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c690"/><stop offset=".6" stop-color="#d4af72"/><stop offset="1" stop-color="#bf9558"/></linearGradient>
     <linearGradient id="lacq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65a4e"/><stop offset="1" stop-color="#8a3a32"/></linearGradient>
@@ -936,7 +1143,7 @@ function row(p, f, i) {
   ${versionTag(p, x0 + head / 2, my + 26)}
 
   <!-- writing on the wood -->
-  <text x="${tx}" y="${yf + 26}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#43260f">${esc(p.name)} ${ownLine ? '' : `<tspan font-family="${SANS}" font-weight="400" font-size="13" fill="#7a5530">· ${esc(f.epithet)}</tspan>`}<tspan font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="1.2" fill="${status(p).ink}">  · <tspan font-family="${JP}" font-size="12">${status(p).kanji}</tspan> ${status(p).label}</tspan></text>
+  <text x="${tx}" y="${yf + 26}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#43260f">${esc(p.fullName || p.name)} ${ownLine ? '' : `<tspan font-family="${SANS}" font-weight="400" font-size="13" fill="#7a5530">· ${esc(f.epithet)}</tspan>`}<tspan font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="1.2" fill="${status(p).ink}">  · <tspan font-family="${JP}" font-size="12">${status(p).kanji}</tspan> ${status(p).label}</tspan>${p.private ? `<tspan font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="1.2" fill="${C.crimson}">  · <tspan font-family="${JP}" font-size="12">秘</tspan> PRIVATE</tspan>` : ''}</text>
   ${ownLine ? `<text x="${tx}" y="${yf + 45}" font-family="${SANS}" font-size="12.5" font-style="italic" fill="#7a5530">${esc(f.epithet)}</text>` : ''}
   ${d.map((l, k) => `<text x="${tx}" y="${yf + 48 + off + k * 18}" font-family="${SANS}" font-size="13" fill="#3f2a17">${esc(l)}</text>`).join('')}
   <text x="${tx}" y="${yf + 48 + off + d.length * 18 + 4}" font-family="${SANS}" font-size="11.5" font-weight="700" fill="${f.ink || f.col}">${esc(stack)}</text>
@@ -1443,8 +1650,8 @@ function readme(content, a) {
     lanterns(),
     ch(2),
     img('version-note.svg', (v.intro || []).join(' ') + ' ' + v.v1.note + ': ' + v.v1.text + '. ' + v.v2.note + ': ' + v.v2.text + '.'),
-    cardRows(content.projects.map((p, i) => '<a href="' + p.url + '">' + img('card-' + p.key + '.svg', p.name + ' — ' + flavorOf(p, i).epithet, '22%') + '</a>')),
-    ...content.projects.map(p => '<a href="' + p.url + '">' + img('row-' + p.key + '.svg', p.name + ': ' + p.desc + ' ' + p.stack.join(', ')) + '</a>'),
+    cardRows(content.projects.map((p, i) => linked(p, img('card-' + p.key + '.svg', p.name + ' — ' + flavorOf(p, i).epithet, '22%')))),
+    ...content.projects.map(p => linked(p, img('row-' + p.key + '.svg', (p.fullName || p.name) + ': ' + p.desc + ' ' + p.stack.join(', ')))),
     lanterns(),
     ch(3),
     img('records-activity.svg', 'Contribution ledger: last 31 days and the past year'),

@@ -143,6 +143,7 @@
   <rect x="42" y="328" width="156" height="26" rx="2" fill="none" stroke="#f0d999" stroke-opacity=".7"/>
   <text x="120" y="346" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="15" font-weight="700" letter-spacing="3" fill="#fff">NICOLE</text>
   <text x="26" y="346" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="13" fill="#d6b25e">参</text>
+  
   <g class="sway" style="transform-origin:120px 358px">
     <path d="M120 358V366" stroke="#d6b25e" stroke-width="2"/><circle cx="120" cy="369" r="3.5" fill="#f0d999"/>
     <path d="M116 372L113 392H127L124 372Z" fill="#d6b25e"/>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 128" width="800" height="128" role="img" aria-label="Anastasya Feodorovna Snezhnaya (in progress): A .NET backend template built on Domain-Driven Design. (.NET · PostgreSQL · Cortex.Mediator)">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c690"/><stop offset=".6" stop-color="#d4af72"/><stop offset="1" stop-color="#bf9558"/></linearGradient>
+    <linearGradient id="lacq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65a4e"/><stop offset="1" stop-color="#8a3a32"/></linearGradient>
+    <clipPath id="headClip"><rect x="20" y="16" width="150" height="100"/></clipPath>
+    <filter id="sh" x="-2%" y="-10%" width="104%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#sh)">
+    <path d="M20 16L28 8H786L778 16V116L786 108V8" fill="#b88d50"/>
+    <rect x="20" y="16" width="758" height="100" fill="url(#wood)"/>
+  </g>
+  <path d="M20 16L28 8H786L778 16Z" fill="#f0dcb0"/>
+  <path d="M778 16L786 8V108L778 116Z" fill="#a98048"/>
+  <g stroke="#9b733a" stroke-opacity=".28" stroke-width="1" fill="none"><path d="M220 53.3C400 51.2 580 55.4 778 52.2"/><path d="M192 39.6C372 40.8 552 38.3 778 40.2"/><path d="M199 98.9C379 99.3 559 98.5 778 99.1"/><path d="M195 92.1C375 90.0 555 94.3 778 91.1"/><path d="M213 55.8C393 57.9 573 53.6 778 56.9"/><path d="M206 26.6C386 24.3 566 28.8 778 25.4"/></g>
+
+  <!-- lacquered head -->
+  <rect x="20" y="16" width="150" height="100" fill="url(#lacq)"/>
+  <path d="M20 16L28 8H178L170 16Z" fill="#cf7466"/>
+  <g clip-path="url(#headClip)"><path d="M20 106C60 86 100 46 160 22M80 92C100 102 120 104 140 114" fill="none" stroke="#f6e2bd" stroke-opacity=".45" stroke-width="1.6"/><g transform="translate(52.6 52.9) rotate(72) scale(1.03)" opacity="0.57">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(24.1 86.8) rotate(62) scale(1.00)" opacity="0.66">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(30.7 53.2) rotate(72) scale(0.83)" opacity="0.59">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(34.1 85.5) rotate(36) scale(1.27)" opacity="0.85">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(56.9 47.2) rotate(33) scale(0.84)" opacity="0.73">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(49.5 75.5) rotate(25) scale(1.30)" opacity="0.82">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(156.9 92.9) rotate(13) scale(0.97)" opacity="0.47">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(35.1 85.1) rotate(17) scale(1.09)" opacity="0.82">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g><g transform="translate(67.9 44.8) rotate(42) scale(0.79)" opacity="0.80">
+      <circle cy="-5.5" r="4.2" transform="rotate(0)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(72)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(144)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(216)" fill="#f6e2bd"/><circle cy="-5.5" r="4.2" transform="rotate(288)" fill="#f6e2bd"/><circle r="2.2" fill="#c9864a"/></g></g>
+  <path d="M170 16V116" stroke="#6e2c25" stroke-width="2"/>
+  <path d="M20 16V116" stroke="#6e2c25" stroke-opacity=".6"/>
+  <text x="95" y="74" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="22" font-weight="700" letter-spacing="2" fill="#fff3dc" stroke="#6e2c25" stroke-width="3" paint-order="stroke">第拾壱番</text>
+  <rect x="37.4" y="83" width="115.2" height="15" rx="7.5" fill="#2b4f9e" fill-opacity=".95" stroke="#fff3dc" stroke-opacity=".7"/>
+  <text x="95" y="94" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing=".8" fill="#fff3dc">V2 · AI-ENHANCED</text>
+
+  <!-- writing on the wood -->
+  <text x="194" y="42" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" fill="#43260f">Anastasya Feodorovna Snezhnaya <tspan font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#3b4a8f">  · <tspan font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="12">蕾</tspan> BUDDING</tspan></text>
+  <text x="194" y="61" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" font-style="italic" fill="#7a5530">The Goddess of Love</text>
+  <text x="194" y="82" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">A .NET backend template built on Domain-Driven Design.</text>
+  <text x="194" y="104" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#3d6494">.NET · PostgreSQL · Cortex.Mediator</text>
+
+  <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
+  <g transform="translate(724 66) rotate(-6)">
+    <rect x="-23" y="-27" width="46" height="54" rx="5" fill="#3b4a8f" fill-opacity=".92"/>
+    <rect x="-19" y="-23" width="38" height="46" rx="3" fill="none" stroke="#fbe3df" stroke-opacity=".8" stroke-width="1.4"/>
+    <text y="-3" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">末</text>
+    <text y="18" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif" font-size="18" font-weight="700" fill="#fff3ef">吉</text>
+  </g>
+</svg>

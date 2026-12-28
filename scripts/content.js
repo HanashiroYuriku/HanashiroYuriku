@@ -91,7 +91,8 @@ module.exports = {
   },
 
   // key: a short id; themes look it up for each project's colour and emblem
-  // version: 'v1' (default) or 'v2'; status: 'wip' while still being built
+  // version: 'v1' (default) or 'v2'; status: 'wip' while still being built;
+  // private: true for a private repo (no url); fullName: a longer name for the omikuji stick
   projects: [
     {
       key: 'columbina', name: 'Columbina', url: 'https://github.com/HanashiroYuriku/Columbina',
@@ -118,6 +119,11 @@ module.exports = {
       desc: 'A backend service designed with strict adherence to Clean Architecture patterns.',
       stack: ['Go', 'GORM', 'PostgreSQL'],
     },
+    {
+      key: 'yuriku', name: 'Yuriku', url: 'https://github.com/HanashiroYuriku/Yuriku', version: 'v2',
+      desc: 'The home of Hanashiro Yuriku.',
+      stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    },
     // status: 'wip' marks a project that is still being built
     {
       key: 'furina', name: 'Furina', url: 'https://github.com/HanashiroYuriku/furina', status: 'wip',
@@ -133,6 +139,19 @@ module.exports = {
       key: 'aino', name: 'Aino', url: 'https://github.com/HanashiroYuriku/Aino', status: 'wip',
       desc: 'An ASP.NET Core MVC web application layered into Core, Infrastructure and Web with Clean Architecture.',
       stack: ['.NET', 'ASP.NET Core MVC', 'EF Core'],
+    },
+    // private: true = repo private, jadi card-nya ga dikasih link (pengunjung bakal dapet 404)
+    {
+      key: 'project-yuriku', name: 'Project: Yuriku', private: true, version: 'v2', status: 'wip',
+      desc: 'A personal AI companion that lives as a local desktop app and leads other agents.',
+      stack: [],
+    },
+    // fullName dipake di stik omikuji; plakat card cukup pake name biar muat
+    {
+      key: 'anastasya', name: 'Anastasya', fullName: 'Anastasya Feodorovna Snezhnaya',
+      url: 'https://github.com/HanashiroYuriku/Anastasya-Feodorovna-Snezhnaya', version: 'v2', status: 'wip',
+      desc: 'A .NET backend template built on Domain-Driven Design.',
+      stack: ['.NET', 'PostgreSQL', 'Cortex.Mediator'],
     },
   ],
 
