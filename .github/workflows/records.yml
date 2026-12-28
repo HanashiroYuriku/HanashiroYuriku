@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [theme.json, scripts/**, .github/workflows/records.yml]
+    paths: [theme.json, projects.json, scripts/**, .github/workflows/records.yml]
 
 permissions:
   contents: write

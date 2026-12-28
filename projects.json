@@ -1,0 +1,171 @@
+[
+  {
+    "id": "columbina",
+    "name": "Columbina",
+    "subtitle": ".NET backend template",
+    "date": "July 2026",
+    "status": "Maintained",
+    "version": "v1",
+    "url": "https://github.com/HanashiroYuriku/Columbina",
+    "license": "MIT License",
+    "description": "A backend service designed with Clean Architecture, Vertical Slice Architecture, and the CQRS pattern.",
+    "stack": [".NET", "MySQL", "Cortex.Mediator", "RFC 7807", "EF Core", "Fluent API Configuration"],
+    "features": ["Custom validator", "Global error handler", "JWT authentication", "RBAC", "CQRS", "Transaction manager", "Pagination", "Swagger", "Structured logging", "Standard API response and RFC error format", "Bcrypt hashing", "Unit, integration and architecture tests"]
+  },
+  {
+    "id": "sandrone",
+    "name": "Sandrone",
+    "subtitle": "Next.js frontend template",
+    "date": "August 2026",
+    "status": "Maintained",
+    "version": "v2",
+    "url": "https://github.com/HanashiroYuriku/sandrone",
+    "license": "MIT License",
+    "description": "A strictly typed, modular Next.js frontend template for multi-tenant SaaS, ERP, kiosk/POS with offline sales, and admin dashboards.",
+    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query"],
+    "features": ["Feature-based modules", "Server, standalone and static builds", "Typed API client", "RBAC with wildcard permissions", "Server-side data tables", "CSV, Excel and PDF export", "Zod-validated forms and environment", "Offline kiosk sales queue", "Indonesian and English", "In-browser mock API", "Unit and end-to-end tests", "Docker and CI"]
+  },
+  {
+    "id": "nicole",
+    "name": "Nicole",
+    "subtitle": "Laravel cPanel template",
+    "date": "December 2026",
+    "status": "Maintained",
+    "version": "v2",
+    "url": "https://github.com/HanashiroYuriku/Nicole",
+    "license": "MIT License",
+    "description": "A Laravel and Inertia.js starter for admin, POS and kiosk apps on plain cPanel hosting: PHP and MySQL only, no Node.js on the server. Ships a kiosk ordering example with a stock ledger.",
+    "stack": ["Laravel", "Inertia.js", "React", "TypeScript", "MySQL", "Tailwind CSS"],
+    "features": ["Username login and RBAC", "Activity log", "Server-side data tables", "Excel and PDF export", "Kiosk ordering and cashier queue", "Stock ledger", "Thermal receipt printing", "Polling instead of WebSocket", "One-ZIP cPanel release", "Feature tests"]
+  },
+  {
+    "id": "robin",
+    "name": "Robin",
+    "subtitle": "Lyrics player for the terminal",
+    "date": "May 2026",
+    "status": "Finished",
+    "version": "v1",
+    "url": "https://github.com/HanashiroYuriku/robin",
+    "license": "MIT License",
+    "description": "A sleek Terminal User Interface (TUI) lyrics player built for the command line.",
+    "stack": ["Go", "Bubble Tea"],
+    "features": ["Model-View-Update", "Repository pattern", "Synchronised rendering engine", "Data-driven configuration", "Separation of concerns"]
+  },
+  {
+    "id": "ayaka",
+    "name": "Ayaka",
+    "subtitle": "Go backend template",
+    "date": "April 2026",
+    "status": "Maintained",
+    "version": "v2",
+    "url": "https://github.com/HanashiroYuriku/ayaka",
+    "license": "MIT License",
+    "description": "A backend service designed with strict adherence to Clean Architecture patterns.",
+    "stack": ["Go", "GORM", "PostgreSQL"],
+    "features": ["Hexagonal architecture", "Complete auth module", "Rotating refresh tokens with reuse detection", "Email verification and password reset", "Account lockout and rate limiting", "RBAC", "SQL migrations (goose)", "Transaction manager", "Type-safe pagination", "Global error handler", "Error messages in English and Indonesian", "Structured logging", "Health probes", "Swagger", "Tests, Docker and CI"]
+  },
+  {
+    "id": "yuriku",
+    "name": "Yuriku",
+    "subtitle": "Character profile site",
+    "date": "December 2026",
+    "status": "Maintained",
+    "version": "v2",
+    "url": "https://github.com/HanashiroYuriku/Yuriku",
+    "description": "The home of Hanashiro Yuriku.",
+    "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"]
+  },
+  {
+    "id": "asta",
+    "name": "Asta",
+    "subtitle": "Personal finance tracker",
+    "date": "December 2026",
+    "status": "Maintained",
+    "version": "v2",
+    "base": {
+      "be": "ayaka",
+      "fe": "sandrone"
+    },
+    "description": "A custom web-based personal finance tracker with a Go backend and a Next.js frontend, integrated with Akiha as a personal finance assistant. The mobile app is still in development.",
+    "stack": ["Go", "Next.js"]
+  },
+  {
+    "id": "as-i-have-written",
+    "name": "As I've Written",
+    "subtitle": "Interactive portfolio",
+    "date": "March 2026",
+    "status": "Maintained",
+    "version": "v2",
+    "url": "https://github.com/HanashiroYuriku/as-i-have-written",
+    "license": "MIT License",
+    "description": "An interactive personal portfolio styled after the As I've Written interface in Honkai: Star Rail, inspired by the lore of Amphoreus.",
+    "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"]
+  },
+  {
+    "id": "furina",
+    "name": "Furina",
+    "subtitle": "RESTful API",
+    "date": "April 2026",
+    "status": "On hold",
+    "version": "v1",
+    "url": "https://github.com/HanashiroYuriku/furina",
+    "base": {
+      "be": "ayaka"
+    },
+    "license": "MIT License",
+    "description": "A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules.",
+    "stack": ["Go", "Fiber", "GORM", "PostgreSQL"],
+    "features": ["RESTful design", "Time-based schedule tracker", "Resource calculation engine", "Inventory management", "Automated farming roadmap"]
+  },
+  {
+    "id": "pulonia",
+    "name": "Pulonia",
+    "subtitle": "Network pinger service",
+    "date": "August 2026",
+    "status": "On hold",
+    "version": "v1",
+    "url": "https://github.com/HanashiroYuriku/Pulonia",
+    "base": {
+      "be": "columbina",
+      "fe": "sandrone"
+    },
+    "license": "MIT License",
+    "description": "A network pinger with Clean Architecture, CQRS, JWT auth and health checks.",
+    "stack": [".NET", "MySQL", "EF Core", "Cortex.Mediator", "FluentValidation", "Serilog"],
+    "features": ["Automated telemetry", "Network ping worker", "Clean Architecture"]
+  },
+  {
+    "id": "aino",
+    "name": "Aino",
+    "subtitle": "ASP.NET Core MVC template",
+    "date": "September 2026",
+    "status": "On hold",
+    "version": "v1",
+    "url": "https://github.com/HanashiroYuriku/Aino",
+    "description": "An ASP.NET Core MVC web application layered into Core, Infrastructure and Web with Clean Architecture.",
+    "stack": [".NET", "ASP.NET Core MVC", "EF Core"],
+    "features": ["MVC architecture", "Modular structure"]
+  },
+  {
+    "id": "project-yuriku",
+    "name": "Project: Yuriku",
+    "subtitle": "Personal AI companion",
+    "date": "December 2026",
+    "status": "Ongoing",
+    "version": "v2",
+    "description": "A personal AI companion that lives as a local desktop app and leads other agents.",
+    "stack": []
+  },
+  {
+    "id": "anastasya",
+    "name": "Anastasya",
+    "fullName": "Anastasya Feodorovna Snezhnaya",
+    "subtitle": ".NET DDD backend template",
+    "date": "December 2026",
+    "status": "Ongoing",
+    "version": "v2",
+    "url": "https://github.com/HanashiroYuriku/Anastasya-Feodorovna-Snezhnaya",
+    "description": "A .NET backend template built on Domain-Driven Design.",
+    "stack": [".NET", "PostgreSQL", "Cortex.Mediator"]
+  }
+]
