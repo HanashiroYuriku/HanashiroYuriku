@@ -61,7 +61,7 @@
     "url": "https://github.com/HanashiroYuriku/ayaka",
     "license": "MIT License",
     "description": "A backend service designed with strict adherence to Clean Architecture patterns.",
-    "stack": ["Go", "GORM", "PostgreSQL"],
+    "stack": ["Go", "Fiber", "GORM", "PostgreSQL"],
     "features": ["Hexagonal architecture", "Complete auth module", "Rotating refresh tokens with reuse detection", "Email verification and password reset", "Account lockout and rate limiting", "RBAC", "SQL migrations (goose)", "Transaction manager", "Type-safe pagination", "Global error handler", "Error messages in English and Indonesian", "Structured logging", "Health probes", "Swagger", "Tests, Docker and CI"]
   },
   {
@@ -73,7 +73,8 @@
     "version": "v2",
     "url": "https://github.com/HanashiroYuriku/Yuriku",
     "description": "The home of Hanashiro Yuriku.",
-    "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"]
+    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    "features": ["Real-time moon phase", "Sky by the visitor's clock", "Japanese seasons and holidays", "Talking character with easter eggs", "Tear-off day calendar", "Furigana on hover", "Original SVG ornaments", "Shared project list with automatic sync", "Keyboard and screen reader support", "Reduced motion support"]
   },
   {
     "id": "asta",
@@ -87,7 +88,8 @@
       "fe": "sandrone"
     },
     "description": "A custom web-based personal finance tracker with a Go backend and a Next.js frontend, integrated with Akiha as a personal finance assistant. The mobile app is still in development.",
-    "stack": ["Go", "Next.js"]
+    "stack": ["Go", "Fiber", "SQLite", "Next.js", "React", "TypeScript"],
+    "features": ["Accounts and budget pots", "Salary split plans", "Custom pay periods", "Shared expense tracking", "Receipt attachments", "Spending summary", "Transaction list", "Assistant API", "Command palette", "Hexagonal architecture"]
   },
   {
     "id": "as-i-have-written",
@@ -99,7 +101,8 @@
     "url": "https://github.com/HanashiroYuriku/as-i-have-written",
     "license": "MIT License",
     "description": "An interactive personal portfolio styled after the As I've Written interface in Honkai: Star Rail, inspired by the lore of Amphoreus.",
-    "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"]
+    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
+    "features": ["3D book cover and book mode", "Desktop-style interface", "Career told in chapters", "Skill constellation map", "Project timeline", "Music player with video backgrounds", "Switchable wallpapers", "Multilingual opening sequence", "A link for every page", "Text for search engines", "Reduced motion support"]
   },
   {
     "id": "furina",
@@ -113,9 +116,9 @@
       "be": "ayaka"
     },
     "license": "MIT License",
-    "description": "A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules.",
+    "description": "A backend service for a planned Genshin Impact material tracker. Accounts and login work; tracking ascensions and daily farming is still to be built.",
     "stack": ["Go", "Fiber", "GORM", "PostgreSQL"],
-    "features": ["RESTful design", "Time-based schedule tracker", "Resource calculation engine", "Inventory management", "Automated farming roadmap"]
+    "features": ["RESTful design", "Hexagonal architecture", "Email verification", "JWT access and refresh tokens", "Input validation", "Global error handler", "Swagger", "Docker"]
   },
   {
     "id": "pulonia",
@@ -132,7 +135,7 @@
     "license": "MIT License",
     "description": "A network pinger with Clean Architecture, CQRS, JWT auth and health checks.",
     "stack": [".NET", "MySQL", "EF Core", "Cortex.Mediator", "FluentValidation", "Serilog"],
-    "features": ["Automated telemetry", "Network ping worker", "Clean Architecture"]
+    "features": ["Scheduled network ping worker", "Main and backup line checks", "Parallel pings with retries", "Daily SLA report", "Partitioned ping history", "JWT authentication", "Clean Architecture", "CQRS", "Pagination", "Health checks"]
   },
   {
     "id": "aino",
@@ -154,7 +157,8 @@
     "status": "Ongoing",
     "version": "v2",
     "description": "A personal AI companion that lives as a local desktop app and leads other agents.",
-    "stack": []
+    "stack": ["Electron", "TypeScript", "React", "SQLite", "Python", "Claude"],
+    "features": ["Animated 2D desktop character", "Voice conversations", "Memory that learns from corrections", "Finance agent", "Project documentation agent", "Reminders and calendar events", "Music control", "Web search and map routes", "Opening apps and folders", "Photo mode"]
   },
   {
     "id": "anastasya",
@@ -166,6 +170,7 @@
     "version": "v2",
     "url": "https://github.com/HanashiroYuriku/Anastasya-Feodorovna-Snezhnaya",
     "description": "A .NET backend template built on Domain-Driven Design.",
-    "stack": [".NET", "PostgreSQL", "Cortex.Mediator"]
+    "stack": [".NET", "PostgreSQL", "EF Core", "Cortex.Mediator", "FluentValidation"],
+    "features": ["Modular monolith", "Domain-Driven Design", "CQRS", "Result pattern and RFC 7807", "Rotating refresh tokens with reuse detection", "JWT authentication", "RBAC", "Account lockout and rate limiting", "Soft delete and audit fields", "Pagination", "Interactive API docs", "Unit, integration and architecture tests"]
   }
 ]
