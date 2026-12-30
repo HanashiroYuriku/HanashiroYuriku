@@ -84,7 +84,7 @@
 <br/>
 <img src="./assets/ayaka/ch-5.svg" width="100%" alt="Chapter V — Letters Beneath the Sakura"/>
 <br/>
-<img src="./assets/ayaka/letter.svg" width="100%" alt="Let's discuss backend architecture, Go development, or potential opportunities!"/>
+<img src="./assets/ayaka/letter.svg" width="100%" alt="Thanks for stopping by before the petals fall. If you'd like to build something together, I'm one letter away."/>
 <br/>
 <a href="https://www.linkedin.com/in/dionisius-geovanni-caesario-1a5419225/"><img src="./assets/ayaka/contact-linkedin.svg" width="32%" alt="LinkedIn"/></a>
 &nbsp;
