@@ -99,7 +99,6 @@
     "status": "Maintained",
     "version": "v2",
     "url": "https://github.com/HanashiroYuriku/as-i-have-written",
-    "license": "MIT License",
     "description": "An interactive personal portfolio styled after the As I've Written interface in Honkai: Star Rail, inspired by the lore of Amphoreus.",
     "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
     "features": ["3D book cover and book mode", "Desktop-style interface", "Career told in chapters", "Skill constellation map", "Project timeline", "Music player with video backgrounds", "Switchable wallpapers", "Multilingual opening sequence", "A link for every page", "Text for search engines", "Reduced motion support"]
