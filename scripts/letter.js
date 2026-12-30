@@ -10,7 +10,7 @@ const JP = "'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','MS Mincho',serif
 function letterPanel(content, s) {
   const W = 800, x0 = 150;
   const sign = content.signature || { name: content.name };
-  const body = wrap(content.closing, 46);
+  const body = content.closing.split('\n').flatMap(l => wrap(l, 40));
   let y = 92;
   const lines = body.map((l, k) => `<text x="${x0}" y="${y + k * 38}" font-family="${HAND}" font-size="22" fill="${s.ink}">${esc(l)}</text>`).join('\n  ');
   y += (body.length - 1) * 38 + 36;
@@ -19,7 +19,7 @@ function letterPanel(content, s) {
   const signY = y;
   const H = y + 44;
   const rules = Array.from({ length: Math.floor((H - 70) / 38) }, (_, k) => `<path d="M${x0 - 10} ${100 + k * 38}H650" stroke="${s.faint}" stroke-opacity=".5"/>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`${s.greeting} ${content.closing} ${s.ps} — ${sign.name}${sign.kanji ? ` (${sign.kanji})` : ''}`)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`${s.greeting} ${content.closing.replace(/\n/g, ' ')} ${s.ps} — ${sign.name}${sign.kanji ? ` (${sign.kanji})` : ''}`)}">
   ${s.paper(W, H)}
   ${rules}
   ${s.deco(W, H)}

@@ -400,7 +400,7 @@ ${ch(4)}
 
 <br/><br/>
 
-<img src="${a('letter.svg')}" width="85%" alt="${esc(content.closing)}"/>
+<img src="${a('letter.svg')}" width="85%" alt="${esc(content.closing.replace(/\n/g, ' '))}"/>
 
 <br/><br/>
 
