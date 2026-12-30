@@ -93,7 +93,8 @@ module.exports = {
   // the projects live in ../projects.json, shared with both portfolio sites (see projects.js)
   projects: require('./projects').projects,
 
-  closing: "Let's discuss backend architecture, Go development, or potential opportunities!",
+  // a line break here is a line break in the letter
+  closing: "Thanks for stopping by\nbefore the petals fall.\nIf you'd like to build something together, I'm one letter away.",
   // how the closing letter is signed
   signature: { name: 'Hanashiro Yuriku', kanji: '花城優莉玖' },
   contacts: {

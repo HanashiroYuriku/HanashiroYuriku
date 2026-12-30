@@ -1582,7 +1582,7 @@ const prologue = content => prologuePanel(content, {
 // ---------------------------------------------------------------- closing letter (washi note under the sakura)
 const closingLetter = content => letterPanel(content, {
   greeting: 'Dear traveler,',
-  ps: 'Choose an envelope below to send me a letter.',
+  ps: 'Pick an envelope, I\'ll write back.',
   ink: '#2b2a4a', faint: '#9cc4e8',
   paper: (W, H) => `<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter>
     <linearGradient id="washi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfaf2"/><stop offset="1" stop-color="#f3ead6"/></linearGradient></defs>
@@ -1803,7 +1803,7 @@ function readme(content, a) {
     img('records-laurels.svg', 'Ranks: commits, pull requests, reviews, issues, stars, repositories, followers and experience'),
     lanterns(),
     ch(4),
-    img('letter.svg', content.closing),
+    img('letter.svg', content.closing.replace(/\n/g, ' ')),
     ['<a href="' + c.linkedin + '">' + img('contact-linkedin.svg', 'LinkedIn', '32%') + '</a>',
       '<a href="mailto:' + c.email + '">' + img('contact-email.svg', 'Email: ' + c.email, '32%') + '</a>',
       '<a href="' + c.portfolio + '">' + img('contact-portfolio.svg', 'Portfolio: ' + c.portfolio.replace(/^https?:\/\//, ''), '32%') + '</a>'].join('\n&nbsp;\n'),
