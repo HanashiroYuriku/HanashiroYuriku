@@ -169,6 +169,7 @@
     "status": "Ongoing",
     "version": "v2",
     "url": "https://github.com/HanashiroYuriku/Anastasya-Feodorovna-Snezhnaya",
+    "license": "MIT License",
     "description": "A .NET backend template built on Domain-Driven Design.",
     "stack": [".NET", "PostgreSQL", "EF Core", "Cortex.Mediator", "FluentValidation"],
     "features": ["Modular monolith", "Domain-Driven Design", "CQRS", "Result pattern and RFC 7807", "Rotating refresh tokens with reuse detection", "JWT authentication", "RBAC", "Account lockout and rate limiting", "Soft delete and audit fields", "Pagination", "Interactive API docs", "Unit, integration and architecture tests"]
