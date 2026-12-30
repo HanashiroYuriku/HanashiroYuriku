@@ -54,23 +54,23 @@
 <br/>
 <a href="https://github.com/HanashiroYuriku/robin"><img src="./assets/ayaka/row-robin.svg" width="100%" alt="Robin: A sleek Terminal User Interface (TUI) lyrics player built for the command line. Go, Bubble Tea"/></a>
 <br/>
-<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/row-ayaka.svg" width="100%" alt="Ayaka: A backend service designed with strict adherence to Clean Architecture patterns. Go, GORM, PostgreSQL"/></a>
+<a href="https://github.com/HanashiroYuriku/ayaka"><img src="./assets/ayaka/row-ayaka.svg" width="100%" alt="Ayaka: A backend service designed with strict adherence to Clean Architecture patterns. Go, Fiber, GORM, PostgreSQL"/></a>
 <br/>
-<a href="https://github.com/HanashiroYuriku/Yuriku"><img src="./assets/ayaka/row-yuriku.svg" width="100%" alt="Yuriku: The home of Hanashiro Yuriku. Next.js, TypeScript, Tailwind CSS, Vercel"/></a>
+<a href="https://github.com/HanashiroYuriku/Yuriku"><img src="./assets/ayaka/row-yuriku.svg" width="100%" alt="Yuriku: The home of Hanashiro Yuriku. Next.js, React, TypeScript, Tailwind CSS, Vercel"/></a>
 <br/>
-<img src="./assets/ayaka/row-asta.svg" width="100%" alt="Asta: A custom web-based personal finance tracker with a Go backend and a Next.js frontend, integrated with Akiha as a personal finance assistant. The mobile app is still in development. Stands on Ayaka (BE) and Sandrone (FE). Go, Next.js"/>
+<img src="./assets/ayaka/row-asta.svg" width="100%" alt="Asta: A custom web-based personal finance tracker with a Go backend and a Next.js frontend, integrated with Akiha as a personal finance assistant. The mobile app is still in development. Stands on Ayaka (BE) and Sandrone (FE). Go, Fiber, SQLite, Next.js, React, TypeScript"/>
 <br/>
-<a href="https://github.com/HanashiroYuriku/as-i-have-written"><img src="./assets/ayaka/row-as-i-have-written.svg" width="100%" alt="As I've Written: An interactive personal portfolio styled after the As I've Written interface in Honkai: Star Rail, inspired by the lore of Amphoreus. Next.js, TypeScript, Tailwind CSS, Framer Motion, Vercel"/></a>
+<a href="https://github.com/HanashiroYuriku/as-i-have-written"><img src="./assets/ayaka/row-as-i-have-written.svg" width="100%" alt="As I've Written: An interactive personal portfolio styled after the As I've Written interface in Honkai: Star Rail, inspired by the lore of Amphoreus. Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Vercel"/></a>
 <br/>
-<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/row-furina.svg" width="100%" alt="Furina: A lightweight, scalable backend service to track Genshin Impact character ascensions, weapon upgrades, and daily farming schedules. Stands on Ayaka (BE). Go, Fiber, GORM, PostgreSQL"/></a>
+<a href="https://github.com/HanashiroYuriku/furina"><img src="./assets/ayaka/row-furina.svg" width="100%" alt="Furina: A backend service for a planned Genshin Impact material tracker. Accounts and login work; tracking ascensions and daily farming is still to be built. Stands on Ayaka (BE). Go, Fiber, GORM, PostgreSQL"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/Pulonia"><img src="./assets/ayaka/row-pulonia.svg" width="100%" alt="Pulonia: A network pinger with Clean Architecture, CQRS, JWT auth and health checks. Stands on Columbina (BE) and Sandrone (FE). .NET, MySQL, EF Core, Cortex.Mediator, FluentValidation, Serilog"/></a>
 <br/>
 <a href="https://github.com/HanashiroYuriku/Aino"><img src="./assets/ayaka/row-aino.svg" width="100%" alt="Aino: An ASP.NET Core MVC web application layered into Core, Infrastructure and Web with Clean Architecture. .NET, ASP.NET Core MVC, EF Core"/></a>
 <br/>
-<img src="./assets/ayaka/row-project-yuriku.svg" width="100%" alt="Project: Yuriku: A personal AI companion that lives as a local desktop app and leads other agents. "/>
+<img src="./assets/ayaka/row-project-yuriku.svg" width="100%" alt="Project: Yuriku: A personal AI companion that lives as a local desktop app and leads other agents. Electron, TypeScript, React, SQLite, Python, Claude"/>
 <br/>
-<a href="https://github.com/HanashiroYuriku/Anastasya-Feodorovna-Snezhnaya"><img src="./assets/ayaka/row-anastasya.svg" width="100%" alt="Anastasya Feodorovna Snezhnaya: A .NET backend template built on Domain-Driven Design. .NET, PostgreSQL, Cortex.Mediator"/></a>
+<a href="https://github.com/HanashiroYuriku/Anastasya-Feodorovna-Snezhnaya"><img src="./assets/ayaka/row-anastasya.svg" width="100%" alt="Anastasya Feodorovna Snezhnaya: A .NET backend template built on Domain-Driven Design. .NET, PostgreSQL, EF Core, Cortex.Mediator, FluentValidation"/></a>
 <br/>
 <img src="./assets/ayaka/lanterns-4.svg" width="100%" alt=""/>
 <br/>

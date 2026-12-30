@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 146" width="800" height="146" role="img" aria-label="Project: Yuriku (in progress) (private): A personal AI companion that lives as a local desktop app and leads other agents.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 146" width="800" height="146" role="img" aria-label="Project: Yuriku (in progress) (private): A personal AI companion that lives as a local desktop app and leads other agents. (Electron · TypeScript · React · SQLite · Python · Claude)">
   <defs>
     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c690"/><stop offset=".6" stop-color="#d4af72"/><stop offset="1" stop-color="#bf9558"/></linearGradient>
     <linearGradient id="lacq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65a4e"/><stop offset="1" stop-color="#8a3a32"/></linearGradient>
@@ -37,7 +37,7 @@
   <text x="194" y="61" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" font-style="italic" fill="#7a5530">The Jewel of the Flower Castle</text>
   <text x="194" y="82" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">A personal AI companion that lives as a local desktop app and leads other</text><text x="194" y="100" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3f2a17">agents.</text>
   
-  <text x="194" y="122" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#1f6f68"></text>
+  <text x="194" y="122" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#1f6f68">Electron · TypeScript · React · SQLite · Python · Claude</text>
 
   <!-- seal: 大吉 (great blessing) when finished, 末吉 (blessing yet to come) while in progress -->
   <g transform="translate(724 75) rotate(-6)">
